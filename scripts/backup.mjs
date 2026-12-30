@@ -33,7 +33,12 @@ async function copyOurs() {
   }
   try {
     await mkdir(destination, { recursive: true, mode: 0o700 });
-    await cp(DATA, resolve(destination, "postgres"), { recursive: true });
+    // Left behind when the computer went off with it running. It says the
+    // database is running, and in a copy that is never so.
+    await cp(DATA, resolve(destination, "postgres"), {
+      recursive: true,
+      filter: (path) => !path.endsWith("postmaster.pid"),
+    });
   } finally {
     if (running) await start();
   }

@@ -16,7 +16,11 @@ import { DATABASE } from "./postgres.mjs";
  * and the web server. The first time takes a few minutes; after that it
  * builds again only when the code has changed.
  */
-const local = existsSync(".env") ? parseEnv(readFileSync(".env", "utf8")) : {};
+// The API reads .env too, except in a test workspace.
+const local =
+  !process.env.TEND_WORKSPACE_ID && existsSync(".env")
+    ? parseEnv(readFileSync(".env", "utf8"))
+    : {};
 const env = {
   ...process.env,
   NODE_ENV: "production",
@@ -38,8 +42,14 @@ if (!database || database === ours || database === DATABASE) {
   if (process.env.TEND_DB_PORT) env.DATABASE_URL = DATABASE;
 }
 
-// The API reads its port from .env when there is one, so the pages do too.
-const apiPort = setting("TEND_API_PORT") ?? local.PORT ?? "4317";
+// A host says in PORT where it will send visitors. That is for the web server;
+// the API stays on the port the pages are built for.
+const online = setting("TEND_PUBLIC") === "true";
+const apiPort =
+  local.PORT ||
+  setting("TEND_API_PORT") ||
+  (!online && process.env.PORT) ||
+  "4317";
 const built = resolve(process.env.TEND_NEXT_DIST_DIR ?? ".next");
 const mark = resolve(built, "tend-built-for");
 /** When any of what the pages are made from last changed. */
@@ -73,24 +83,13 @@ if (!isBuilt) {
   writeFileSync(mark, apiPort);
 }
 
-// A host says in PORT where it will send visitors. That is for the web server;
-// the API stays on the port the build was made for.
-const online = setting("TEND_PUBLIC") === "true";
 if (online) env.TEND_PUBLIC = "true";
 const uiPort = env.TEND_UI_PORT ?? (online ? env.PORT : undefined) ?? "5173";
 // Changes are only taken from Tend's own address, wherever that is today.
 if (!online && !setting("APP_ORIGIN"))
   env.APP_ORIGIN = `http://127.0.0.1:${uiPort}`;
-const children = [
-  spawn(process.execPath, ["--import", "tsx", "scripts/server.mjs"], {
-    stdio: "inherit",
-    env: online || process.env.TEND_API_PORT ? { ...env, PORT: apiPort } : env,
-  }),
-  spawn(process.execPath, ["scripts/next.mjs", "start"], {
-    stdio: "inherit",
-    env: { ...env, TEND_UI_PORT: uiPort },
-  }),
-];
+
+const children = [];
 let stopping = false;
 function stop(code = 0) {
   if (stopping) return;
@@ -98,20 +97,36 @@ function stop(code = 0) {
   children.forEach((child) => child.kill("SIGTERM"));
   process.exitCode = code;
 }
-children.forEach((child) => child.on("exit", (code) => stop(code ?? 0)));
+function begin(args, extra) {
+  const child = spawn(process.execPath, args, {
+    stdio: "inherit",
+    env: { ...env, ...extra },
+  });
+  child.on("exit", (code) => stop(code ?? 0));
+  children.push(child);
+}
 process.on("SIGINT", () => stop());
 process.on("SIGTERM", () => stop());
-
-for (let tries = 0; tries < 240 && !stopping; tries++) {
-  const up = await fetch(`http://127.0.0.1:${uiPort}/api/health`)
-    .then((answer) => answer.ok)
-    .catch(() => false);
-  if (up) {
-    if (!online)
-      console.log(
-        `\n  Tend is ready: http://127.0.0.1:${uiPort}\n  Leave this window open. Ctrl+C stops it.\n`,
-      );
-    break;
+async function answers(port) {
+  for (let tries = 0; tries < 480 && !stopping; tries++) {
+    const up = await fetch(`http://127.0.0.1:${port}/api/health`)
+      .then((answer) => answer.ok)
+      .catch(() => false);
+    if (up) return true;
+    await wait(250);
   }
-  await wait(500);
+  return false;
+}
+
+begin(["--import", "tsx", "scripts/server.mjs"], { PORT: apiPort });
+// The pages ask the API for everything. Opened before it, they only complain.
+if (await answers(apiPort)) {
+  begin(["scripts/next.mjs", "start"], { TEND_UI_PORT: uiPort });
+  if ((await answers(uiPort)) && !online)
+    console.log(
+      `\n  Tend is ready: http://127.0.0.1:${uiPort}\n  Leave this window open. Ctrl+C stops it.\n`,
+    );
+} else if (!stopping) {
+  console.error("Tend's API did not start.");
+  stop(1);
 }

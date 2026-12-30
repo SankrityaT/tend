@@ -1,8 +1,10 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
+  closeSync,
   existsSync,
   mkdirSync,
+  openSync,
   readFileSync,
   readdirSync,
   renameSync,
@@ -163,6 +165,8 @@ export async function start(data = DATA, port = PORT) {
   // hold this command open for as long as it runs. Each has a log beside it:
   // Windows lets only one write in a file, and a second would not start.
   const log = resolve(dirname(data), "server.log");
+  const told = resolve(dirname(data), "start.log"),
+    out = openSync(told, "w");
   spawnSync(
     program("pg_ctl"),
     [
@@ -174,8 +178,9 @@ export async function start(data = DATA, port = PORT) {
       `-p ${port} -c listen_addresses=127.0.0.1`,
       "start",
     ],
-    { stdio: "ignore" },
+    { stdio: ["ignore", out, out] },
   );
+  closeSync(out);
   for (let tries = 0; tries < 60; tries++) {
     if (await answers("postgres", port)) break;
     await wait(500);
@@ -192,7 +197,7 @@ export async function start(data = DATA, port = PORT) {
     await db.query("CREATE DATABASE tend");
   } catch (error) {
     throw new Error(
-      `The database in ${data} did not start. Its log is ${log}.`,
+      `The database in ${data} did not start.\n${lastWords(told, log)}`,
       { cause: error },
     );
   } finally {
@@ -208,6 +213,15 @@ export const stop = (data = DATA) =>
       stdio: ["ignore", "ignore", "pipe"],
     }),
   );
+
+/** The end of what it wrote, for whoever has to find out what went wrong. */
+const lastWords = (...files) =>
+  files
+    .filter((file) => existsSync(file))
+    .map((file) =>
+      readFileSync(file, "utf8").trim().split(/\r?\n/).slice(-6).join("\n"),
+    )
+    .join("\n");
 
 /** From nothing to a database that answers. */
 export async function make() {

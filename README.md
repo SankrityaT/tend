@@ -26,7 +26,7 @@ The first start takes a few minutes. When it says **Tend is ready**, open http:/
 - **Make a backup:** stop Tend, then `npm run backup`. It goes in `.data/backups`. Keep another copy off this computer.
 - **Your books are in the `.data` folder.** Deleting it deletes them.
 
-It is made for Windows, macOS and Linux. This setup has only been tried on Windows so far; if it stops on yours, open an issue and paste what it said.
+It runs on Windows, macOS and Linux. After every change, GitHub sets it up from nothing on all of them. If it stops on yours, open an issue and paste what it said.
 
 ## Turn on the rest
 

@@ -1,0 +1,357 @@
+@layer components {
+  /* Docked task composer: agent chips, the selected range, one field, one
+     send. Surface width stays at most 900px; the docked variant stacks. */
+  .t-composer.t-task-composer {
+    flex-shrink: 0;
+    width: 100%;
+    border: 0;
+    padding: 12px;
+    background: transparent;
+    color: var(--t-ink);
+    font-family: var(--t-font);
+  }
+  .t-task-surface {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 768px;
+    margin: 0 auto;
+    border-radius: 18px;
+    padding: 8px;
+    background: var(--t-card);
+    box-shadow: var(--t-shadow-pop);
+    transition: box-shadow 160ms var(--t-ease);
+  }
+  .t-task-surface:has(textarea:focus-visible) {
+    box-shadow:
+      0 0 0 1px var(--t-line-strong),
+      0 1px 2px rgb(30 20 10 / 5%),
+      0 8px 18px -6px rgb(30 20 10 / 12%),
+      0 24px 40px -18px rgb(30 20 10 / 20%);
+  }
+  /* Undocked (panel closed): chips, range and field share one row. */
+  .t-task-composer:not([data-compact="true"]) .t-task-surface {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 6px 6px 10px;
+  }
+  .t-task-tray {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    min-width: 0;
+  }
+  .t-task-composer[data-compact="true"] .t-task-tray {
+    padding: 0;
+  }
+  /* Many agents scroll sideways rather than push the composer taller. */
+  .t-agent-chips {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .t-agent-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .t-agent-chips > .t-agent-chip {
+    flex: none;
+  }
+  .t-agent-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    border: 0;
+    border-radius: 10px;
+    padding: 0 10px 0 7px;
+    background: transparent;
+    color: var(--t-ink-soft);
+    font: 500 13px/1 var(--t-font);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 150ms,
+      color 150ms;
+  }
+  .t-agent-chip:hover:not(:disabled) {
+    background: var(--color-wash);
+    color: var(--t-ink);
+  }
+  .t-agent-chip.is-selected {
+    background: color-mix(in oklab, var(--color-ink) 8%, transparent);
+    color: var(--t-ink);
+  }
+  .t-agent-chip:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  /* The agent's avatar stands on its own; an agent that is not selected
+     rests a little quieter. */
+  .t-agent-chip-mark {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+  }
+  .t-agent-chip:not(.is-selected) .t-agent-chip-mark {
+    opacity: 0.72;
+  }
+  .t-agent-chip-role {
+    display: none;
+    color: var(--t-muted);
+    font-weight: 400;
+  }
+  .t-agent-chip.is-selected .t-agent-chip-role {
+    display: inline;
+    color: var(--t-muted);
+  }
+  .t-task-state {
+    font-size: 13px;
+    color: var(--t-muted);
+    white-space: nowrap;
+    margin-left: 2px;
+  }
+  .t-task-selection {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    max-width: 100%;
+    height: 26px;
+    padding: 0 8px;
+    color: var(--t-muted);
+    font-size: 13px;
+    line-height: 1;
+  }
+  .t-task-composer[data-compact="true"] .t-task-selection {
+    margin-top: 0;
+  }
+  .t-task-selection > svg,
+  .t-task-selection > span {
+    flex-shrink: 0;
+  }
+  .t-task-selection strong {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 6px;
+    padding: 0 6px;
+    background: var(--color-wash);
+    color: var(--t-ink);
+    font-family: var(--t-font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .t-task-input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+  }
+  .t-task-composer[data-compact="true"] .t-task-input-row {
+    padding: 0;
+  }
+  .t-task-input-row > .t-menu-trigger {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--t-ink-soft);
+  }
+  .t-task-input-row > .t-menu-trigger:hover {
+    background: var(--color-wash);
+    color: var(--t-ink);
+  }
+  .t-task-plus {
+    display: inline-grid;
+    place-items: center;
+  }
+  .t-task-input-row > textarea {
+    display: block;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    max-height: 108px;
+    margin: 0;
+    overflow: auto;
+    border: 0;
+    outline: 0;
+    padding: 7px 4px;
+    resize: none;
+    background: transparent;
+    box-shadow: none;
+    color: var(--t-ink);
+    font: 400 15px/1.45 var(--t-font);
+    scrollbar-width: thin;
+  }
+  .t-task-composer:not([data-compact="true"]) .t-task-input-row > textarea {
+    max-height: 36px;
+  }
+  .t-task-input-row > textarea:focus {
+    outline: 0;
+    box-shadow: none;
+  }
+  .t-task-input-row > textarea::placeholder {
+    color: var(--t-muted);
+    opacity: 1;
+  }
+  .t-task-input-row > textarea:disabled {
+    opacity: 0.65;
+    cursor: default;
+  }
+  .t-task-send {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    border: 0;
+    border-radius: 10px;
+    padding: 0;
+    background: var(--t-ink);
+    color: var(--color-page);
+    cursor: pointer;
+    transition:
+      background-color 150ms,
+      scale 150ms var(--t-ease);
+  }
+  .t-task-send:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--color-ink) 84%, var(--color-page));
+  }
+  .t-task-send:disabled {
+    background: color-mix(in oklab, var(--color-ink) 9%, transparent);
+    color: var(--t-muted);
+    cursor: default;
+  }
+  .t-task-disclosure {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    max-width: 768px;
+    margin: 8px auto 0;
+    color: var(--t-muted);
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: center;
+  }
+  .t-task-disclosure > svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--t-muted);
+  }
+  .t-task-disclosure-short {
+    display: none;
+  }
+  .t-task-message {
+    max-width: 768px;
+    margin: 8px auto 0;
+    color: var(--color-danger);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .t-task-composer button:focus-visible {
+    outline: 2px solid var(--t-focus);
+    outline-offset: 2px;
+  }
+  .t-drawer .t-composer.t-task-composer {
+    border-top: 1px solid var(--t-line);
+    padding: 12px;
+    background: var(--t-surface);
+  }
+  .t-drawer .t-task-input-row > textarea {
+    font-size: 16px;
+  }
+  .t-composer.t-task-composer[data-compact="true"] {
+    padding: 12px;
+    background: var(--t-surface);
+  }
+  .t-task-composer[data-compact="true"] .t-task-input-row > textarea {
+    min-height: 36px;
+    max-height: 120px;
+    font-size: 15px;
+  }
+  .t-task-composer[data-compact="true"] .t-task-disclosure-long {
+    display: none;
+  }
+  .t-task-composer[data-compact="true"] .t-task-disclosure-short {
+    display: inline;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .t-task-composer button:active:not(:disabled):not(:focus-visible) {
+      transform: scale(0.96);
+    }
+  }
+  @media (max-width: 1000px) {
+    .t-agent-chip-role {
+      display: none !important;
+    }
+  }
+  @media (max-width: 600px) {
+    .t-composer.t-task-composer {
+      padding: 8px 12px 8px;
+    }
+    /* Phones keep one row: agent marks, field, plus, send. The range chip
+       and role labels return in the docked panel. */
+    .t-task-composer:not([data-compact="true"]) .t-task-surface {
+      gap: 4px;
+      padding: 5px 5px 5px 8px;
+    }
+    .t-task-composer:not([data-compact="true"])
+      .t-agent-chip
+      > span:not(.t-agent-chip-mark) {
+      display: none;
+    }
+    .t-task-composer:not([data-compact="true"]) .t-agent-chip {
+      padding: 0 4px;
+      gap: 0;
+    }
+    .t-task-composer:not([data-compact="true"]) .t-task-selection,
+    .t-task-composer:not([data-compact="true"]) .t-task-state {
+      display: none;
+    }
+    .t-task-composer:not([data-compact="true"]) .t-task-disclosure {
+      margin-top: 3px;
+    }
+    .t-task-input-row > textarea {
+      font-size: 16px;
+    }
+    .t-task-composer[data-compact="true"] .t-task-input-row > textarea {
+      font-size: 16px;
+    }
+    .t-task-disclosure-long {
+      display: none;
+    }
+    .t-task-disclosure-short {
+      display: inline;
+    }
+  }
+  @media (max-height: 540px) {
+    .t-task-input-row > textarea {
+      max-height: 72px;
+    }
+  }
+  @media print {
+    .t-composer.t-task-composer {
+      display: none !important;
+    }
+  }
+}

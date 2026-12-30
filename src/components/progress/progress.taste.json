@@ -1,0 +1,96 @@
+{
+  "component": "Progress",
+  "job": "Say how much is done, what is happening now, whether it is stuck, how long it still takes, and what didn’t work.",
+  "idea": "An abacus. Everything there is to do is beads on a wire, waiting on the right. Done, each is pushed over to the left and knocks against the others. The one on its way stands as far across the bare wire as it has come. What fails drops off and lies under the wire until it is tried again. At the end the beads close up into one line, with a hole exactly the size of what is missing.",
+  "words": {
+    "things": "What there is to do, each with its state: { id, name, state: \"doing\", at: 0.4 }. A bead for each, and pointing at one says which it is. Best of all three, so give this whenever you can.",
+    "done and total": "So many out of so many, where the things have no names. Leave out total if nobody knows it: then the wire has no end.",
+    "beat": "Nothing is known but that it goes on. Raise it by one whenever something really happens, such as a line in the log. Never on a timer: then it says it is alive when it isn’t.",
+    "at": "How far one thing is, from 0 to 1. Leave it out if you don’t know. It stands halfway then, and nobody is told a number.",
+    "size": "Bytes or minutes of one thing next to the others. What is larger takes more of the wire.",
+    "why": "Why it failed, for the person and not for you: \"Too large to send\", never \"413\".",
+    "final": "Trying it again would change nothing: too large, gone, can’t be read. Then nothing offers to.",
+    "unit": "[\"photo\", \"photos\"], or \"bytes\" to have it written in MB and GB. Left out, things are counted all the same, “1 of 3”, and anything else is written as 57%.",
+    "begin": "One button before anything has begun, in the place where Pause will be. Nothing moves when it begins.",
+    "now": "What it is at, where there are no things to name.",
+    "since": "When it began, in milliseconds, if that was before the page was opened. Then it knows sooner how long it still takes. Time it was held doesn’t count, so move it on by that.",
+    "until": "When it was over. With since it says how long all of it took, to whoever comes back a day later too, and two cards of one job say the same.",
+    "end": "Your own words for the end, in place of the number, and below where the name of the job would have to be cut for them. Said only if nothing fell: with two missing it isn’t whole. Where nobody knows how many there are, this is what ends it.",
+    "left": "Your own words for the time left, if you know better. False says nothing about how long, before the end or after it. That nothing moves is said all the same.",
+    "onAgain": "The ids to try again. Set them to waiting or doing, and they find their way back onto the wire. After a stop, “Go on” hands you what is still to come. What fell waits until it is asked for by itself.",
+    "onTake": "Of a meter: takes out for good what has been lifted off."
+  },
+  "choose": {
+    "Progress": "Something is being done and takes longer than two seconds or so. Below that show nothing at all.",
+    "Steps": "Two to six steps with names, one after another: build, test, upload. Give them their usual minutes as size, and the wire tells the truth about the long one.",
+    "Wire": "Only the bar, for a row or a tile with words of its own.",
+    "Ring": "The same wire where there is no width: a tab, a face, a tile. With nothing but a beat it goes round, one bead for each thing that happens. That is the honest one to put where others have a spinner. across says how wide it is, and what you put inside stands in its middle.",
+    "Meter": "How full something is. Nothing is being done, so nothing on it is hot.",
+    "Tally": "Counted by a person: glasses, lengths, books."
+  },
+  "compose": {
+    "why": "Progress is a name, a wire, and one line under it that is always as tall, so nothing on your page moves from the first bead to the last. It holds no state of its own: change the things, and it plays what happened between. All of it comes from progress.tsx.",
+    "example": "<Progress label=\"Holiday photos\" things={photos} unit={[\"photo\", \"photos\"]} paused={paused} onPause={setPaused} onAgain={(ids) => retry(ids)} />",
+    "one of many": "<Wire label={file.name} done={file.sent} total={file.size} unit=\"bytes\" size=\"small\" />",
+    "in a tab": "<Ring across={20} label=\"Building\" beat={lines.length} />",
+    "your own part": "useBeads() in wire.tsx gives every bead its place and the way there, for a wire or a ring. To bend it another way, write your own put(). useKeep() in keep.ts is for any part whose buttons go with their own press: spread what it gives you on the element around them, and tell it who is next.",
+    "without a screen": "sum.ts counts what is done, beads.ts says where each bead lies, knock.ts how they hit one another, left.ts how long it still takes, and line.ts what has room below. None of them knows React, so they run on a server and in a test."
+  },
+  "inChat": {
+    "tool": "progressTool, showProgress and tellProgress in tool.ts",
+    "show": "const shown = showProgress(call.input, jobs)\nshown.ok && <Progress {...jobs[shown.id]} />",
+    "why": "The agent only says which job to show. How far it is comes from your app, stays right after the message is written, and goes on while you talk about something else. Once it is over, give the model tellProgress(jobs[id]): how it went, what didn’t go, and why.",
+    "never": "Let a model say how far something is. It would be made up, and wrong a second later. And never change a card that has been scrolled away without a word: let the agent show the same job again."
+  },
+  "finishes": {
+    "compact": { "radius": 14, "gap": 5, "feel": "Editors and side panels. Beads are slips." },
+    "soft": { "radius": 22, "gap": 7, "feel": "Apps for everyone. Beads are pills." },
+    "outline": { "radius": 18, "gap": 6, "feel": "Documents and quiet pages. Beads that wait are hollow." }
+  },
+  "sizes": {
+    "the wire": "10, 18 or 30 high",
+    "a bead": "3, 6 or 9 wide as a rule, with 2 or 3 between two of them, and as wide on every wire of a page. Only where each thing is to have one of its own they may be up to twice as wide.",
+    "the bare wire": "18, 44 or 72, and whatever doesn’t come out in whole pixels: always there while something goes on, or nobody sees what moves",
+    "the line below": "30, 44 to a finger, and 20 where there is nothing to press. One line at every width."
+  },
+  "behaviour": {
+    "one is done": "It is flicked over and knocks. The last few give by a pixel and come back. No bead ever passes another.",
+    "many at once": "They go one after the other like a train, all of them within half a second.",
+    "one fails": "It drops where it stood and lies under the place it had. The others go on. It is no longer counted in what is still to come.",
+    "tried again": "It runs along under the wire and swings up where the wire is bare. Whoever lies in its way is hit and goes up instead, and it stays in that place. So none ever passes another, or lies over one.",
+    "held": "Nothing moves, and nothing is hot any more. Whoever points at the one on its way is told that it is paused.",
+    "nothing moves": "It says for how long, also where nobody knows how much there is to do, and what was hot cools. Nothing here ever moves without a reason.",
+    "how long": "In coarse words, and only once it can be known. It never jumps back and forth, and says so if it takes longer than it said. A minute in which it was held isn’t taken for its speed, nor one in which nobody looked.",
+    "no end in sight": "On a wire the row moves on to the left and fades there, and new ones come in from the right. On a ring there is no beginning: the next one goes on from the last, round and round, and the tail fades. What lies there never moves, and nothing pretends to know how much is left.",
+    "more things than beads": "Each bead stands for several, and what failed still has at least one.",
+    "over": "The beads close up into one line, and it says how long it took. With nothing left to say, the line below folds away. What was finished before anybody looked is simply there. Tried again, the line is drawn back from the beads, from where it ended.",
+    "little room": "Whatever is said is said whole. First the time is said in fewer words, “Under 1 min left”. Then what it is at leaves, and then “2 didn’t go” becomes a mark and a 2. Over or stopped, the time leaves before that. The buttons stay. Of the steps, the one it is at and the last one always have their names, and either all that are done have a tick or none.",
+    "pointed at": "The bead stands up, and the line below says which it is and how it goes. The hand can rest there: when that changes, the words do too. A finger lies on what it points at, so there it stays to be read for a moment after the finger is gone. The other way round too: point tells it which one is pointed at elsewhere on your page.",
+    "a screen reader": "One progress bar with “24 of 42 photos”. Told once each: that something didn’t go, that somebody held or stopped it, and how it ended. Never how far it is, or it would talk all the time. What failed is a list with its reasons.",
+    "the keyboard": "A button is often gone with its own press. The keyboard goes on to what can be pressed next, and at the end to the wire, which says how it went. A key that is held presses once, and the second half of a double press doesn’t hit what has come to that spot.",
+    "without motion": "Everything lies where it belongs at once. Nothing is lost by it but the way there."
+  },
+  "motion": {
+    "knock": { "ms": 420, "why": "Something arrived, and you see it from the corner of your eye without reading a number." },
+    "fall": { "ms": 480, "why": "What failed leaves the row before your eyes, so nobody has to look for it. Tried again, it comes back below the others and never over them." },
+    "join": { "ms": 720, "why": "The end is something you see. Beads are for counting, and there is nothing left to count." },
+    "rise": { "ms": 200, "why": "Which of so many you are pointing at." },
+    "turn": { "ms": 300, "why": "Only the digit that changes turns over." }
+  },
+  "whole": [
+    { "law": "ribbed", "name": "Room between beads", "derive": "all as wide, and at least 1.4px between two", "why": "Without it they melt into a bar, and a bar can’t be counted." },
+    { "law": "spanned", "name": "Two edges", "derive": "name, wire and the line below start within 0.5px, and end so too", "why": "The wire is the longest line there is, so everything hangs from its two ends. A word a few pixels in looks as if it belonged to something else." }
+  ],
+  "parts": [
+    { "id": "label", "name": "Name", "use": "label", "does": "What is being done.", "why": "Whoever comes back after ten minutes has to know again what this was.", "law": "contrast", "min": 7, "derive": "≥ 7 : 1", "never": "Write “Loading”. Loading what?" },
+    { "id": "count", "name": "Count", "use": "unit", "does": "So many out of so many, in words.", "why": "“24 of 42 photos” answers what 57% leaves open: is that a lot?", "law": "contrast", "min": 4.5, "derive": "≥ 4.5 : 1", "never": "Round up to all of it before it is." },
+    { "id": "over", "name": "Done", "use": "done", "does": "One bead for each that is done, on the left.", "why": "Each is one of your things. Point at it, and it says which.", "law": "counted", "derive": "as many beads over as there are things done", "never": "Fill it by the clock. Then it lies." },
+    { "id": "way", "name": "On its way", "use": "at", "does": "As far across the bare wire as it has come.", "why": "The one thing that happens now is the only thing in this colour, and the only one that moves.", "law": "crossing", "min": 2, "derive": "hot, with bare wire on both sides", "never": "Let it move by itself. If nothing happens, nothing may move." },
+    { "id": "wait", "name": "Still to come", "use": "waiting", "does": "Waits on the right until it is pushed over.", "why": "You see how many are left without taking one number from another.", "law": "known", "min": 2.4, "derive": "≥ 2.4px wide, or one bead stands for several", "never": "Draw an empty groove. Then what is left is nothing." },
+    { "id": "down", "name": "Fallen", "use": "failed", "does": "Lies under the place it had.", "why": "What failed is never lost in the count, and the rest goes on without waiting for you.", "law": "lain", "derive": "flat under the wire, at least 1px apart", "never": "Turn the whole bar red because of one." },
+    { "id": "fell", "name": "What didn’t go", "use": "why", "does": "Opens each of them with its reason, and tries one again.", "why": "“Too large to send” can be put right. “Error” can’t.", "law": "touch", "min": 28, "derive": "≥ 28px, and 44px to a finger", "never": "Say it only at the end. It can be put right now." },
+    { "id": "time", "name": "Time left", "use": "left", "does": "How long it still takes, or how long nothing has moved.", "why": "It decides whether you wait or go and make coffee.", "law": "steady", "samples": ["About 2 minutes left", "About 8 minutes left"], "derive": "as wide with any digit", "never": "Count down seconds you don’t know." },
+    { "id": "pause", "name": "Pause", "use": "onPause", "does": "Holds it where it is, and lets it go on.", "why": "Somebody else needs the line now.", "law": "touch", "min": 28, "derive": "≥ 28px, and 44px to a finger", "never": "Show it when it can’t hold anything." },
+    { "id": "stop", "name": "Stop", "use": "onStop", "does": "Ends it. What is done stays done.", "why": "Being able to stop is why people dare to begin.", "law": "touch", "min": 28, "derive": "≥ 28px, and 44px to a finger", "never": "Ask whether you are sure. Offer to go on instead." }
+  ]
+}

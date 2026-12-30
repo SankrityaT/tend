@@ -1,0 +1,1016 @@
+@layer components {
+  /* The names used below are declared in src/app/globals.css, and the
+     measurements are bussin ui's: 30, 36 and 44 high, 14 for a card's corner
+     and 10 for what lies in one, a hairline drawn inside instead of a border. */
+  :root {
+    font-family: var(--t-font);
+    font-size: 16px;
+    line-height: 1.5;
+    font-synthesis: none;
+    color: var(--t-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    cursor: pointer;
+  }
+  a {
+    color: var(--t-ink);
+    text-decoration: none;
+  }
+  a:where(:not([class])) {
+    text-decoration: underline;
+    text-decoration-color: var(--t-line-strong);
+    text-underline-offset: 3px;
+  }
+  a:where(:not([class])):hover {
+    text-decoration-color: currentColor;
+  }
+  svg {
+    flex-shrink: 0;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  p {
+    margin-top: 0;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  input,
+  textarea,
+  select {
+    background: var(--t-surface);
+  }
+  /* Controls the operating system used to draw.
+     A checkbox, a radio, a number field's steppers and a search field's
+     clear button are all drawn by the platform unless the appearance is
+     taken away first. Tinting one with accent-color leaves its shape,
+     its corners and its tick the platform's, which is a different
+     product's hand on the one thing a person actually clicks. */
+  input[type="checkbox"],
+  input[type="radio"] {
+    appearance: none;
+    flex-shrink: 0;
+    display: inline-grid;
+    place-content: center;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border: 1.5px solid var(--t-line-strong);
+    border-radius: 6px;
+    background: var(--t-surface);
+    cursor: pointer;
+    transition:
+      background-color 90ms ease-out,
+      border-color 90ms ease-out;
+  }
+  input[type="radio"] {
+    border-radius: 50%;
+  }
+  input[type="checkbox"]::before,
+  input[type="radio"]::before {
+    content: "";
+    transform: scale(0);
+    transition: transform 140ms var(--ease-spring);
+    background: var(--color-page);
+  }
+  input[type="checkbox"]::before {
+    width: 10px;
+    height: 10px;
+    /* A tick, cut out of a square. */
+    clip-path: polygon(14% 48%, 0 62%, 38% 100%, 100% 23%, 85% 9%, 37% 71%);
+  }
+  input[type="radio"]::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+  input[type="checkbox"]:checked,
+  input[type="radio"]:checked,
+  input[type="checkbox"]:indeterminate {
+    background: var(--t-ink);
+    border-color: var(--t-ink);
+  }
+  input[type="checkbox"]:checked::before,
+  input[type="radio"]:checked::before {
+    transform: scale(1);
+  }
+  input[type="checkbox"]:indeterminate::before {
+    width: 8px;
+    height: 2px;
+    clip-path: none;
+    border-radius: 1px;
+    transform: scale(1);
+  }
+  input[type="checkbox"]:hover:not(:disabled, :checked),
+  input[type="radio"]:hover:not(:disabled, :checked) {
+    border-color: var(--t-muted);
+  }
+  input[type="checkbox"]:disabled,
+  input[type="radio"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  /* The steppers a number field grows on hover, and the clear button a
+     search field grows once there is text: both the platform's. */
+  input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+  input[type="search"]::-webkit-search-decoration,
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-results-button,
+  input[type="search"]::-webkit-search-results-decoration {
+    appearance: none;
+  }
+  /* The disclosure triangle, which is the platform's glyph in the
+     platform's grey. Anything that wants a marker draws its own. */
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker,
+  summary::marker {
+    display: none;
+    content: "";
+  }
+  /* Scrollbars, which are the platform's until something says otherwise.
+     Thin, and in this palette rather than the system's. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--t-line-strong) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 8px;
+    background-clip: content-box;
+    background-color: var(--t-line-strong);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--t-subtle);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-ink) 16%, transparent);
+  }
+
+  /* ---- buttons ---- */
+  .t-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 36px;
+    border: 0;
+    border-radius: 10px;
+    padding: 0 12px;
+    background: var(--t-card);
+    box-shadow:
+      inset 0 0 0 1px var(--t-line),
+      0 1px 1.5px rgb(30 20 10 / 7%);
+    color: var(--t-ink);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    transition:
+      background-color 150ms,
+      color 150ms,
+      scale 150ms var(--t-ease);
+  }
+  .t-button:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--color-ink) 7%, var(--color-shell));
+    text-decoration: none;
+  }
+  .t-button:active:not(:disabled) {
+    scale: 0.97;
+  }
+  .t-button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .t-button-primary {
+    background: var(--t-ink);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 14%),
+      0 1px 2px rgb(30 20 10 / 18%);
+    color: var(--color-page);
+  }
+  .t-button-primary:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--color-ink) 84%, var(--color-page));
+    color: var(--color-page);
+  }
+  .t-button-ghost {
+    background: transparent;
+    box-shadow: none;
+    color: var(--t-ink-soft);
+  }
+  .t-button-ghost:hover:not(:disabled) {
+    background: var(--color-wash);
+    color: var(--t-ink);
+  }
+  .t-button-danger {
+    color: var(--t-danger);
+  }
+  .t-button-small {
+    min-height: 30px;
+    padding: 0 10px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .t-icon-button {
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+  }
+  .t-button-small.t-icon-button {
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+  }
+  /* What is going on this second is the one thing drawn in the hot colour,
+     and it breathes instead of turning round. */
+  .t-now {
+    flex-shrink: 0;
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin: 0 4px;
+    border-radius: 50%;
+    background: var(--t-now);
+    animation: t-now 1.1s ease-in-out infinite alternate;
+  }
+  .t-button-primary .t-now {
+    background: currentColor;
+  }
+  @keyframes t-now {
+    from {
+      opacity: 1;
+      scale: 1;
+    }
+    to {
+      opacity: 0.35;
+      scale: 0.7;
+    }
+  }
+  .t-link-button {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: var(--t-ink);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--t-line-strong);
+    text-underline-offset: 3px;
+  }
+  .t-link-button:hover {
+    text-decoration-color: currentColor;
+  }
+  @media (pointer: coarse) {
+    .t-button:not(.t-button-small, .t-icon-button) {
+      min-height: 44px;
+    }
+    /* As large to a finger as it has to be, and no larger to the eye. */
+    .t-icon-button::after,
+    .t-button-small::after {
+      content: "";
+      position: absolute;
+      inset: -7px -2px;
+    }
+  }
+  .t-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--t-ink);
+    font-size: 16px;
+    font-weight: 640;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  /* A state in a word. The colour only says it a second time. */
+  .t-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 6px;
+    padding: 2px 7px;
+    background: var(--color-wash);
+    color: var(--t-ink-soft);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  .t-badge > i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .t-badge-accent {
+    background: var(--t-ink);
+    color: var(--color-page);
+  }
+  .t-badge-success {
+    background: var(--color-ok-soft);
+    color: var(--color-ok);
+  }
+  .t-badge-warning {
+    background: var(--color-held-soft);
+    color: var(--color-held);
+  }
+  .t-badge-danger {
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+  }
+
+  .t-menu-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    border-radius: 10px;
+  }
+  .t-menu-trigger:hover {
+    background: var(--color-wash);
+  }
+
+  /* ---- choosing one ---- */
+  .t-select {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    min-height: 36px;
+    border: 0;
+    border-radius: 10px;
+    padding: 0 10px 0 12px;
+    background: var(--t-surface);
+    box-shadow: inset 0 0 0 1px var(--t-line-strong);
+    color: var(--t-ink);
+    font-size: 14px;
+    line-height: 1.3;
+    text-align: left;
+  }
+  .t-select > span:first-child {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .t-select > svg {
+    color: var(--t-muted);
+  }
+  .t-select:hover:not(:disabled) {
+    background: var(--color-shell);
+  }
+  .t-select[aria-expanded="true"] {
+    box-shadow: inset 0 0 0 1.5px var(--t-ink);
+  }
+  .t-select:disabled {
+    opacity: 0.55;
+  }
+  /* Held open to the widest choice so a filter row does not shuffle
+     sideways every time the choice changes. */
+  .t-select-widest {
+    display: block;
+    height: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    visibility: hidden;
+  }
+  .t-select-steady > span:first-child {
+    position: absolute;
+    left: 12px;
+    right: 30px;
+  }
+  .t-select-list {
+    position: fixed;
+    z-index: 1100;
+    max-height: 320px;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 14px;
+    padding: 4px;
+    background: var(--t-card);
+    box-shadow:
+      0 0 0 1px var(--t-line),
+      0 2px 6px rgb(20 14 8 / 7%),
+      0 18px 44px -12px rgb(20 14 8 / 34%);
+  }
+  .t-select-list:focus-visible {
+    outline: 0;
+  }
+  .t-select-choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 20px;
+    cursor: pointer;
+  }
+  .t-select-choice[data-at="true"] {
+    background: var(--color-wash);
+  }
+  .t-select-choice > svg {
+    margin-top: 2px;
+  }
+  .t-select-choice small {
+    display: block;
+    color: var(--t-muted);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .t-select-unpicked {
+    visibility: hidden;
+  }
+  /* A month is a year and twelve months, not a grid of thirty-one days:
+     nobody choosing which month they are reporting wants to pick the
+     first of it. */
+  .t-month > span:first-child {
+    flex: 1;
+  }
+  .t-month-empty {
+    color: var(--t-muted);
+  }
+  .t-month-panel {
+    padding: 8px;
+    overflow: visible;
+  }
+  .t-month-year {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 8px;
+  }
+  .t-month-year strong {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .t-month-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .t-month-one {
+    min-height: 36px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: var(--t-ink);
+    font-size: 14px;
+  }
+  .t-month-one[data-at="true"] {
+    background: var(--color-wash);
+  }
+  .t-month-one[data-chosen="true"] {
+    background: var(--t-ink);
+    color: var(--color-page);
+    font-weight: 600;
+  }
+  .t-month-one:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  /* ---- nothing here yet ---- */
+  .t-empty-state {
+    display: grid;
+    justify-items: center;
+    max-width: 440px;
+    margin: auto;
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .t-empty-symbol {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 16px;
+    border-radius: 14px;
+    background: var(--color-wash);
+    color: var(--t-ink-soft);
+  }
+  .t-empty-state h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .t-empty-state p {
+    max-width: 44ch;
+    margin: 4px 0 0;
+    color: var(--t-muted);
+    font-size: 14px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .t-empty-state .t-button {
+    margin-top: 16px;
+  }
+
+  /* ---- dialogs ---- */
+  .t-dialog {
+    position: fixed;
+    margin: auto;
+    width: min(520px, calc(100vw - 32px));
+    max-width: none;
+    max-height: min(90dvh, 880px);
+    overflow: hidden;
+    border: 0;
+    border-radius: 14px;
+    padding: 0;
+    background: var(--t-card);
+    box-shadow:
+      0 0 0 1px var(--t-line),
+      0 2px 6px rgb(20 14 8 / 7%),
+      0 18px 44px -12px rgb(20 14 8 / 34%),
+      inset 0 1px 0 light-dark(#fff, rgb(255 250 240 / 8%));
+    color: var(--t-ink);
+    font-size: 14px;
+    line-height: 1.5;
+    outline: none;
+  }
+  .t-dialog::backdrop,
+  .t-drawer::backdrop {
+    background: light-dark(rgb(46 38 28 / 20%), rgb(0 0 0 / 50%));
+  }
+  .t-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    animation: t-rise 220ms var(--t-ease);
+  }
+  .t-dialog[open]::backdrop,
+  .t-drawer[open]::backdrop {
+    animation: t-veil 160ms ease-out;
+  }
+  @keyframes t-rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+  }
+  @keyframes t-veil {
+    from {
+      opacity: 0;
+    }
+  }
+  .t-dialog.t-dialog-wide {
+    width: min(800px, calc(100vw - 32px));
+  }
+  .t-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+    padding: 12px 12px 4px 20px;
+  }
+  .t-dialog-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 640;
+    line-height: 1.35;
+  }
+  .t-dialog-body {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 8px 20px 20px;
+  }
+  .t-dialog-body p {
+    margin-bottom: 0;
+    color: var(--t-ink-soft);
+    font-size: 14px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .t-dialog-body p + p {
+    margin-top: 8px;
+  }
+  .t-dialog-body label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 16px 0;
+    color: var(--t-ink);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .t-dialog-body input:not([type="checkbox"], [type="radio"], [type="file"]),
+  .t-dialog-body textarea,
+  .t-dialog-body .t-select {
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    border: 0;
+    border-radius: 10px;
+    padding: 7px 12px;
+    background: var(--t-surface);
+    box-shadow: inset 0 0 0 1px var(--t-line-strong);
+    color: var(--t-ink);
+    font-size: 14px;
+    font-weight: 400;
+    outline: none;
+  }
+  .t-dialog-body input:not([type="checkbox"], [type="radio"]):focus,
+  .t-dialog-body textarea:focus {
+    box-shadow: inset 0 0 0 1.5px var(--t-ink);
+  }
+  .t-dialog-body textarea {
+    min-height: 88px;
+    padding: 10px 12px;
+    resize: vertical;
+  }
+  .t-dialog-body .check {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .t-dialog-body .check input {
+    margin-top: 2px;
+  }
+  .t-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-top: 20px;
+  }
+  .t-dialog-note {
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: var(--color-wash);
+    color: var(--t-ink-soft);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .t-dialog-note.warning {
+    background: var(--color-held-soft);
+    color: var(--color-held);
+  }
+  .t-dialog-error {
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: var(--color-danger-soft);
+  }
+  .t-dialog-body .t-dialog-error,
+  .t-dialog-error {
+    margin: 0 0 12px;
+    color: var(--color-danger);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  @media (pointer: coarse) {
+    .t-dialog-body input:not([type="checkbox"], [type="radio"], [type="file"]),
+    .t-dialog-body textarea,
+    .t-dialog-body .t-select {
+      min-height: 44px;
+      font-size: 16px;
+    }
+  }
+
+  /* ---- bringing something in ---- */
+  .t-import-dialog {
+    display: grid;
+    gap: 4px;
+  }
+  .t-import-choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px;
+    background: transparent;
+    text-align: left;
+    transition: background-color 150ms;
+  }
+  .t-import-choice:hover:not(:disabled) {
+    background: var(--color-wash);
+  }
+  .t-import-choice:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .t-import-choice > span {
+    flex: 1;
+  }
+  .t-import-choice > svg {
+    color: var(--t-ink-soft);
+  }
+  .t-import-choice strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .t-import-choice small {
+    display: block;
+    color: var(--t-muted);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .t-import-download {
+    display: block;
+    padding: 4px 12px 0;
+    color: var(--t-muted);
+    font-size: 13px;
+  }
+  .t-import-divider {
+    margin: 12px 0 4px;
+    padding: 0 12px;
+    color: var(--t-muted);
+    font-size: 13px;
+  }
+  .t-import-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    min-height: 168px;
+    border: 1.5px dashed var(--t-line-strong);
+    border-radius: 14px;
+    padding: 24px;
+    background: var(--t-surface);
+    color: var(--t-muted);
+    transition:
+      background-color 150ms,
+      border-color 150ms;
+  }
+  .t-import-dropzone:hover:not(:disabled),
+  .t-import-dropzone[data-over="true"] {
+    border-color: var(--t-ink);
+  }
+  .t-import-dropzone > svg {
+    margin-bottom: 8px;
+    color: var(--t-ink-soft);
+  }
+  .t-import-dropzone strong {
+    color: var(--t-ink);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .t-import-dropzone span {
+    font-size: 13px;
+  }
+  .t-import-support {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 12px;
+    color: var(--t-muted);
+  }
+  .t-import-support p {
+    margin: 0;
+    color: var(--t-muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .t-import-support svg {
+    margin-top: 2px;
+  }
+  .t-file-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 10px;
+    padding: 12px;
+    background: var(--t-surface);
+    box-shadow: var(--t-well);
+  }
+  .t-file-label strong {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .t-file-label small {
+    display: block;
+    color: var(--t-muted);
+    font-size: 13px;
+  }
+  .t-file-label > svg {
+    color: var(--t-ink-soft);
+  }
+  .t-compatibility-list {
+    display: grid;
+    gap: 4px;
+    max-height: 340px;
+    margin: 12px 0;
+    overflow: auto;
+    padding: 0;
+    list-style: none;
+    color: var(--t-ink-soft);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .t-compatibility-list li {
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: var(--t-surface);
+    box-shadow: var(--t-well);
+  }
+
+  /* ---- from the side ---- */
+  .t-drawer {
+    position: fixed;
+    inset: 8px 8px 8px auto;
+    margin: 0;
+    width: min(420px, calc(100vw - 16px));
+    height: calc(100dvh - 16px);
+    max-height: none;
+    max-width: none;
+    overflow: hidden;
+    border: 0;
+    border-radius: 14px;
+    padding: 0;
+    background: var(--t-surface);
+    box-shadow:
+      0 0 0 1px var(--t-line),
+      0 2px 6px rgb(20 14 8 / 7%),
+      0 18px 44px -12px rgb(20 14 8 / 34%);
+    color: var(--t-ink);
+  }
+  .t-drawer-left {
+    inset: 8px auto 8px 8px;
+    background: var(--color-page);
+  }
+  .t-drawer[open] {
+    display: flex;
+    flex-direction: column;
+    animation: t-from-right 260ms var(--t-ease);
+  }
+  .t-drawer-left[open] {
+    animation-name: t-from-left;
+  }
+  @keyframes t-from-right {
+    from {
+      opacity: 0;
+      transform: translateX(28px);
+    }
+  }
+  @keyframes t-from-left {
+    from {
+      opacity: 0;
+      transform: translateX(-28px);
+    }
+  }
+  .t-drawer .t-context-panel {
+    position: static;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .t-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 100dvh;
+    background: var(--t-page);
+    color: var(--t-muted);
+    font-size: 14px;
+  }
+  .t-loading p {
+    margin: 0;
+  }
+  .t-mobile-menu-button {
+    display: none;
+  }
+  .t-print-heading {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .t-mobile-menu-button {
+      display: inline-flex;
+    }
+    /* A dialog on a phone comes up from below, where the thumb is. */
+    .t-dialog,
+    .t-dialog.t-dialog-wide {
+      inset: auto 8px max(8px, env(safe-area-inset-bottom));
+      width: auto;
+      margin: 0;
+      max-height: calc(92dvh - 16px);
+    }
+    .t-dialog-header {
+      padding: 12px 8px 4px 16px;
+    }
+    .t-dialog-body {
+      padding: 8px 16px 16px;
+    }
+    .t-dialog-actions {
+      flex-wrap: wrap;
+    }
+    .t-dialog-actions .t-button {
+      flex: 1;
+    }
+  }
+  @media print {
+    :root,
+    body,
+    #root {
+      height: auto;
+      overflow: visible !important;
+      background: #fff !important;
+      color: #1b1b1a;
+      color-scheme: light;
+    }
+    .t-dialog,
+    .t-button {
+      display: none !important;
+    }
+    * {
+      box-shadow: none !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Not yet: it steps back, and stays the same size so nothing moves. */
+  .t-button-primary:disabled {
+    background: color-mix(in oklab, var(--color-ink) 9%, transparent);
+    box-shadow: none;
+    color: var(--t-muted);
+    opacity: 1;
+  }
+}
+
+@layer components {
+  /* The folding list paints its own ground; in a dialog the ground is the
+     dialog's. */
+  .t-help {
+    --ground: var(--t-card);
+  }
+}

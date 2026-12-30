@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.next/
+.next-*/
+out/
+next-env.d.ts
+tsconfig.tsbuildinfo
+public/wasm/
+.env
+.env.*
+!.env.example
+.data/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+tmp/
+artifacts/**/frozen-dist/
+
+# Playwright MCP writes traces and snapshots here.
+.playwright-mcp/

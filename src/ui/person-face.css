@@ -1,0 +1,16 @@
+@layer components {
+  .person-face {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: var(--face);
+    color: #fff;
+    font-size: calc(var(--size) * 0.42);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1;
+  }
+}

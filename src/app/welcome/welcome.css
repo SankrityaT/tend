@@ -1,0 +1,2166 @@
+/* The front page. One frame, ruled like a ledger: two rails down the sides,
+   a line under the header, small crosses where lines meet. Paper and ink,
+   with Fin's orange as the only warm colour, and only on the stage. */
+
+.lp {
+  --lp-rail: color-mix(in oklab, var(--color-ink) 10%, transparent);
+  --lp-dim: color-mix(in oklab, var(--color-ink) 58%, var(--color-page));
+  --lp-paper: #fbf6ee;
+  --lp-orange: #f2935f;
+  min-height: 100dvh;
+  background:
+    radial-gradient(
+        circle at 1px 1px,
+        color-mix(in oklab, var(--color-ink) 9%, transparent) 1px,
+        transparent 0
+      )
+      0 0 / 22px 22px,
+    var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+.lp-frame {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  border-inline: 1px solid var(--lp-rail);
+  background: linear-gradient(
+    to bottom,
+    var(--color-page) 0,
+    color-mix(in oklab, var(--color-page) 70%, transparent) 70%
+  );
+}
+
+/* Header */
+.lp-nav {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 68px;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--lp-rail);
+}
+.lp-nav::before,
+.lp-nav::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  width: 9px;
+  height: 9px;
+  background:
+    linear-gradient(var(--lp-dim), var(--lp-dim)) center / 1px 100% no-repeat,
+    linear-gradient(var(--lp-dim), var(--lp-dim)) center / 100% 1px no-repeat;
+}
+.lp-nav::before {
+  left: -5px;
+}
+.lp-nav::after {
+  right: -5px;
+}
+.lp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  font-family: var(--font-literata), Georgia, serif;
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.lp-links {
+  display: flex;
+  gap: 28px;
+  font-size: 14.5px;
+}
+.lp-links a,
+.lp-quiet {
+  color: var(--lp-dim);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.lp-links a:hover,
+.lp-quiet:hover {
+  color: var(--color-ink);
+}
+.lp-nav-end {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 18px;
+  font-size: 14.5px;
+}
+
+/* Buttons: ink pills, 44 high, 36 when small. */
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-page);
+  font-size: 15.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.14) inset,
+    0 8px 18px -8px rgb(20 15 10 / 0.55);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.lp-btn:hover {
+  transform: translateY(-1px);
+}
+.lp-btn:active {
+  transform: translateY(0);
+}
+.lp-btn.is-light {
+  background: var(--color-well);
+  color: var(--color-ink);
+  box-shadow:
+    0 0 0 1px var(--lp-rail),
+    0 6px 14px -10px rgb(20 15 10 / 0.4);
+}
+.lp-btn.is-small {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+/* Hero */
+.lp-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 72px 24px 60px;
+}
+.lp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 999px;
+  background: var(--color-well);
+  box-shadow: 0 0 0 1px var(--lp-rail);
+  color: var(--color-ink);
+  font-size: 14px;
+  text-decoration: none;
+}
+.lp-pill-marks {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--color-page);
+}
+.lp-title {
+  margin: 28px 0 0;
+  font-family: var(--font-literata), Georgia, serif;
+  font-size: clamp(38px, 5.3vw, 76px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.lp-title span {
+  display: block;
+  color: color-mix(in oklab, var(--color-ink) 42%, var(--color-page));
+}
+.lp-sub {
+  margin: 26px 0 0;
+  max-width: 34em;
+  color: var(--lp-dim);
+  font-size: 19px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.lp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 34px;
+}
+.lp-fine {
+  margin: 16px 0 0;
+  color: var(--lp-dim);
+  font-size: 13.5px;
+}
+
+/* The stage: Tend itself, on a sheet of warm paper ruled like a ledger. */
+.lp-stage {
+  position: relative;
+  margin: 0 18px;
+  padding: 84px 40px 44px;
+  overflow: hidden;
+  border-radius: 22px;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 55%,
+      color-mix(in oklab, var(--lp-paper) 80%, transparent) 100%
+    ),
+    linear-gradient(rgb(160 90 40 / 0.1) 1px, transparent 1px) 0 0 / 100% 28px,
+    linear-gradient(90deg, rgb(160 90 40 / 0.1) 1px, transparent 1px) 0 0 /
+      112px 100%,
+    radial-gradient(
+      120% 90% at 50% 0%,
+      #fbd7b8 0%,
+      #f7b98d 40%,
+      var(--lp-orange) 100%
+    );
+  box-shadow: 0 0 0 1px rgb(160 90 40 / 0.18) inset;
+}
+
+/* The app, at Tend's own sizes: a 240 sidebar on the page colour, and the
+   work on a raised sheet with an 8px gutter, as in the real thing. */
+.lp-app {
+  position: relative;
+  display: grid;
+  grid-template-columns: 216px 1fr;
+  max-width: 1120px;
+  height: 640px;
+  margin: 0 auto;
+  padding: 8px 8px 8px 0;
+  border-radius: 16px;
+  background: var(--color-page);
+  box-shadow:
+    0 0 0 1px rgb(40 25 10 / 0.12),
+    0 30px 60px -20px rgb(90 40 10 / 0.45);
+  color: var(--color-ink);
+  font-size: 13px;
+  text-align: left;
+  overflow: hidden;
+  user-select: none;
+}
+.lp-app svg {
+  flex: none;
+}
+
+.lp-side {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 10px 12px 14px;
+  color: var(--color-soft);
+}
+.lp-side-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 40px;
+  padding: 0 4px;
+}
+.lp-brandline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+.lp-find {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  margin: 4px 0 10px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--color-well);
+  box-shadow: 0 0 0 1px var(--color-edge);
+  color: var(--lp-dim);
+}
+.lp-find kbd {
+  margin-left: auto;
+  font: inherit;
+  font-size: 12px;
+}
+.lp-nav-list,
+.lp-tree {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lp-nav-list li,
+.lp-tree li,
+.lp-book {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.lp-nav-list li.is-on,
+.lp-tree li.is-on {
+  background: var(--color-wash);
+  color: var(--color-ink);
+  font-weight: 600;
+  background: color-mix(in oklab, var(--color-ink) 7%, transparent);
+}
+.lp-count {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-page);
+  font-size: 11px;
+  font-weight: 700;
+}
+.lp-side-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 4px 6px;
+  color: var(--lp-dim);
+  font-size: 12px;
+}
+.lp-side-head span {
+  display: inline-flex;
+  gap: 10px;
+}
+.lp-book {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.lp-book svg:last-child {
+  margin-left: auto;
+  color: var(--lp-dim);
+}
+.lp-tree {
+  margin-left: 14px;
+  padding-left: 8px;
+  border-left: 1px solid var(--color-edge);
+}
+.lp-tree li {
+  height: 30px;
+  font-size: 12.5px;
+}
+.lp-me-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: 0 6px;
+}
+.lp-me-row b,
+.lp-me-row small {
+  display: block;
+}
+.lp-me-row b {
+  color: var(--color-ink);
+}
+.lp-me-row small {
+  color: var(--lp-dim);
+  font-size: 11.5px;
+}
+
+/* The raised sheet: title and menus, toolbar, then the grid with Fin
+   beside it. */
+.lp-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 12px;
+  background: var(--color-well);
+  box-shadow: 0 0 0 1px var(--color-edge);
+  overflow: hidden;
+}
+.lp-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px 6px 18px;
+}
+.lp-name,
+.lp-menus {
+  margin: 0;
+}
+.lp-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+.lp-name span {
+  margin-left: 6px;
+  color: var(--lp-dim);
+  font-size: 12px;
+  font-weight: 400;
+}
+.lp-menus {
+  display: flex;
+  gap: 14px;
+  margin-top: 3px;
+  color: var(--color-soft);
+  font-size: 12.5px;
+}
+.lp-bar-end {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--lp-dim);
+}
+.lp-here {
+  display: flex;
+  padding-right: 4px;
+}
+.lp-here > span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: var(--color-well);
+  box-shadow:
+    0 0 0 2px var(--color-well),
+    0 0 0 3.5px var(--c);
+}
+.lp-askfin {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--color-ink) 7%, transparent);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.lp-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  height: 40px;
+  padding: 0 16px;
+  border-top: 1px solid var(--color-edge);
+  border-bottom: 1px solid var(--color-edge);
+  color: var(--color-soft);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.lp-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--color-edge);
+}
+.lp-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 12.5px;
+}
+.lp-select.is-small {
+  gap: 6px;
+}
+.lp-tool-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+  font-size: 12.5px;
+}
+.lp-tool-end > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lp-body {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  flex: 1;
+  min-height: 0;
+}
+.lp-work {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.lp-fx {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  border-bottom: 1px solid var(--color-edge);
+  font-size: 12.5px;
+}
+.lp-fx-name {
+  width: 84px;
+  padding-left: 16px;
+  border-right: 1px solid var(--color-edge);
+  color: var(--color-soft);
+  line-height: 32px;
+}
+.lp-fx-f {
+  padding: 0 10px 0 12px;
+  color: var(--lp-dim);
+  font-style: italic;
+}
+.lp-gridwrap {
+  flex: 1;
+  overflow: hidden;
+}
+.lp-grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+.lp-grid th,
+.lp-grid td {
+  height: 28px;
+  padding: 0 8px;
+  border-right: 1px solid var(--color-edge);
+  border-bottom: 1px solid var(--color-edge);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+.lp-grid thead th {
+  height: 26px;
+  background: var(--color-shell);
+  color: var(--color-soft);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.lp-grid thead th:nth-child(2) {
+  width: 64px;
+}
+.lp-grid thead th:nth-child(3) {
+  width: 46%;
+}
+.lp-grid .lp-corner {
+  width: 40px;
+}
+.lp-grid tbody th {
+  background: var(--color-shell);
+  color: var(--lp-dim);
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+}
+.lp-grid .num {
+  text-align: right;
+}
+.lp-grid .is-head td {
+  font-weight: 600;
+}
+.lp-grid td.is-picked {
+  box-shadow: 0 0 0 2px var(--color-ink) inset;
+}
+.lp-grid .is-fresh td {
+  background: color-mix(in srgb, var(--lp-orange) 10%, transparent);
+}
+/* An agent on a cell: the cell wears its colour, as in Tend's sheet. */
+.lp-grid td.is-held {
+  box-shadow: 0 0 0 2px var(--c) inset;
+  background: color-mix(in srgb, var(--c) 7%, transparent);
+}
+.lp-tick {
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--color-ok-soft);
+  color: var(--color-ok);
+  font-size: 11px;
+  font-weight: 600;
+}
+.lp-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 8px;
+  border-top: 1px solid var(--color-edge);
+  color: var(--color-soft);
+  font-size: 12.5px;
+}
+.lp-tabs > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+}
+.lp-tabs > span.is-on {
+  background: color-mix(in oklab, var(--color-ink) 7%, transparent);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.lp-tabs em {
+  margin-left: auto;
+  padding-right: 8px;
+  color: var(--lp-dim);
+  font-style: normal;
+  font-size: 12px;
+}
+
+/* Fin's panel. */
+.lp-ask {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid var(--color-edge);
+}
+.lp-ask-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 12px 0 14px;
+  border-bottom: 1px solid var(--color-edge);
+  color: var(--lp-dim);
+}
+.lp-ask-top b {
+  color: var(--color-ink);
+}
+.lp-ask-top span {
+  flex: 1;
+  font-size: 12px;
+}
+.lp-ask-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+  padding: 14px 12px;
+  overflow: hidden;
+}
+.lp-bubble {
+  align-self: flex-end;
+  max-width: 88%;
+  margin: 0;
+  padding: 9px 13px;
+  border-radius: 18px;
+  background: var(
+    --color-bubble,
+    color-mix(in oklab, var(--color-ink) 7%, transparent)
+  );
+  line-height: 1.45;
+}
+.lp-checked {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--color-soft);
+  font-size: 12px;
+}
+.lp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 13px;
+  border-radius: 14px;
+  background: var(--color-shell);
+  box-shadow: 0 0 0 1px var(--color-edge);
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.4s ease-out,
+    transform 0.4s ease-out;
+}
+.lp-card.is-in {
+  opacity: 1;
+  transform: none;
+}
+.lp-card p {
+  margin: 0;
+}
+.lp-card-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+.lp-card-head svg:last-child {
+  margin-left: auto;
+  color: var(--lp-dim);
+}
+.lp-answer {
+  line-height: 1.5;
+}
+.lp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.lp-chips code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--color-ink) 6%, transparent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.lp-card-foot {
+  color: var(--lp-dim);
+  font-size: 11.5px;
+}
+.lp-ask-actions {
+  display: flex;
+  gap: 4px;
+}
+.lp-ask-actions .lp-btn {
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  box-shadow: none;
+}
+.lp-ask-actions .lp-btn.is-light {
+  box-shadow: 0 0 0 1px var(--color-edge);
+}
+.lp-compose {
+  margin: 0 10px 10px;
+  padding: 10px 12px 8px;
+  border-radius: 16px;
+  background: var(--color-well);
+  box-shadow:
+    0 0 0 1px var(--color-edge),
+    0 8px 18px -12px rgb(0 0 0 / 0.3);
+}
+.lp-compose p {
+  margin: 0 0 10px;
+  color: var(--lp-dim);
+}
+.lp-compose > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-soft);
+  font-size: 12px;
+}
+.lp-compose b {
+  color: var(--color-ink);
+}
+.lp-compose-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+.lp-send {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: color-mix(in oklab, var(--color-ink) 8%, transparent);
+}
+/* Notes that float over the stage, as if they had just arrived. */
+.lp-float {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.86);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 0 0 1px rgb(40 25 10 / 0.1),
+    0 14px 30px -14px rgb(90 40 10 / 0.5);
+  font-size: 13.5px;
+  color: #1b1b1a;
+}
+.lp-float em {
+  color: #6b6560;
+  font-style: normal;
+  font-size: 12px;
+}
+.lp-float.is-left {
+  top: 24px;
+  left: 7%;
+}
+.lp-float.is-right {
+  top: 24px;
+  right: 7%;
+}
+
+/* The bottom rule: small capitals, like a ledger's footer. */
+.lp-ticker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 28px;
+  border-top: 1px solid var(--lp-rail);
+  color: var(--lp-dim);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.lp-ticker span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.lp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-hot);
+}
+
+@media (max-width: 1100px) {
+  .lp-app {
+    grid-template-columns: 1fr;
+    padding-left: 8px;
+  }
+  .lp-side {
+    display: none;
+  }
+}
+@media (max-width: 820px) {
+  .lp-links {
+    display: none;
+  }
+  .lp-nav {
+    grid-template-columns: 1fr auto;
+  }
+  .lp-stage {
+    margin: 0 10px;
+    padding: 70px 12px 12px;
+  }
+  .lp-app {
+    height: auto;
+  }
+  .lp-body {
+    grid-template-columns: 1fr;
+  }
+  .lp-work,
+  .lp-toolbar,
+  .lp-bar-end,
+  .lp-float.is-right {
+    display: none;
+  }
+  .lp-ask {
+    border-left: 0;
+  }
+  .lp-float.is-left {
+    left: 14px;
+    top: 16px;
+  }
+  .lp-ticker span:nth-child(3) {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .lp-pill-marks {
+    display: none;
+  }
+  .lp-pill {
+    padding-left: 14px;
+    font-size: 13px;
+  }
+  .lp-quiet {
+    display: none;
+  }
+  .lp-sub {
+    font-size: 17px;
+  }
+  .lp-ticker span:nth-child(2) {
+    display: none;
+  }
+}
+/* ---- The stage in motion ---- */
+.lp-stage {
+  isolation: isolate;
+}
+.lp-float {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  transition:
+    opacity 0.45s var(--ease-out, ease-out),
+    transform 0.45s var(--ease-out, ease-out);
+}
+.lp-float.is-in {
+  opacity: 1;
+  transform: none;
+}
+.lp-float.is-chart {
+  gap: 12px;
+}
+.lp-chart small,
+.lp-chart b {
+  display: block;
+}
+.lp-chart small {
+  color: #6b6560;
+  font-size: 11.5px;
+}
+.lp-chart b {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.lp-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 30px;
+}
+.lp-bars i {
+  width: 10px;
+  border-radius: 3px 3px 1px 1px;
+  background: #3fa56a;
+  transition: height 0.7s var(--ease-out, ease-out);
+}
+.lp-bars i + i {
+  background: color-mix(in srgb, #3fa56a 55%, white);
+}
+
+.lp-tick,
+.lp-checked,
+.lp-tick.is-in,
+.lp-checked.is-in {
+  transform: none;
+}
+.lp-grid tr td {
+  transition: background-color 0.5s ease-out;
+}
+.lp-by {
+  margin-left: 8px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #e07a43 14%, transparent);
+  color: #a24d1d;
+  font-size: 11px;
+  font-weight: 600;
+}
+.lp-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 15px;
+  margin-left: 1px;
+  vertical-align: -3px;
+  background: #e07a43;
+  animation: lp-blink 0.9s steps(1) infinite;
+}
+@keyframes lp-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.lp-btn.is-pressed {
+  transform: scale(0.96);
+}
+.lp-btn.is-done {
+  background: var(--color-ok);
+}
+
+/* Cursors: a pointer in each one's colour, and a name tag beside it. */
+.lp-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+  transition: transform 0.75s cubic-bezier(0.3, 0.7, 0.2, 1);
+  will-change: transform;
+}
+.lp-cursor svg {
+  flex: none;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.25));
+}
+.lp-cursor b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 13px 0 0 -2px;
+  padding: 3px 8px;
+  border-radius: 999px 999px 999px 4px;
+  background: var(--c);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px -4px rgb(0 0 0 / 0.4);
+}
+.lp-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 6px;
+  border-left: 1px solid rgb(255 255 255 / 0.4);
+  font-weight: 500;
+  opacity: 0.92;
+}
+.lp-keys svg {
+  width: 13px;
+  height: 13px;
+  filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-float,
+  .lp-tick,
+  .lp-checked,
+  .lp-card,
+  .lp-bars i {
+    transition: none;
+  }
+}
+
+/* Faces in the list and on the cursor tags. */
+.lp-me {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3a3633, #1b1b1a);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.lp-me.is-tag {
+  background: #fff;
+  color: #1b1b1a;
+  font-size: 9.5px;
+}
+.lp-cursor b {
+  padding: 2px 9px 2px 3px;
+}
+.lp-cursor b .agent-avatar {
+  flex: none;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* ---- How it works ---- */
+.lp-how {
+  border-top: 1px solid var(--lp-rail);
+}
+.lp-sec-head {
+  position: relative;
+  padding: 88px 28px 56px;
+  border-bottom: 1px solid var(--lp-rail);
+}
+.lp-sec-head::before,
+.lp-sec-head::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  width: 9px;
+  height: 9px;
+  background:
+    linear-gradient(var(--lp-dim), var(--lp-dim)) center / 1px 100% no-repeat,
+    linear-gradient(var(--lp-dim), var(--lp-dim)) center / 100% 1px no-repeat;
+}
+.lp-sec-head::before {
+  left: -5px;
+}
+.lp-sec-head::after {
+  right: -5px;
+}
+.lp-h2 {
+  margin: 0;
+  max-width: 18ch;
+  font-family: var(--font-literata), Georgia, serif;
+  font-size: clamp(34px, 4.4vw, 58px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.lp-h2 span {
+  display: block;
+  color: color-mix(in oklab, var(--color-ink) 42%, var(--color-page));
+}
+.lp-sec-sub {
+  max-width: 34em;
+  margin: 18px 0 0;
+  color: var(--lp-dim);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.lp-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lp-step {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  align-content: start;
+  padding: 36px 28px 40px;
+}
+.lp-step + .lp-step {
+  border-left: 1px solid var(--lp-rail);
+}
+.lp-step-n {
+  margin: 0;
+  color: var(--lp-dim);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.lp-step h3 {
+  margin: 12px 0 0;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.lp-step > p:not(.lp-step-n) {
+  margin: 10px 0 0;
+  color: var(--lp-dim);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+/* Pieces of the real thing, on a warm paper tray. */
+.lp-shot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+  min-height: 268px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--color-well);
+  box-shadow:
+    0 0 0 1px var(--color-edge),
+    0 0 0 8px color-mix(in srgb, var(--lp-orange) 14%, var(--color-page)),
+    0 0 0 9px rgb(160 90 40 / 0.16),
+    0 20px 40px -24px rgb(90 40 10 / 0.45);
+  font-size: 13px;
+}
+.lp-shot p {
+  margin: 0;
+}
+.lp-shot-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+.lp-shot-title svg:last-child {
+  margin-left: auto;
+  color: var(--lp-dim);
+}
+.lp-shot-sub {
+  color: var(--lp-dim);
+  font-size: 12px;
+}
+.lp-shot-sub b {
+  display: block;
+  color: var(--color-ink);
+  font-size: 13px;
+}
+.lp-accts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--color-edge);
+}
+.lp-accts li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+}
+.lp-accts li + li {
+  border-top: 1px solid var(--color-edge);
+}
+.lp-accts b,
+.lp-accts small {
+  display: block;
+}
+.lp-accts small {
+  color: var(--lp-dim);
+  font-size: 11.5px;
+}
+.lp-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  box-shadow: 0 0 0 1px var(--color-edge);
+}
+.lp-accts em {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 9px;
+  box-shadow: 0 0 0 1px var(--color-edge);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+}
+.lp-accts em.is-ok {
+  box-shadow: none;
+  background: var(--color-ok-soft);
+  color: var(--color-ok);
+}
+.lp-q {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.lp-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.lp-choices span {
+  padding: 5px 10px;
+  border-radius: 9px;
+  box-shadow: 0 0 0 1px var(--color-edge);
+}
+.lp-choices span.is-on {
+  background: var(--color-ink);
+  color: var(--color-page);
+  box-shadow: none;
+}
+.lp-shot-foot {
+  margin-top: auto !important;
+  color: var(--lp-dim);
+  font-size: 12px;
+}
+.lp-shot.is-ask {
+  justify-content: flex-end;
+}
+.lp-asked {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: var(
+    --color-bubble,
+    color-mix(in oklab, var(--color-ink) 7%, transparent)
+  );
+}
+.lp-said {
+  display: flex;
+  gap: 8px;
+  line-height: 1.5;
+}
+.lp-said svg {
+  flex: none;
+  margin-top: 2px;
+}
+.lp-compose.is-small {
+  margin: 6px 0 0;
+}
+
+.lp-promises {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--lp-rail);
+}
+.lp-promises li {
+  display: flex;
+  gap: 10px;
+  padding: 22px 28px;
+  color: var(--lp-dim);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.lp-promises li + li {
+  border-left: 1px solid var(--lp-rail);
+}
+.lp-promises svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-ink);
+}
+.lp-promises b {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .lp-steps,
+  .lp-promises {
+    grid-template-columns: 1fr;
+  }
+  .lp-step + .lp-step,
+  .lp-promises li + li {
+    border-left: 0;
+    border-top: 1px solid var(--lp-rail);
+  }
+  .lp-sec-head {
+    padding: 64px 20px 40px;
+  }
+  .lp-step {
+    padding: 28px 20px 32px;
+  }
+}
+
+/* ---- The sections after it ---- */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.lp) {
+    scroll-behavior: smooth;
+  }
+}
+.lp section[id] {
+  scroll-margin-top: 12px;
+}
+.lp :is(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+.lp-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.lp-sec {
+  border-top: 1px solid var(--lp-rail);
+}
+.lp-sec-head.is-split {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 25em);
+  align-items: end;
+  gap: 32px;
+}
+.lp-sec-head.is-split .lp-sec-sub {
+  margin: 0 0 6px;
+}
+
+/* A sheet of ruled paper with a window of Tend lying on it. */
+.lp-tray {
+  --lp-line: rgb(40 80 150 / 0.1);
+  margin: 18px;
+  padding: 44px 40px;
+  border-radius: 22px;
+  background:
+    linear-gradient(var(--lp-line) 1px, transparent 1px) 0 0 / 100% 28px,
+    linear-gradient(90deg, var(--lp-line) 1px, transparent 1px) 0 0 / 112px 100%,
+    linear-gradient(to bottom, #a9c6f8, #dce8fc);
+  box-shadow: 0 0 0 1px rgb(40 80 150 / 0.16) inset;
+}
+.lp-win {
+  max-width: 1080px;
+  margin: 0 auto;
+  border-radius: 14px;
+  background: var(--color-well);
+  box-shadow:
+    0 0 0 1px rgb(20 30 50 / 0.12),
+    0 28px 50px -24px rgb(20 40 90 / 0.5);
+  font-size: 13px;
+  overflow: hidden;
+}
+.lp-win > .lp-bar {
+  height: 52px;
+  border-bottom: 1px solid var(--color-edge);
+}
+.lp-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-right: 6px;
+  color: var(--color-ink);
+  font-weight: 500;
+}
+.lp-win-body {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+}
+.lp-win .lp-grid th,
+.lp-win .lp-grid td {
+  height: 32px;
+}
+.lp-shared thead th:nth-child(3) {
+  width: 38%;
+}
+.lp-shared thead th:nth-child(6) {
+  width: 84px;
+}
+.lp-shared td {
+  position: relative;
+}
+.lp-shared td.is-theirs {
+  overflow: visible;
+}
+/* Somebody on a cell, as Tend marks it: an outline and a name on top. */
+.lp-shared td.is-theirs::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--c);
+  background: color-mix(in srgb, var(--c) 8%, transparent);
+}
+.lp-shared td.is-theirs i {
+  position: absolute;
+  left: -1px;
+  bottom: calc(100% + 1px);
+  z-index: 1;
+  padding: 0 6px;
+  border-radius: 5px 5px 5px 0;
+  background: var(--c);
+  color: #fff;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 18px;
+}
+/* On a name the tag goes to the other end, clear of the words above. */
+.lp-shared td.is-theirs:nth-child(3) i {
+  left: auto;
+  right: -1px;
+  border-radius: 5px 5px 0 5px;
+}
+.lp-shared td.is-theirs:not(.is-now)::after {
+  opacity: 0.45;
+}
+.lp-shared td.is-theirs:not(.is-now) i {
+  opacity: 0.6;
+}
+.lp-talk {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--color-edge);
+}
+.lp-talk p {
+  margin: 0;
+}
+.lp-talk-in {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  padding: 16px 14px;
+}
+.lp-talk .lp-compose.is-small {
+  margin: 0 10px 10px;
+}
+.lp-talk .lp-compose.is-small > p {
+  margin-bottom: 10px;
+}
+.lp-from {
+  display: flex;
+  align-self: flex-end;
+  align-items: center;
+  gap: 6px;
+  color: var(--lp-dim);
+  font-size: 12px;
+}
+.lp-talk .lp-asked,
+.lp-then .lp-asked {
+  margin-left: auto;
+}
+.lp-talk .lp-ask-actions {
+  padding-left: 28px;
+}
+.lp-initial {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 650;
+}
+
+/* The three of them. Pressing one shows the sheet from where they sit. */
+.lp-people {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--lp-rail);
+}
+/* Only where there is no room for it beside each of them. */
+.lp-now {
+  display: none;
+}
+.lp-people button {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 16px;
+  padding: 26px 28px 28px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.lp-people button + button {
+  border-left: 1px solid var(--lp-rail);
+}
+.lp-people button::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--c);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease-out;
+}
+.lp-people button[aria-pressed="true"]::before {
+  transform: none;
+}
+.lp-people button:hover,
+.lp-people button[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--color-well) 70%, transparent);
+}
+.lp-people button:focus-visible {
+  outline-offset: -3px;
+}
+.lp-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lp-person b,
+.lp-person small {
+  display: block;
+}
+.lp-person b {
+  font-size: 18px;
+  font-weight: 650;
+}
+.lp-person small {
+  color: var(--lp-dim);
+  font-size: 14px;
+}
+.lp-person em {
+  align-self: flex-start;
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 9px;
+  box-shadow: 0 0 0 1px var(--color-edge);
+  background: var(--color-well);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+}
+.lp-does {
+  color: var(--lp-dim);
+  font-size: 15.5px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.lp-brings {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14.5px;
+}
+.lp-brings svg {
+  margin-right: 4px;
+}
+
+/* Accounts: the list down one side, and what the chosen one puts in. */
+.lp-accounts {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+}
+.lp-from-where,
+.lp-tabs-list {
+  display: flex;
+  flex-direction: column;
+}
+.lp-from-where {
+  border-right: 1px solid var(--lp-rail);
+}
+.lp-tabs-list {
+  flex: 4;
+}
+.lp-tabs-list > *,
+.lp-other {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 18px 28px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.lp-tabs-list > * + *,
+.lp-other {
+  border-top: 1px solid var(--lp-rail);
+}
+.lp-tabs-list button {
+  position: relative;
+  cursor: pointer;
+}
+.lp-tabs-list button::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -1px;
+  width: 2px;
+  background: var(--color-ink);
+  transform: scaleY(0);
+  transition: transform 0.2s ease-out;
+}
+.lp-tabs-list button[aria-selected="true"]::before {
+  transform: none;
+}
+.lp-tabs-list button:hover,
+.lp-tabs-list button[aria-selected="true"] {
+  background: color-mix(in oklab, var(--color-well) 70%, transparent);
+}
+.lp-tabs-list button:focus-visible {
+  outline-offset: -3px;
+}
+.lp-from-where .lp-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--color-well);
+}
+.lp-from-where b,
+.lp-from-where small {
+  display: block;
+}
+.lp-from-where b {
+  font-size: 17px;
+  font-weight: 650;
+}
+.lp-from-where small {
+  margin-top: 2px;
+  color: var(--lp-dim);
+  font-size: 14px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.lp-tray.is-flush {
+  --lp-line: rgb(30 110 70 / 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 36px;
+  background:
+    linear-gradient(var(--lp-line) 1px, transparent 1px) 0 0 / 100% 28px,
+    linear-gradient(90deg, var(--lp-line) 1px, transparent 1px) 0 0 / 112px 100%,
+    linear-gradient(to bottom, #a8d9bb, #ddf1e4);
+  box-shadow: 0 0 0 1px rgb(30 110 70 / 0.16) inset;
+}
+.lp-lands {
+  width: 100%;
+}
+.lp-lands-scroll {
+  overflow-x: auto;
+}
+.lp-landed {
+  table-layout: auto;
+}
+.lp-landed thead th,
+.lp-landed thead th:nth-child(n) {
+  width: auto;
+  height: 34px;
+  background: var(--color-shell);
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+.lp-landed thead th.num {
+  text-align: right;
+}
+.lp-landed tr > :last-child {
+  border-right: 0;
+}
+.lp-lands .lp-tabs {
+  margin: 0;
+  border-top: 0;
+}
+.lp-then {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(100%, 400px);
+  margin-left: auto;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--color-well);
+  box-shadow:
+    0 0 0 1px rgb(20 50 35 / 0.12),
+    0 20px 40px -24px rgb(10 60 35 / 0.5);
+  font-size: 14px;
+}
+.lp-then p {
+  margin: 0;
+}
+
+/* Questions */
+.lp-questions {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+}
+.lp-questions > h2 {
+  padding: 72px 28px;
+}
+.lp-questions > div {
+  border-left: 1px solid var(--lp-rail);
+}
+.lp-questions details + details {
+  border-top: 1px solid var(--lp-rail);
+}
+.lp-questions summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.lp-questions summary::-webkit-details-marker {
+  display: none;
+}
+.lp-questions summary:focus-visible {
+  outline-offset: -3px;
+}
+.lp-questions summary svg {
+  flex: none;
+  color: var(--lp-dim);
+  transition: transform 0.2s ease-out;
+}
+.lp-questions details[open] summary svg {
+  transform: rotate(45deg);
+}
+.lp-questions details p {
+  max-width: 62ch;
+  margin: 0;
+  padding: 0 28px 28px;
+  color: var(--lp-dim);
+  font-size: 16.5px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* The end: the hero's paper again, with how to have it on it. */
+.lp-end {
+  border-top: 1px solid var(--lp-rail);
+}
+.lp-end-paper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 18px;
+  padding: 88px 24px 64px;
+  border-radius: 22px;
+  background:
+    linear-gradient(rgb(160 90 40 / 0.1) 1px, transparent 1px) 0 0 / 100% 28px,
+    linear-gradient(90deg, rgb(160 90 40 / 0.1) 1px, transparent 1px) 0 0 /
+      112px 100%,
+    radial-gradient(
+      120% 110% at 50% 100%,
+      #fbd7b8 0%,
+      #f7b98d 45%,
+      var(--lp-orange) 100%
+    );
+  box-shadow: 0 0 0 1px rgb(160 90 40 / 0.18) inset;
+  color: #1b1b1a;
+  text-align: center;
+}
+.lp-end-paper .lp-h2 {
+  max-width: none;
+}
+.lp-end-paper .lp-sec-sub {
+  color: #4a2a14;
+}
+.lp-get {
+  position: relative;
+  width: min(100%, 560px);
+  margin-top: 92px;
+}
+.lp-peek {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 12px);
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  transform: translateX(-50%);
+}
+.lp-get-card {
+  position: relative;
+  padding: 8px;
+  border-radius: 22px;
+  background: #fffdfa;
+  box-shadow:
+    0 0 0 1px rgb(90 40 10 / 0.14),
+    0 22px 40px -20px rgb(90 40 10 / 0.6);
+  text-align: left;
+}
+.lp-get-ways {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.lp-get-ways button {
+  height: 44px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: #6b5f58;
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lp-get-ways button:hover {
+  color: #1b1b1a;
+}
+.lp-get-ways button[aria-pressed="true"] {
+  background: #f3ece4;
+  color: #1b1b1a;
+}
+.lp-get-card button:focus-visible {
+  outline: 2px solid #1b1b1a;
+  outline-offset: 2px;
+}
+/* As tall as the longer of the two, so that nothing under it moves. */
+.lp-get-words {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 136px;
+  padding: 18px 8px 8px 14px;
+}
+.lp-get-words pre {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: #1b1b1a;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lp-get-words pre.is-said {
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.lp-get-copy {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #1b1b1a;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lp-get-note {
+  margin: 0;
+  padding: 12px 14px 10px;
+  border-top: 1px solid rgb(90 40 10 / 0.12);
+  color: #6b5f58;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.lp-get + .lp-btn {
+  margin-top: 26px;
+}
+
+.lp-foot {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 22px 40px;
+  padding: 36px 28px 44px;
+  border-top: 1px solid var(--lp-rail);
+}
+.lp-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  font-size: 14.5px;
+}
+.lp-foot nav a {
+  color: var(--lp-dim);
+  text-decoration: none;
+}
+.lp-foot nav a:hover {
+  color: var(--color-ink);
+}
+.lp-foot p {
+  grid-column: 1 / -1;
+  max-width: 78ch;
+  margin: 0;
+  color: var(--lp-dim);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .lp-sec-head.is-split,
+  .lp-accounts,
+  .lp-questions,
+  .lp-foot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-sec-head.is-split {
+    gap: 18px;
+  }
+  /* Whoever or whatever is pressed changes the picture, so on a small screen
+     they stand right above it, in one row, and say the rest underneath. */
+  #together {
+    display: flex;
+    flex-direction: column;
+  }
+  #together .lp-people {
+    order: 1;
+    border-top: 0;
+  }
+  #together .lp-tray {
+    order: 2;
+  }
+  #together .lp-promises {
+    order: 3;
+  }
+  .lp-people button {
+    display: block;
+    padding: 18px 8px 14px;
+  }
+  .lp-people button::before {
+    top: auto;
+    bottom: -1px;
+  }
+  .lp-person {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+  }
+  .lp-person em {
+    align-self: center;
+    margin: 4px 0 0;
+  }
+  .lp-does,
+  .lp-brings,
+  .lp-person small,
+  .lp-tabs-list small {
+    display: none;
+  }
+  .lp-now {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 84px;
+    margin: 0;
+    padding: 16px 20px;
+    border-top: 1px solid var(--lp-rail);
+    color: var(--lp-dim);
+    font-size: 15.5px;
+    line-height: 1.45;
+  }
+  .lp-people .lp-now {
+    grid-column: 1 / -1;
+  }
+  .lp-now svg {
+    flex: none;
+  }
+  .lp-tray,
+  .lp-tray.is-flush,
+  .lp-end-paper {
+    margin: 10px;
+  }
+  .lp-tray,
+  .lp-tray.is-flush {
+    padding: 16px 12px;
+  }
+  .lp-win-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-talk {
+    border-top: 1px solid var(--color-edge);
+    border-left: 0;
+  }
+  .lp-from-where {
+    display: contents;
+  }
+  .lp-tabs-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .lp-tabs-list > * {
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 4px 14px;
+    text-align: center;
+  }
+  .lp-tabs-list > * + * {
+    border-top: 0;
+    border-left: 1px solid var(--lp-rail);
+  }
+  .lp-tabs-list b {
+    font-size: 14px;
+  }
+  .lp-tabs-list button::before {
+    inset: auto 0 -1px 0;
+    width: auto;
+    height: 2px;
+    transform: scaleX(0);
+  }
+  .lp-accounts .lp-tray {
+    order: 1;
+  }
+  .lp-other {
+    order: 2;
+    padding: 18px 20px;
+  }
+  .lp-questions > h2 {
+    padding: 56px 20px 32px;
+  }
+  .lp-questions > div {
+    border-top: 1px solid var(--lp-rail);
+    border-left: 0;
+  }
+  .lp-questions summary {
+    padding: 20px;
+  }
+  .lp-questions details p {
+    padding: 0 20px 24px;
+  }
+  .lp-foot {
+    padding: 32px 20px 40px;
+  }
+}
+@media (max-width: 520px) {
+  .lp-end-paper {
+    padding: 64px 14px 44px;
+  }
+  .lp-get-words {
+    flex-direction: column;
+    min-height: 200px;
+  }
+  .lp-get-words pre {
+    flex: none;
+    width: 100%;
+    font-size: 13px;
+  }
+  .lp-get-words pre.is-said {
+    font-size: 17px;
+  }
+  .lp-get-copy {
+    margin-top: auto;
+  }
+  /* The sheet keeps what the story needs: what, out and the receipt. */
+  .lp-shared :is(th, td):nth-child(2),
+  .lp-shared :is(th, td):nth-child(4) {
+    display: none;
+  }
+  .lp-shared thead th:nth-child(3) {
+    width: 46%;
+  }
+}
+
+/* These stay light in the dark, and so do the marks on them. */
+.lp-float,
+.lp-end-paper {
+  color-scheme: light;
+}
+.lp-pill i {
+  font-style: normal;
+}
+@media (max-width: 520px) {
+  .lp-pill i {
+    display: none;
+  }
+}
+
+/* What Tend keeps. Read, not looked at: a name on the left, a plain answer on
+   the right, ruled the same way as the front page. */
+.lp-nav.is-plain {
+  grid-template-columns: 1fr auto;
+}
+.lp-privacy-head {
+  padding: 84px 28px 64px;
+}
+.lp-privacy {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+  border-top: 1px solid var(--lp-rail);
+}
+.lp-privacy h2 {
+  margin: 0;
+  padding: 32px 28px;
+  font-family: var(--font-literata), Georgia, serif;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.lp-privacy dl {
+  margin: 0;
+  border-left: 1px solid var(--lp-rail);
+}
+.lp-privacy dl > div {
+  padding: 24px 28px;
+}
+.lp-privacy dl > div + div {
+  border-top: 1px solid var(--lp-rail);
+}
+.lp-privacy dt {
+  font-size: 17px;
+  font-weight: 600;
+}
+.lp-privacy dd {
+  max-width: 62ch;
+  margin: 6px 0 0;
+  color: var(--lp-dim);
+  font-size: 16.5px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.lp-privacy dd a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .lp-privacy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-privacy-head {
+    padding: 56px 20px 44px;
+  }
+  .lp-privacy h2 {
+    padding: 32px 20px 8px;
+  }
+  .lp-privacy dl {
+    border-left: 0;
+  }
+  .lp-privacy dl > div {
+    padding: 18px 20px;
+  }
+}

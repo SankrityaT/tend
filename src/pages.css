@@ -1,0 +1,1106 @@
+/* A page in Tend that is not a sheet: one column of paper, one title, and
+   cards for what belongs together. Month end, versions, settings, accounts
+   and files, history, agents and memory all stand on this. */
+@layer components {
+  .tend-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .tend-page {
+    display: grid;
+    gap: 24px;
+    width: 100%;
+    max-width: 984px;
+    margin: 0 auto;
+    padding: 36px 32px 72px;
+  }
+  .tend-page > * {
+    min-width: 0;
+  }
+  .tend-page-head h1 {
+    margin: 0;
+    color: var(--t-ink);
+    font-size: 24px;
+    font-weight: 640;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .tend-page-head p {
+    margin: 6px 0 0;
+    max-width: 60ch;
+    color: var(--t-muted);
+    font-size: 14px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .tend-card {
+    border-radius: 14px;
+    background: var(--t-card);
+    box-shadow: var(--t-shadow-card);
+  }
+  .tend-quiet {
+    margin: 0;
+    color: var(--t-muted);
+    font-size: 13px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .tend-wrong {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    color: var(--t-danger);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .tend-wrong > svg {
+    margin-top: 2px;
+  }
+  /* A place in the workbook, in a sentence or beside one. It is a way there,
+     so it is drawn like a key and not like a warning. */
+  .tend-ref {
+    display: inline-block;
+    border: 0;
+    border-radius: 6px;
+    padding: 1px 6px;
+    background: var(--color-wash);
+    color: var(--t-ink-soft);
+    font-family: var(--t-font-mono);
+    font-size: 12px;
+    line-height: 18px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .tend-ref:hover {
+    background: var(--color-bubble);
+    color: var(--t-ink);
+  }
+  .tend-text {
+    box-sizing: border-box;
+    width: 100%;
+    height: 36px;
+    border: 0;
+    border-radius: 10px;
+    padding: 0 12px;
+    background: var(--t-surface);
+    box-shadow: inset 0 0 0 1px var(--t-line-strong);
+    color: var(--t-ink);
+    font-size: 14px;
+    outline: none;
+  }
+  .tend-text::placeholder {
+    color: var(--t-muted);
+  }
+  .tend-text:focus {
+    box-shadow: inset 0 0 0 1.5px var(--t-ink);
+  }
+  @media (pointer: coarse) {
+    .tend-text {
+      height: 44px;
+      font-size: 16px;
+    }
+  }
+  @media (max-width: 760px) {
+    .tend-page {
+      gap: 20px;
+      padding: 24px 16px 64px;
+    }
+  }
+
+  /* ---- month end ---- */
+  .month-strip {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .month-chip {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 0 8px;
+    background: transparent;
+    color: var(--t-muted);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+  .month-chip:hover {
+    background: var(--color-wash);
+    color: var(--t-ink);
+  }
+  .month-chip[aria-pressed="true"] {
+    background: color-mix(in oklab, var(--color-ink) 8%, transparent);
+    color: var(--t-ink);
+  }
+  .month-mark {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 99px;
+    box-shadow: inset 0 0 0 1.5px var(--t-line-strong);
+  }
+  .month-chip.is-signed .month-mark {
+    background: var(--t-ink);
+    box-shadow: none;
+    color: var(--t-page);
+  }
+  .month-chip.is-ready .month-mark {
+    box-shadow: inset 0 0 0 1.5px var(--t-ink);
+  }
+  .month-chip.is-open .month-mark {
+    box-shadow:
+      inset 0 0 0 1.5px var(--t-ink),
+      inset 0 0 0 6px var(--t-surface),
+      inset 0 0 0 20px var(--t-ink);
+  }
+  .month-chip.is-empty .month-mark {
+    width: 6px;
+    height: 6px;
+    margin: 7px;
+    background: var(--t-line-strong);
+    box-shadow: none;
+  }
+  .month-chip.is-now .month-mark {
+    border-radius: 99px;
+    box-shadow: none;
+    border: 1.5px dashed var(--t-subtle);
+  }
+  .month-chip.is-moved .month-mark {
+    box-shadow: none;
+    color: var(--t-danger);
+  }
+  .month-card {
+    display: grid;
+    gap: 20px;
+    padding: 20px;
+  }
+  .month-card-head h2,
+  .month-came h2,
+  .month-first h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 640;
+    line-height: 1.35;
+  }
+  .month-card-head p {
+    margin: 2px 0 0;
+    color: var(--t-ink-soft);
+    font-size: 14px;
+  }
+  .month-open {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-radius: 10px;
+    background: var(--t-surface);
+    box-shadow: var(--t-well);
+  }
+  .month-open > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    min-height: 44px;
+    padding: 7px 7px 7px 14px;
+    font-size: 14px;
+  }
+  .month-doings {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+  .month-reopen {
+    display: grid;
+    gap: 8px;
+  }
+  .month-reopen > label {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .month-reopen > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .month-reopen .tend-text {
+    flex: 1 1 240px;
+  }
+  .month-came {
+    display: grid;
+    gap: 12px;
+    padding: 20px;
+  }
+  .month-came dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 4px;
+    margin: 0;
+  }
+  .month-came dl > div {
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: var(--t-surface);
+    box-shadow: var(--t-well);
+  }
+  .month-came dt {
+    color: var(--t-muted);
+    font-size: 13px;
+  }
+  .month-came dd {
+    margin: 2px 0 0;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+  }
+  .month-came small {
+    color: var(--t-muted);
+    font-size: 13px;
+  }
+  .month-lines {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .month-first {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    padding: 24px;
+  }
+  .month-first p {
+    max-width: 52ch;
+    margin: 0 0 16px;
+    color: var(--t-muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  @container thing (max-width: 560px) {
+    .month-strip {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .month-card {
+      padding: 14px;
+    }
+  }
+
+  .tend-find {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    border-radius: 10px;
+    padding: 0 8px 0 12px;
+    background: var(--t-surface);
+    box-shadow: inset 0 0 0 1px var(--t-line-strong);
+    color: var(--t-muted);
+  }
+  .tend-find:focus-within {
+    box-shadow: inset 0 0 0 1.5px var(--t-ink);
+  }
+  .tend-find > input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--t-ink);
+    font-size: 14px;
+    outline: none;
+  }
+  .tend-find > button {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 6px;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+  }
+  .tend-find > button:hover {
+    background: var(--color-wash);
+    color: var(--t-ink);
+  }
+
+  /* ---- versions ---- */
+  .versions-list {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .versions-day {
+    margin: 16px 0 4px;
+    padding-left: 10px;
+    color: var(--t-muted);
+    font-size: 13px;
+  }
+  .versions-list > li:first-child .versions-day {
+    margin-top: 0;
+  }
+  .versions-one {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    border-radius: 10px;
+    padding: 6px 10px;
+    background: transparent;
+    text-align: left;
+  }
+  .versions-one:hover {
+    background: var(--color-wash);
+  }
+  .versions-one[aria-pressed="true"] {
+    background: color-mix(in oklab, var(--color-ink) 8%, transparent);
+  }
+  .versions-who {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--color-bubble);
+    color: var(--t-ink-soft);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .versions-who.is-agent {
+    background: transparent;
+  }
+  .versions-one > span:last-child {
+    min-width: 0;
+    flex: 1;
+  }
+  .versions-one b {
+    display: block;
+    overflow: hidden;
+    color: var(--t-ink);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 19px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .versions-one small {
+    display: block;
+    color: var(--t-muted);
+    font-size: 13px;
+    line-height: 17px;
+  }
+  .versions-look {
+    display: grid;
+    gap: 16px;
+    padding: 20px;
+  }
+  .versions-look header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .versions-look h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 640;
+    line-height: 1.35;
+  }
+  .versions-look h3 {
+    margin: 0 0 6px;
+    color: var(--t-muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .versions-cells {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 4px 0;
+    overflow: hidden;
+    list-style: none;
+    border-radius: 10px;
+    background: var(--t-surface);
+    box-shadow: var(--t-well);
+  }
+  .versions-cells > li {
+    display: grid;
+    grid-template-columns: 72px minmax(0, max-content) 12px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    padding: 4px 12px;
+    font-family: var(--t-font-mono);
+    font-size: 12px;
+    line-height: 20px;
+  }
+  .versions-cells > li > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .versions-was {
+    color: var(--t-muted);
+  }
+
+  /* ---- settings ---- */
+  .settings-part {
+    display: grid;
+    grid-template-columns: 184px minmax(0, 1fr);
+    gap: 8px 24px;
+    align-items: start;
+  }
+  .settings-part > h2 {
+    margin: 0;
+    padding-top: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+  .settings-rows {
+    margin: 0;
+  }
+  .settings-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 24px;
+    padding: 16px 20px;
+  }
+  .settings-row + .settings-row {
+    border-top: 1px solid var(--t-line);
+  }
+  .settings-row b {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+  .settings-row p {
+    margin: 2px 0 0;
+    max-width: 58ch;
+    color: var(--t-muted);
+    font-size: 13px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .settings-form {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 10px;
+    max-width: 420px;
+    padding-top: 4px;
+  }
+  .settings-form label {
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .settings-form > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  @container thing (max-width: 560px) {
+    .settings-row {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 14px 16px;
+    }
+  }
+}
+
+@layer components {
+  .month-open > li + li {
+    border-top: 1px solid var(--t-line);
+  }
+  .month-open > li > p {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .month-open time {
+    width: 48px;
+    color: var(--t-muted);
+  }
+  .month-what {
+    flex: 1 1 200px;
+    min-width: 0;
+  }
+  .month-what b {
+    display: block;
+    overflow: hidden;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .month-what small {
+    display: block;
+    color: var(--t-muted);
+    font-size: 13px;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .month-amount {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .month-answer {
+    display: flex;
+    gap: 4px;
+    justify-content: flex-end;
+    min-width: 116px;
+  }
+  .month-saying {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    width: 100%;
+    padding: 4px 0 4px 60px;
+  }
+  .month-saying .tend-text {
+    flex: 1 1 220px;
+    width: auto;
+  }
+  .month-usually {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    width: 100%;
+  }
+  .month-group {
+    display: grid;
+    gap: 8px;
+  }
+  .month-group h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+  .month-group > p {
+    margin: -8px 0 0;
+    color: var(--t-muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  /* The four things that make a month finished, in the order they happen. */
+  .month-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .month-steps > li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: var(--color-wash);
+  }
+  .month-steps > li.is-done {
+    color: var(--t-ink-soft);
+  }
+  .month-steps b {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+  .month-steps small {
+    display: block;
+    color: var(--t-muted);
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .month-step-mark {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--t-line-strong);
+    color: var(--color-page);
+  }
+  .is-done > .month-step-mark {
+    background: var(--t-ink);
+    box-shadow: none;
+  }
+  .is-open > .month-step-mark {
+    box-shadow:
+      inset 0 0 0 1.5px var(--t-ink),
+      inset 0 0 0 6px var(--color-shell),
+      inset 0 0 0 20px var(--t-ink);
+  }
+  .month-whole {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+  }
+  @container thing (max-width: 560px) {
+    .month-steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .month-answer {
+      width: 100%;
+      justify-content: flex-start;
+      padding-left: 60px;
+    }
+  }
+}
+
+@layer components {
+  @container thing (max-width: 600px) {
+    .settings-part {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .settings-part > h2 {
+      padding: 0;
+    }
+  }
+}
+
+@layer components {
+  /* ---- a part of a page, and the rows in it ---- */
+  .tend-part {
+    display: grid;
+    gap: 12px;
+  }
+  .tend-part-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .tend-part-head h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 640;
+    line-height: 1.35;
+  }
+  .tend-part-head p {
+    margin: 2px 0 0;
+    max-width: 64ch;
+    color: var(--t-muted);
+    font-size: 14px;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .tend-rows {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    list-style: none;
+    border-radius: 14px;
+    background: var(--t-card);
+    box-shadow: var(--t-shadow-card);
+  }
+  .learned {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .learned small {
+    display: block;
+    color: var(--t-muted);
+    font-size: 13px;
+  }
+  .tend-rows > li + li {
+    border-top: 1px solid var(--t-line);
+  }
+  .tend-rows > li > p:only-child {
+    margin: 0;
+    padding: 16px;
+    color: var(--t-muted);
+    font-size: 14px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .tend-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 60px;
+    border: 0;
+    padding: 10px 12px 10px 14px;
+    background: transparent;
+    color: var(--t-ink);
+    font-size: 14px;
+    text-align: left;
+    text-decoration: none;
+  }
+  :is(a, button).tend-row {
+    transition: background-color 150ms;
+  }
+  :is(a, button).tend-row:hover:not(:disabled) {
+    background: var(--color-wash);
+  }
+  .tend-row-mark {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--color-wash);
+    color: var(--t-ink-soft);
+  }
+  .tend-row-mark.is-brand {
+    background: var(--t-surface);
+    box-shadow: inset 0 0 0 1px var(--t-line);
+  }
+  .tend-row-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .tend-row-text :is(b, strong) {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .tend-row-text small {
+    display: block;
+    color: var(--t-muted);
+    font-size: 13px;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .tend-row-text small.is-wrong {
+    color: var(--color-danger);
+  }
+  .tend-row-end {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    color: var(--t-ink-soft);
+    font-size: 13px;
+  }
+  @container thing (max-width: 560px) {
+    .tend-row:not(a, button) {
+      flex-wrap: wrap;
+    }
+    .tend-row:not(a, button) > .tend-row-end {
+      width: 100%;
+      padding-left: 44px;
+    }
+  }
+}
+
+@layer components {
+  .tend-page-head.is-split {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  @media (max-width: 760px) {
+    .tend-page-head.is-split {
+      flex-direction: column;
+      gap: 16px;
+    }
+  }
+}
+
+@layer components {
+  .versions-sheet {
+    display: grid;
+    gap: 8px;
+  }
+  .versions-sheet > h3 {
+    margin: 0;
+  }
+  .month-doings > .tend-quiet {
+    margin-left: 8px;
+  }
+}
+
+@layer components {
+  /* ---- an empty workbook, and the ways out of being empty ---- */
+  .start {
+    display: grid;
+    gap: 16px;
+  }
+  .start > header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 640;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .start > header p {
+    margin: 4px 0 0;
+    color: var(--t-ink-soft);
+    font-size: 14px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .start.is-page {
+    justify-items: center;
+    width: 100%;
+    max-width: 744px;
+    margin: 0 auto;
+    padding: 56px 32px 72px;
+  }
+  .start.is-page > header {
+    text-align: center;
+  }
+  .start.is-page > header h2 {
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .start.is-page > header p {
+    max-width: 54ch;
+    margin: 8px auto 0;
+    font-size: 15px;
+  }
+  .start-composer {
+    width: 100%;
+    margin-top: 8px;
+  }
+  .start-composer .t-composer.t-task-composer {
+    padding: 0;
+  }
+  .start-ways {
+    display: grid;
+    gap: 4px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .start.is-page > .start-ways {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .start.is-page > .start-ways > li:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .start-ways button {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: var(--t-card);
+    box-shadow: var(--t-shadow-card);
+    color: var(--t-ink);
+    text-align: left;
+    transition:
+      background-color 150ms,
+      scale 150ms var(--t-ease);
+  }
+  .start-ways button:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--color-ink) 5%, var(--color-shell));
+  }
+  .start-ways button:active:not(:disabled) {
+    scale: 0.985;
+  }
+  .start-ways svg {
+    margin-top: 2px;
+    color: var(--t-ink-soft);
+  }
+  .start-ways strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+  .start-ways small {
+    display: block;
+    color: var(--t-muted);
+    font-size: 13px;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .start-preview {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    border-radius: 14px;
+    padding: 16px;
+    background: var(--t-card);
+    box-shadow: var(--t-shadow-pop);
+  }
+  .start-preview-head strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .start-preview-head span {
+    color: var(--t-muted);
+    font-size: 13px;
+  }
+  .start-table {
+    overflow: auto;
+    border-radius: 10px;
+    background: var(--t-surface);
+    box-shadow: var(--t-well);
+  }
+  .start-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .start-table :is(th, td) {
+    border-bottom: 1px solid var(--t-line);
+    padding: 7px 12px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .start-table th {
+    background: color-mix(in oklab, var(--color-ink) 3%, var(--color-well));
+    font-weight: 600;
+  }
+  .start-table tr:last-child td {
+    border-bottom: 0;
+  }
+  .start-actions {
+    display: flex;
+    gap: 4px;
+  }
+  @media (max-width: 640px) {
+    .start.is-page {
+      padding: 32px 16px 48px;
+    }
+    .start.is-page > .start-ways {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+@layer components {
+  .start.is-page .t-composer.t-task-composer {
+    background: transparent;
+  }
+}
+
+@layer components {
+  /* A row whose control is small enough to stay beside its words. */
+  @container thing (max-width: 560px) {
+    .settings-row.is-beside {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+  /* On a phone a line of money is two lines: what it was and how much, then
+     where it is and what to do about it. */
+  @container thing (max-width: 560px) {
+    .month-open > li:has(> time) {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 6px 8px;
+      padding: 10px 10px 10px 14px;
+    }
+    .month-open > li:has(> time) > :is(time, .month-what, .month-amount) {
+      align-self: baseline;
+    }
+    .month-open > li:has(> time) > .tend-ref {
+      grid-column: 2;
+      justify-self: start;
+    }
+    .month-open > li:has(> time) > .month-answer {
+      grid-column: 3;
+      width: auto;
+      min-width: 0;
+      padding: 0;
+      justify-content: flex-end;
+    }
+    .month-open > li:has(> time) > .month-answer:has(button ~ button),
+    .month-open > li:has(> time):not(:has(> .tend-ref)) > .month-answer {
+      grid-column: 2 / -1;
+      justify-content: flex-start;
+    }
+    .month-open > li:has(> time) > .month-saying {
+      grid-column: 1 / -1;
+      padding: 0;
+    }
+  }
+}
+
+@layer components {
+  @container thing (max-width: 560px) {
+    .month-open > li:has(> time) > .month-amount {
+      justify-self: end;
+    }
+  }
+}
+
+@layer components {
+  /* ---- the same things, in the conversation ---- */
+  .month-end,
+  .settings,
+  .agents,
+  .tend-memory,
+  .tend-inside {
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+  }
+  .month-end > *,
+  .settings > *,
+  .agents > *,
+  .tend-inside > * {
+    min-width: 0;
+  }
+  .chat-thing :is(.tend-card, .tend-rows) {
+    border-radius: 10px;
+    background: var(--t-surface);
+    box-shadow: var(--t-well);
+  }
+  .chat-thing :is(.month-card, .month-came) {
+    border-radius: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .chat-thing .month-first {
+    padding: 20px;
+  }
+  .chat-thing .tend-part-head h2 {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .chat-thing .tend-part-head p {
+    font-size: 13px;
+  }
+  .versions-more {
+    justify-self: start;
+    margin-top: 8px;
+  }
+  .versions-look {
+    margin: 2px 0 10px;
+    padding: 14px;
+  }
+}

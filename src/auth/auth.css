@@ -1,0 +1,748 @@
+/* Sign in, sign up and password reset. One page, two halves: the form on
+   the warm white surface, and on wide screens a slice of the product on the
+   deeper canvas beside it. Tokens come from src/style.css. */
+
+.tend-sign {
+  --auth-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --auth-placeholder: var(--color-dim);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100dvh;
+  background: var(--t-surface);
+  color: var(--t-ink);
+  font-family: var(--t-font);
+}
+@media (min-width: 1024px) {
+  .tend-sign {
+    grid-template-columns: minmax(500px, 1fr) minmax(0, 1.08fr);
+  }
+}
+
+/* The form half */
+.tend-sign-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100dvh;
+  padding: 16px 20px 20px;
+}
+@media (min-width: 640px) {
+  .tend-sign-main {
+    padding: 24px 40px 24px;
+  }
+}
+.tend-sign-top {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}
+.tend-sign-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border-radius: 8px;
+  color: var(--t-ink);
+  font-size: 16px;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.tend-sign-brand-mark {
+  display: grid;
+  place-items: center;
+  color: var(--t-ink);
+}
+.tend-sign-back,
+.tend-sign-inline-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--t-ink-soft);
+  font-weight: 500;
+  transition: background-color 150ms;
+}
+.tend-sign-back {
+  min-height: 36px;
+  margin-left: -8px;
+  padding: 0 12px 0 8px;
+  font-size: 14px;
+}
+.tend-sign-inline-back {
+  min-height: 36px;
+  margin: 0 0 16px -8px;
+  padding: 0 12px 0 6px;
+  font-size: 14px;
+}
+.tend-sign-back:hover,
+.tend-sign-inline-back:hover {
+  background: var(--color-wash);
+  color: var(--t-ink);
+}
+
+.tend-sign-body {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 0 40px;
+}
+.tend-sign-panel {
+  width: 100%;
+  max-width: 368px;
+  animation: tend-sign-in 360ms var(--t-ease) both;
+}
+@keyframes tend-sign-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.tend-sign-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.tend-sign-lede {
+  max-width: 40ch;
+  margin: 8px 0 0;
+  color: var(--t-ink-soft);
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.tend-sign-lede strong {
+  color: var(--t-ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.tend-sign-aside {
+  margin: 16px 0 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--color-wash);
+  color: var(--t-ink-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Fields */
+.tend-sign-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+.tend-sign-field {
+  position: relative;
+}
+.tend-sign-field-aside {
+  position: absolute;
+  top: 0;
+  right: 0;
+  line-height: 21px;
+}
+.tend-sign-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.tend-sign-label-row label {
+  color: var(--t-ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+.tend-sign-field input {
+  width: 100%;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 14px;
+  background: var(--t-surface);
+  box-shadow: inset 0 0 0 1px var(--t-line-strong);
+  color: var(--t-ink);
+  font-size: 15px;
+}
+.tend-sign-field input::placeholder {
+  color: var(--auth-placeholder);
+}
+.tend-sign-field input:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--t-subtle);
+}
+.tend-sign-field input:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--t-ink);
+}
+.tend-sign-field input[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--color-danger);
+}
+.tend-sign-field input[aria-invalid="true"]:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--color-danger);
+}
+.tend-sign-field input:disabled {
+  opacity: 0.6;
+}
+.tend-sign-password {
+  position: relative;
+}
+.tend-sign-password input {
+  padding-right: 50px;
+}
+.tend-sign-reveal {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--t-muted);
+}
+.tend-sign-reveal:hover:not(:disabled) {
+  color: var(--t-ink);
+}
+.tend-sign-error {
+  margin: 6px 0 0;
+  color: var(--color-danger);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.tend-sign-rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0 0;
+  color: var(--t-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.tend-sign-rule-dot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  border: 1.5px solid var(--t-line-strong);
+  border-radius: 50%;
+  color: var(--t-surface);
+  transition:
+    background-color 200ms var(--auth-ease),
+    border-color 200ms var(--auth-ease);
+}
+.tend-sign-rule[data-met] .tend-sign-rule-dot {
+  border-color: var(--t-ink);
+  background: var(--t-ink);
+  color: var(--color-page);
+}
+.tend-sign-rule[data-failed] {
+  color: var(--color-danger);
+}
+.tend-sign-rule[data-failed] .tend-sign-rule-dot {
+  border-color: var(--color-danger);
+}
+.tend-sign-caps {
+  margin: 6px 0 0;
+  color: var(--color-held);
+  font-size: 13px;
+}
+
+/* Messages */
+.tend-sign-alert,
+.tend-sign-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.tend-sign-alert svg,
+.tend-sign-banner svg {
+  flex: none;
+  margin-top: 2px;
+}
+.tend-sign-alert,
+.tend-sign-banner[data-tone="danger"] {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+.tend-sign-alert:focus-visible {
+  outline: 2px solid var(--t-focus);
+  outline-offset: 2px;
+}
+.tend-sign-banner {
+  margin-top: 20px;
+}
+.tend-sign-banner[data-tone="ok"] {
+  background: var(--color-ok-soft);
+  color: var(--color-ok);
+}
+.tend-sign-banner-action {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+/* Buttons and links */
+.tend-sign-primary,
+.tend-sign-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  transition:
+    background-color 150ms,
+    scale 150ms var(--t-ease);
+}
+.tend-sign-primary {
+  margin-top: 4px;
+  background: var(--t-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 14%),
+    0 1px 2px rgb(30 20 10 / 18%);
+  color: var(--color-page);
+}
+.tend-sign-primary:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--color-ink) 84%, var(--color-page));
+}
+.tend-sign-secondary {
+  margin-top: 12px;
+  background: var(--t-card);
+  box-shadow:
+    inset 0 0 0 1px var(--t-line),
+    0 1px 1.5px rgb(30 20 10 / 7%);
+  color: var(--t-ink);
+}
+.tend-sign-secondary:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--color-ink) 7%, var(--color-shell));
+}
+.tend-sign-primary:active:not(:disabled),
+.tend-sign-secondary:active:not(:disabled) {
+  scale: 0.985;
+}
+.tend-sign-primary:disabled,
+.tend-sign-secondary:disabled {
+  cursor: progress;
+  opacity: 0.78;
+}
+.tend-sign-link {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--t-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--t-line-strong);
+  text-underline-offset: 3px;
+}
+.tend-sign-link:hover:not(:disabled) {
+  text-decoration-color: currentColor;
+}
+.tend-sign-link-quiet {
+  color: var(--t-muted);
+  font-size: 13px;
+  text-decoration-color: transparent;
+}
+.tend-sign-link-quiet:hover:not(:disabled) {
+  color: var(--t-ink);
+}
+.tend-sign-link:disabled {
+  opacity: 0.6;
+}
+.tend-sign-actions {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.tend-sign-switch {
+  margin: 16px 0 0;
+  color: var(--t-muted);
+  font-size: 14px;
+}
+.tend-sign-sample {
+  margin-top: 20px;
+}
+.tend-sign-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--t-muted);
+  font-size: 13px;
+}
+.tend-sign-or::before,
+.tend-sign-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--t-line);
+}
+.tend-sign-sample-note {
+  margin: 8px 0 0;
+  color: var(--t-muted);
+  font-size: 13px;
+  text-align: center;
+}
+@keyframes tend-sign-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Footer */
+.tend-sign-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 24px;
+  color: var(--t-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.tend-sign-data {
+  max-width: 52ch;
+}
+.tend-sign-data summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  border-radius: 6px;
+  list-style: none;
+}
+.tend-sign-data summary::-webkit-details-marker {
+  display: none;
+}
+.tend-sign-data summary:hover {
+  color: var(--t-ink);
+}
+.tend-sign-data p {
+  margin: 4px 0 6px;
+  color: var(--t-ink-soft);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* The product half, on wide screens only */
+.tend-sign-showcase {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .tend-sign-showcase {
+    position: sticky;
+    top: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    height: calc(100dvh - 16px);
+    min-height: 620px;
+    margin: 8px 8px 8px 0;
+    padding: 48px 48px 24px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--color-panel);
+    box-shadow: none;
+  }
+  /* Faint cell lines that fade toward the edges: the desk is a sheet. */
+  .tend-sign-showcase::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(
+        color-mix(in srgb, var(--color-ink) 5%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--color-ink) 5%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 96px 32px;
+    background-position: -1px -1px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 70% 60% at 60% 62%,
+      var(--color-ink) 10%,
+      transparent 75%
+    );
+    mask-image: radial-gradient(
+      ellipse 70% 60% at 60% 62%,
+      var(--color-ink) 10%,
+      transparent 75%
+    );
+    pointer-events: none;
+  }
+  .tend-sign-showcase > * {
+    position: relative;
+  }
+}
+.tend-sign-showcase-title {
+  max-width: 18ch;
+  margin: 0;
+  color: var(--t-ink);
+  font-size: 28px;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.tend-sign-showcase-lede {
+  max-width: 42ch;
+  margin: 8px 0 0;
+  color: var(--t-ink-soft);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.tend-sign-stage {
+  position: relative;
+  width: min(100%, 500px);
+  margin: 0 auto;
+  padding-bottom: 96px;
+}
+.tend-sign-sheet {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--t-surface);
+  box-shadow: var(--t-shadow-pop);
+}
+.tend-sign-sheet-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--t-line);
+  font-size: 13px;
+}
+.tend-sign-sheet-name {
+  color: var(--t-ink);
+  font-weight: 600;
+}
+.tend-sign-sheet-tab {
+  margin-left: auto;
+  border-radius: 6px;
+  padding: 1px 8px;
+  background: var(--color-wash);
+  color: var(--t-ink-soft);
+  font-size: 13px;
+}
+.tend-sign-grid {
+  display: grid;
+  grid-template-columns: 34px 1.35fr 1fr 1fr;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.tend-sign-grid-corner,
+.tend-sign-grid-col,
+.tend-sign-grid-row {
+  display: grid;
+  place-items: center;
+  background: color-mix(in oklab, var(--color-ink) 3%, var(--color-well));
+  box-shadow: inset -1px -1px 0 var(--t-line);
+  color: var(--t-muted);
+  font-size: 12px;
+}
+.tend-sign-grid-corner,
+.tend-sign-grid-col {
+  height: 26px;
+}
+.tend-sign-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 12px;
+  box-shadow: inset -1px -1px 0 var(--t-line);
+  color: var(--t-ink);
+  white-space: nowrap;
+}
+.tend-sign-num {
+  justify-content: flex-end;
+}
+.tend-sign-cell-head {
+  background: transparent;
+  color: var(--t-ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+.tend-sign-cell-total {
+  background: color-mix(in oklab, var(--color-ink) 3%, transparent);
+  font-weight: 600;
+}
+/* Blank rows below the total: the sheet carries on under Fin's note. */
+.tend-sign-cell-blank,
+.tend-sign-grid-row-blank {
+  height: 38px;
+}
+.tend-sign-grid-row-blank {
+  color: var(--color-dim);
+}
+.tend-sign-watched {
+  background: color-mix(in oklab, var(--t-agent-fin) 13%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--t-agent-fin);
+}
+.tend-sign-presence {
+  position: absolute;
+  top: -21px;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  border-radius: 6px 6px 0 0;
+  padding: 0 8px;
+  background: var(--t-agent-fin);
+  color: var(--t-agent-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+.tend-sign-note {
+  position: absolute;
+  right: -24px;
+  bottom: 0;
+  width: min(312px, 78%);
+  border-radius: 14px;
+  padding: 14px 16px 16px;
+  background: var(--t-card);
+  box-shadow: var(--t-shadow-pop);
+  color: var(--t-ink-soft);
+  font-size: 14px;
+  line-height: 1.5;
+  animation: tend-sign-note-in 560ms 260ms var(--t-ease) both;
+}
+@keyframes tend-sign-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.tend-sign-note p {
+  margin: 0;
+}
+.tend-sign-note-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+.tend-sign-note-avatar {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+/* The team, introduced above the headline. */
+.tend-sign-team {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.tend-sign-team .agent-avatar:nth-child(2) {
+  margin-bottom: 4px;
+}
+.tend-sign-note-name {
+  color: var(--t-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.tend-sign-note-meta {
+  margin-left: auto;
+  color: var(--t-muted);
+  font-size: 13px;
+}
+.tend-sign-note-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+}
+.tend-sign-chip {
+  border-radius: 10px;
+  padding: 4px 10px;
+  box-shadow: inset 0 0 0 1px var(--t-line);
+  color: var(--t-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.tend-sign-chip-strong {
+  background: var(--t-ink);
+  box-shadow: none;
+  color: var(--color-page);
+}
+.tend-sign-showcase-caption {
+  margin: 0;
+  color: var(--t-muted);
+  font-size: 13px;
+}
+
+/* While the session is checked */
+.tend-sign-loading {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  background: var(--t-surface);
+  color: var(--t-muted);
+  font-size: 14px;
+}
+.tend-sign-loading > div {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.tend-sign-loading .tend-sign-brand-mark {
+  animation: tend-sign-breathe 1.6s var(--auth-ease) infinite alternate;
+}
+@keyframes tend-sign-breathe {
+  to {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tend-sign-panel,
+  .tend-sign-note,
+  .tend-sign-loading .tend-sign-brand-mark {
+    animation: none;
+  }
+}
+
+/* A link somebody was sent: one question, in the middle of the page. */
+.tend-join {
+  grid-template-columns: minmax(0, 1fr);
+}
+.tend-join .tend-sign-brand-mark {
+  display: inline-grid;
+  margin-bottom: 20px;
+}
+.tend-join-actions {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}

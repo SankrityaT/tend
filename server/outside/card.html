@@ -1,0 +1,1800 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tend</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+
+        /* Tend's warm paper fallbacks (light by default, dark via data-theme or media) */
+        --tend-page: #f7f6f4;
+        --tend-shell: #fbfaf9;
+        --tend-well: #ffffff;
+        --tend-wash: rgba(30, 25, 20, 0.05);
+        --tend-wash-hover: rgba(30, 25, 20, 0.09);
+        --tend-ink: #1b1b1a;
+        --tend-ink-hover: #353432;
+        --tend-ink-on: #f7f6f4;
+        --tend-soft: #575654;
+        --tend-dim: #6d6c69;
+        --tend-edge: rgba(30, 25, 20, 0.11);
+        --tend-line: rgba(30, 25, 20, 0.17);
+        --tend-ok: #0d7a52;
+        --tend-ok-soft: rgba(13, 122, 82, 0.1);
+        --tend-held: #8a5a06;
+        --tend-held-soft: rgba(138, 90, 6, 0.11);
+        --tend-danger: #b32900;
+        --tend-danger-soft: rgba(179, 41, 0, 0.09);
+        --tend-hot: #e2431b;
+        --tend-shadow: 0 1px 1.5px rgba(30, 20, 10, 0.06);
+
+        /* Host CSS variables win when provided, falling back to Tend's palette */
+        --bg: var(--color-background-secondary, var(--tend-shell));
+        --surface: var(--color-background-primary, var(--tend-well));
+        --wash: var(--color-background-tertiary, var(--tend-wash));
+        --ink: var(--color-text-primary, var(--tend-ink));
+        --ink-on: var(--color-text-inverse, var(--tend-ink-on));
+        --ink-bg: var(--color-background-inverse, var(--tend-ink));
+        --soft: var(--color-text-secondary, var(--tend-soft));
+        --dim: var(--color-text-tertiary, var(--tend-dim));
+        --edge: var(--color-border-secondary, var(--tend-edge));
+        --line: var(--color-border-primary, var(--tend-line));
+        --ok: var(--color-text-success, var(--tend-ok));
+        --ok-soft: var(--color-background-success, var(--tend-ok-soft));
+        --held: var(--color-text-warning, var(--tend-held));
+        --held-soft: var(--color-background-warning, var(--tend-held-soft));
+        --danger: var(--color-text-danger, var(--tend-danger));
+        --danger-soft: var(--color-background-danger, var(--tend-danger-soft));
+        --radius-card: var(--border-radius-lg, 14px);
+        --radius-inner: var(--border-radius-md, 10px);
+        --sans: var(
+          --font-sans,
+          "Hanken Grotesk",
+          ui-sans-serif,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          system-ui,
+          sans-serif
+        );
+        --mono: var(
+          --font-mono,
+          "Geist Mono",
+          ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          Consolas,
+          monospace
+        );
+        --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --tend-page: #1b1b1a;
+          --tend-shell: #232221;
+          --tend-well: #181817;
+          --tend-wash: rgba(255, 250, 240, 0.06);
+          --tend-wash-hover: rgba(255, 250, 240, 0.11);
+          --tend-ink: #f3f2ef;
+          --tend-ink-hover: #dcdad4;
+          --tend-ink-on: #1b1b1a;
+          --tend-soft: #b4b2ad;
+          --tend-dim: #979590;
+          --tend-edge: rgba(255, 250, 240, 0.1);
+          --tend-line: rgba(255, 250, 240, 0.17);
+          --tend-ok: #45c193;
+          --tend-ok-soft: rgba(69, 193, 147, 0.13);
+          --tend-held: #dca74a;
+          --tend-held-soft: rgba(220, 167, 74, 0.14);
+          --tend-danger: #ff8d72;
+          --tend-danger-soft: rgba(255, 141, 114, 0.13);
+          --tend-hot: #ff5f3a;
+          --tend-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.25);
+        }
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --tend-page: #1b1b1a;
+        --tend-shell: #232221;
+        --tend-well: #181817;
+        --tend-wash: rgba(255, 250, 240, 0.06);
+        --tend-wash-hover: rgba(255, 250, 240, 0.11);
+        --tend-ink: #f3f2ef;
+        --tend-ink-hover: #dcdad4;
+        --tend-ink-on: #1b1b1a;
+        --tend-soft: #b4b2ad;
+        --tend-dim: #979590;
+        --tend-edge: rgba(255, 250, 240, 0.1);
+        --tend-line: rgba(255, 250, 240, 0.17);
+        --tend-ok: #45c193;
+        --tend-ok-soft: rgba(69, 193, 147, 0.13);
+        --tend-held: #dca74a;
+        --tend-held-soft: rgba(220, 167, 74, 0.14);
+        --tend-danger: #ff8d72;
+        --tend-danger-soft: rgba(255, 141, 114, 0.13);
+        --tend-hot: #ff5f3a;
+        --tend-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.25);
+      }
+
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 14px;
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      body {
+        padding: 2px;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+
+      button:disabled {
+        cursor: default;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 760px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        background: var(--bg);
+        color: var(--ink);
+        box-shadow: var(--tend-shadow);
+        overflow: hidden;
+      }
+
+      .card-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 12px;
+        padding: 12px 16px 0;
+      }
+
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+        flex: 1 1 140px;
+      }
+
+      .brand-mark {
+        flex: none;
+        width: 16px;
+        height: 16px;
+        color: var(--ink);
+      }
+
+      .workbook-name {
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--soft);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        flex: none;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.3;
+        white-space: nowrap;
+      }
+
+      .badge svg {
+        width: 12px;
+        height: 12px;
+        flex: none;
+      }
+
+      .badge-waiting {
+        background: var(--held-soft);
+        color: var(--held);
+      }
+
+      .badge-ok {
+        background: var(--ok-soft);
+        color: var(--ok);
+      }
+
+      .badge-neutral {
+        background: var(--wash);
+        color: var(--soft);
+      }
+
+      .badge-danger {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+
+      .hot-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--tend-hot);
+        flex: none;
+        animation: breathe 1.3s ease-in-out infinite;
+      }
+
+      @keyframes breathe {
+        0%,
+        100% {
+          opacity: 0.35;
+          transform: scale(0.85);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.08);
+        }
+      }
+
+      .card-body {
+        display: grid;
+        gap: 12px;
+        padding: 10px 16px 16px;
+      }
+
+      .title-block {
+        display: grid;
+        gap: 3px;
+        min-width: 0;
+      }
+
+      .card-title {
+        margin: 0;
+        font-size: 15.5px;
+        font-weight: 600;
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        overflow-wrap: anywhere;
+      }
+
+      .card-why {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.45;
+        color: var(--soft);
+        overflow-wrap: anywhere;
+      }
+
+      .sheets-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 10px;
+        border: 1px solid var(--edge);
+        border-radius: var(--radius-inner);
+        background: var(--surface);
+        font-size: 12.5px;
+        color: var(--soft);
+      }
+
+      .sheets-strip strong {
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      .sheet-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 1px 7px;
+        border-radius: 6px;
+        background: var(--wash);
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .box {
+        border: 1px solid var(--edge);
+        border-radius: var(--radius-inner);
+        background: var(--surface);
+        overflow: hidden;
+      }
+
+      .table-scroll {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        line-height: 1.4;
+        font-variant-numeric: tabular-nums;
+      }
+
+      thead th {
+        padding: 7px 10px;
+        border-bottom: 1px solid var(--edge);
+        background: var(--wash);
+        color: var(--soft);
+        font-size: 11.5px;
+        font-weight: 600;
+        text-align: left;
+        white-space: nowrap;
+      }
+
+      tbody td {
+        padding: 7px 10px;
+        border-bottom: 1px solid var(--edge);
+        vertical-align: top;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      tbody td.is-wrap {
+        white-space: normal;
+        overflow-wrap: break-word;
+        min-width: 110px;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .is-num {
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .cell-ref {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--soft);
+        white-space: nowrap;
+      }
+
+      .val-before {
+        color: var(--soft);
+      }
+
+      .val-before.is-replaced {
+        text-decoration: line-through;
+        text-decoration-color: var(--dim);
+      }
+
+      .val-after {
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      .val-empty {
+        color: var(--dim);
+        font-style: italic;
+        font-weight: 400;
+      }
+
+      .box-foot {
+        padding: 7px 10px;
+        border-top: 1px solid var(--edge);
+        background: var(--wash);
+        color: var(--soft);
+        font-size: 12px;
+      }
+
+      .formulas {
+        display: grid;
+        gap: 6px;
+      }
+
+      .section-label {
+        margin: 0;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--soft);
+      }
+
+      .formula-list {
+        display: grid;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border: 1px solid var(--edge);
+        border-radius: var(--radius-inner);
+        background: var(--surface);
+        overflow: hidden;
+      }
+
+      .formula-list li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 10px;
+        padding: 7px 10px;
+        border-bottom: 1px solid var(--edge);
+        font-size: 12.5px;
+      }
+
+      .formula-list li:last-child {
+        border-bottom: 0;
+      }
+
+      .formula-range {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--soft);
+        flex: none;
+      }
+
+      .formula-code {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--ink);
+        overflow-wrap: anywhere;
+      }
+
+      .findings-list {
+        display: grid;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border: 1px solid var(--edge);
+        border-radius: var(--radius-inner);
+        background: var(--surface);
+        overflow: hidden;
+      }
+
+      .findings-list li {
+        display: grid;
+        gap: 4px;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--edge);
+      }
+
+      .findings-list li:last-child {
+        border-bottom: 0;
+      }
+
+      .finding-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4px 10px;
+      }
+
+      .finding-what {
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--ink);
+        overflow-wrap: anywhere;
+      }
+
+      .finding-where {
+        flex: none;
+        padding: 1px 6px;
+        border-radius: 5px;
+        background: var(--wash);
+        color: var(--soft);
+        font-family: var(--mono);
+        font-size: 11.5px;
+      }
+
+      .finding-more {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--soft);
+        overflow-wrap: anywhere;
+      }
+
+      .calm-empty {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px;
+        border: 1px solid var(--edge);
+        border-radius: var(--radius-inner);
+        background: var(--surface);
+      }
+
+      .calm-empty svg {
+        width: 16px;
+        height: 16px;
+        margin-top: 1px;
+        flex: none;
+        color: var(--ok);
+      }
+
+      .calm-empty strong {
+        display: block;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .calm-empty p {
+        margin: 2px 0 0;
+        font-size: 12.5px;
+        color: var(--soft);
+      }
+
+      .note {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--soft);
+        overflow-wrap: anywhere;
+      }
+
+      .notice {
+        padding: 9px 11px;
+        border-radius: var(--radius-inner);
+        font-size: 13px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+      }
+
+      .notice-held {
+        background: var(--held-soft);
+        color: var(--held);
+      }
+
+      .notice-danger {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+
+      .notice-ok {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--ok-soft);
+        color: var(--ok);
+        font-weight: 500;
+      }
+
+      .notice-ok svg {
+        width: 14px;
+        height: 14px;
+        flex: none;
+      }
+
+      .notice-neutral {
+        background: var(--wash);
+        color: var(--soft);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding-top: 2px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 36px;
+        padding: 0 14px;
+        border: 0;
+        border-radius: var(--radius-inner);
+        font-size: 13.5px;
+        font-weight: 500;
+        line-height: 1.2;
+        white-space: nowrap;
+        transition:
+          background-color 140ms var(--ease),
+          transform 120ms var(--ease),
+          opacity 140ms var(--ease);
+      }
+
+      .btn svg {
+        width: 13px;
+        height: 13px;
+        flex: none;
+      }
+
+      .btn:active:not(:disabled) {
+        transform: scale(0.97);
+      }
+
+      .btn:disabled {
+        opacity: 0.52;
+      }
+
+      .btn-primary {
+        background: var(--ink-bg);
+        color: var(--ink-on);
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: var(--tend-ink-hover);
+      }
+
+      .btn-quiet {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: inset 0 0 0 1px var(--line);
+      }
+
+      .btn-quiet:hover:not(:disabled) {
+        background: var(--wash);
+      }
+
+      .btn-link {
+        margin-left: auto;
+        min-height: 32px;
+        padding: 0 9px;
+        background: transparent;
+        color: var(--soft);
+        font-size: 13px;
+      }
+
+      .btn-link:hover:not(:disabled) {
+        background: var(--wash);
+        color: var(--ink);
+      }
+
+      .btn-link svg {
+        width: 13px;
+        height: 13px;
+        flex: none;
+      }
+
+      .handoff-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 12px;
+        padding: 9px 12px;
+        border: 1px solid var(--edge);
+        border-radius: var(--radius-inner);
+        background: var(--surface);
+      }
+
+      .handoff-row span {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .loading-row {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 14px 16px;
+        color: var(--soft);
+        font-size: 13.5px;
+      }
+
+      @media (max-width: 380px) {
+        .card-head {
+          padding: 10px 12px 0;
+        }
+        .card-body {
+          gap: 10px;
+          padding: 8px 12px 12px;
+        }
+        thead th,
+        tbody td {
+          padding: 6px 8px;
+          font-size: 12.5px;
+        }
+        .cell-ref {
+          font-size: 11.5px;
+        }
+        .actions {
+          gap: 6px;
+        }
+        .btn-primary,
+        .btn-quiet {
+          flex: 1 1 auto;
+        }
+        .btn-link {
+          margin-left: 0;
+          width: 100%;
+          justify-content: flex-start;
+          padding: 0 4px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hot-dot {
+          animation: none;
+          opacity: 1;
+        }
+        .btn {
+          transition: none;
+        }
+        .btn:active:not(:disabled) {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="root" class="card" aria-live="polite">
+      <div class="loading-row" role="status">
+        <span class="hot-dot" aria-hidden="true"></span>
+        <span>Loading from Tend...</span>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var PROTOCOL_VERSION = "2026-01-26";
+        var SVG_NS = "http://www.w3.org/2000/svg";
+        var rootEl = document.getElementById("root");
+
+        var nextId = 1;
+        var pending = Object.create(null);
+        var initialized = false;
+        var sizeObserverStarted = false;
+        var lastWidth = 0;
+        var lastHeight = 0;
+        var sizeScheduled = false;
+
+        var state = {
+          phase: "loading", // "loading" | "ready" | "cancelled" | "error"
+          data: null,
+          code: "",
+          fallbackText: "",
+          working: null, // null | "yes" | "no"
+          actionError: "",
+          linkError: "",
+        };
+
+        /* ---- Safe DOM helpers (never innerHTML with data) ---- */
+        function el(tag, className, text) {
+          var node = document.createElement(tag);
+          if (className) node.className = className;
+          if (text !== undefined && text !== null)
+            node.textContent = String(text);
+          return node;
+        }
+
+        function svgEl(tag, attrs) {
+          var node = document.createElementNS(SVG_NS, tag);
+          for (var k in attrs) {
+            if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+              node.setAttribute(k, attrs[k]);
+            }
+          }
+          return node;
+        }
+
+        function makeBrandMark() {
+          var s = svgEl("svg", {
+            viewBox: "0 0 24 24",
+            fill: "none",
+            "aria-hidden": "true",
+            class: "brand-mark",
+          });
+          s.appendChild(
+            svgEl("path", {
+              d: "M6 5h7v7H6z",
+              fill: "currentColor",
+              opacity: ".22",
+            }),
+          );
+          s.appendChild(
+            svgEl("path", {
+              d: "M13 12h6v7h-6z",
+              fill: "currentColor",
+              opacity: ".55",
+            }),
+          );
+          s.appendChild(
+            svgEl("path", {
+              d: "M6 12h7v7H9a3 3 0 0 1-3-3v-4Z",
+              fill: "currentColor",
+            }),
+          );
+          s.appendChild(
+            svgEl("path", {
+              d: "M13 5h3a3 3 0 0 1 3 3v4h-6V5Z",
+              fill: "currentColor",
+              opacity: ".8",
+            }),
+          );
+          return s;
+        }
+
+        function makeIcon(name) {
+          var s = svgEl("svg", {
+            viewBox: "0 0 16 16",
+            fill: "none",
+            stroke: "currentColor",
+            "stroke-width": "1.7",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round",
+            "aria-hidden": "true",
+          });
+          if (name === "check") {
+            s.appendChild(svgEl("path", { d: "M3.2 8.4l3.1 3.1 6.5-6.8" }));
+          } else if (name === "clock") {
+            s.appendChild(svgEl("circle", { cx: "8", cy: "8", r: "6" }));
+            s.appendChild(svgEl("path", { d: "M8 4.8V8l2.2 1.4" }));
+          } else if (name === "minus") {
+            s.appendChild(svgEl("path", { d: "M3.8 8h8.4" }));
+          } else if (name === "alert") {
+            s.appendChild(svgEl("circle", { cx: "8", cy: "8", r: "6" }));
+            s.appendChild(svgEl("path", { d: "M8 5.2v3.3" }));
+            s.appendChild(svgEl("path", { d: "M8 11.1h.01" }));
+          } else if (name === "arrow") {
+            s.appendChild(svgEl("path", { d: "M5 11L11 5" }));
+            s.appendChild(svgEl("path", { d: "M6.5 5H11v4.5" }));
+          }
+          return s;
+        }
+
+        function safeUrl(value) {
+          if (typeof value !== "string") return "";
+          var trimmed = value.trim();
+          if (!trimmed) return "";
+          try {
+            var parsed = new URL(trimmed);
+            if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+              return parsed.href;
+            }
+          } catch (_) {
+            return "";
+          }
+          return "";
+        }
+
+        function looksNumeric(value) {
+          if (typeof value !== "string") return false;
+          var s = value.trim();
+          if (!s) return false;
+          return /^[-+\u2212($\u00a3\u20ac\u00a5]?\s*\d[\d,.\s%)]*$/.test(s);
+        }
+
+        function extractText(result) {
+          if (!result || !Array.isArray(result.content)) return "";
+          var parts = [];
+          for (var i = 0; i < result.content.length; i++) {
+            var item = result.content[i];
+            if (
+              item &&
+              item.type === "text" &&
+              typeof item.text === "string" &&
+              item.text.trim()
+            ) {
+              parts.push(item.text.trim());
+            }
+          }
+          return parts.join(" ");
+        }
+
+        function readCode(meta) {
+          if (!meta || typeof meta !== "object") return "";
+          var code = meta["tend/code"];
+          return typeof code === "string" && code.trim() ? code.trim() : "";
+        }
+
+        /* ---- Host theme & style variables ---- */
+        function applyHostContext(ctx) {
+          if (!ctx || typeof ctx !== "object") return;
+          var docEl = document.documentElement;
+          if (ctx.theme === "light" || ctx.theme === "dark") {
+            docEl.setAttribute("data-theme", ctx.theme);
+            docEl.style.colorScheme = ctx.theme;
+          }
+          var vars = ctx.styles && ctx.styles.variables;
+          if (vars && typeof vars === "object") {
+            var keys = Object.keys(vars);
+            for (var i = 0; i < keys.length; i++) {
+              var key = keys[i];
+              var val = vars[key];
+              if (
+                key.indexOf("--") === 0 &&
+                typeof val === "string" &&
+                val.trim()
+              ) {
+                docEl.style.setProperty(key, val);
+              }
+            }
+          }
+          if (ctx.safeAreaInsets && typeof ctx.safeAreaInsets === "object") {
+            var ins = ctx.safeAreaInsets;
+            var t = typeof ins.top === "number" ? Math.max(2, ins.top) : 2;
+            var r = typeof ins.right === "number" ? Math.max(2, ins.right) : 2;
+            var b =
+              typeof ins.bottom === "number" ? Math.max(2, ins.bottom) : 2;
+            var l = typeof ins.left === "number" ? Math.max(2, ins.left) : 2;
+            document.body.style.padding =
+              t + "px " + r + "px " + b + "px " + l + "px";
+          }
+          scheduleSizeReport();
+        }
+
+        /* ---- JSON-RPC 2.0 over postMessage ---- */
+        function post(message) {
+          if (!window.parent || window.parent === window) return;
+          window.parent.postMessage(message, "*");
+        }
+
+        function sendNotification(method, params) {
+          post({
+            jsonrpc: "2.0",
+            method: method,
+            params: params || {},
+          });
+        }
+
+        function sendRequest(method, params, timeoutMs) {
+          return new Promise(function (resolve, reject) {
+            var id = nextId++;
+            var timer = setTimeout(function () {
+              if (pending[id]) {
+                delete pending[id];
+                reject(new Error("That took too long. Try again."));
+              }
+            }, timeoutMs || 30000);
+
+            pending[id] = {
+              resolve: function (res) {
+                clearTimeout(timer);
+                resolve(res);
+              },
+              reject: function (err) {
+                clearTimeout(timer);
+                reject(err);
+              },
+            };
+
+            post({
+              jsonrpc: "2.0",
+              id: id,
+              method: method,
+              params: params || {},
+            });
+          });
+        }
+
+        function scheduleSizeReport() {
+          if (!initialized || sizeScheduled) return;
+          sizeScheduled = true;
+          requestAnimationFrame(function () {
+            sizeScheduled = false;
+            var html = document.documentElement;
+            var prevHeight = html.style.height;
+            html.style.height = "max-content";
+            var height = Math.ceil(html.getBoundingClientRect().height);
+            html.style.height = prevHeight;
+            var width = Math.ceil(window.innerWidth);
+            if (width !== lastWidth || height !== lastHeight) {
+              lastWidth = width;
+              lastHeight = height;
+              sendNotification("ui/notifications/size-changed", {
+                width: width,
+                height: height,
+              });
+            }
+          });
+        }
+
+        function startSizeObserver() {
+          if (sizeObserverStarted) return;
+          sizeObserverStarted = true;
+          scheduleSizeReport();
+          if (typeof ResizeObserver === "function") {
+            var ro = new ResizeObserver(scheduleSizeReport);
+            ro.observe(document.documentElement);
+            ro.observe(document.body);
+          }
+          window.addEventListener("resize", scheduleSizeReport);
+        }
+
+        function applyToolResult(params) {
+          if (!params || typeof params !== "object") return;
+          var whole = params.structuredContent;
+          // A table comes beside what the tool said, a suggestion is all of it.
+          var sc = whole && whole.card ? whole.card : whole;
+          var text = extractText(params);
+          state.working = null;
+          state.actionError = "";
+          state.linkError = "";
+
+          if (sc && typeof sc === "object" && typeof sc.kind === "string") {
+            state.phase = "ready";
+            state.data = sc;
+            state.code = readCode(params._meta);
+            state.fallbackText = text;
+            render();
+            return;
+          }
+
+          if (params.isError) {
+            state.phase = "error";
+            state.data = null;
+            state.fallbackText = text || "Something went wrong. Try again.";
+            render();
+            return;
+          }
+
+          state.phase = "ready";
+          state.data = null;
+          state.fallbackText = text || "Done.";
+          render();
+        }
+
+        function openExternal(url) {
+          var safe = safeUrl(url);
+          if (!safe) return;
+          state.linkError = "";
+          if (!initialized) {
+            state.linkError = "Open " + safe + " in your browser.";
+            render();
+            return;
+          }
+          sendRequest("ui/open-link", { url: safe }, 15000).then(
+            function (res) {
+              if (res && res.isError) {
+                state.linkError =
+                  "Could not open the link from here. Visit " + safe;
+                render();
+              }
+            },
+            function () {
+              state.linkError =
+                "Could not open the link from here. Visit " + safe;
+              render();
+            },
+          );
+        }
+
+        function decide(yes) {
+          if (state.working || !state.data || !state.code) return;
+          var item = state.data;
+          state.working = yes ? "yes" : "no";
+          state.actionError = "";
+          state.linkError = "";
+          render();
+
+          sendRequest(
+            "tools/call",
+            {
+              name: "decide_suggestion",
+              arguments: {
+                id: item.id,
+                code: state.code,
+                yes: !!yes,
+              },
+            },
+            30000,
+          ).then(
+            function (result) {
+              state.working = null;
+              if (!result || typeof result !== "object") {
+                state.actionError = "Did not get an answer back. Try again.";
+                render();
+                return;
+              }
+              if (result.isError) {
+                var scErr = result.structuredContent;
+                if (
+                  scErr &&
+                  typeof scErr === "object" &&
+                  scErr.kind === "suggestion"
+                ) {
+                  state.data = scErr;
+                  state.code = readCode(result._meta);
+                  state.actionError = extractText(result);
+                } else {
+                  state.actionError =
+                    extractText(result) ||
+                    "Could not save your answer. Try again.";
+                }
+                render();
+                return;
+              }
+              if (
+                result.structuredContent &&
+                typeof result.structuredContent === "object"
+              ) {
+                state.data = result.structuredContent;
+                state.code = readCode(result._meta);
+                state.actionError = "";
+                render();
+                return;
+              }
+              // Fallback if host returned plain success without structuredContent
+              state.data = Object.assign({}, item, {
+                status: yes ? "yes" : "no",
+              });
+              state.code = "";
+              state.actionError = "";
+              render();
+            },
+            function (err) {
+              state.working = null;
+              state.actionError =
+                err && err.message
+                  ? err.message
+                  : "Could not send your answer. Try again.";
+              render();
+            },
+          );
+        }
+
+        /* ---- Rendering ---- */
+        function makeHeader(workbook, rightNode) {
+          var head = el("header", "card-head");
+          var brand = el("div", "brand-row");
+          brand.appendChild(makeBrandMark());
+          brand.appendChild(el("span", "workbook-name", workbook || "Tend"));
+          head.appendChild(brand);
+          if (rightNode) head.appendChild(rightNode);
+          return head;
+        }
+
+        function makeOpenButton(url, label, isQuiet) {
+          var safe = safeUrl(url);
+          if (!safe) return null;
+          var btn = el("button", isQuiet ? "btn btn-quiet" : "btn btn-link");
+          btn.type = "button";
+          btn.appendChild(document.createTextNode(label || "Open in Tend"));
+          btn.appendChild(makeIcon("arrow"));
+          btn.addEventListener("click", function () {
+            openExternal(safe);
+          });
+          return btn;
+        }
+
+        function makeBadge(tone, iconName, text) {
+          var b = el("span", "badge badge-" + tone);
+          if (iconName === "dot") {
+            var dot = el("span", "hot-dot");
+            dot.setAttribute("aria-hidden", "true");
+            b.appendChild(dot);
+          } else if (iconName) {
+            b.appendChild(makeIcon(iconName));
+          }
+          b.appendChild(document.createTextNode(text));
+          return b;
+        }
+
+        function renderSuggestion(item) {
+          var status = item.status || "waiting";
+          var badge;
+          if (state.working) {
+            badge = makeBadge(
+              "waiting",
+              "dot",
+              state.working === "yes" ? "Changing..." : "Updating...",
+            );
+          } else if (status === "yes") {
+            badge = makeBadge("ok", "check", "Changed");
+          } else if (status === "no") {
+            badge = makeBadge("neutral", "minus", "Left as is");
+          } else if (status === "taken_back") {
+            badge = makeBadge("neutral", "minus", "Taken back");
+          } else if (status === "out_of_date") {
+            badge = makeBadge("waiting", "alert", "Out of date");
+          } else {
+            badge = makeBadge("waiting", "clock", "Waiting on you");
+          }
+
+          rootEl.appendChild(makeHeader(item.workbook, badge));
+
+          var body = el("div", "card-body");
+
+          var titleBlock = el("div", "title-block");
+          titleBlock.appendChild(
+            el("h1", "card-title", item.title || "Suggested change"),
+          );
+          if (item.why) {
+            titleBlock.appendChild(el("p", "card-why", item.why));
+          }
+          body.appendChild(titleBlock);
+
+          var newSheets = Array.isArray(item.newSheets)
+            ? item.newSheets.filter(Boolean)
+            : [];
+          if (newSheets.length > 0) {
+            var strip = el("div", "sheets-strip");
+            strip.appendChild(
+              el(
+                "strong",
+                "",
+                newSheets.length === 1 ? "New sheet:" : "New sheets:",
+              ),
+            );
+            for (var s = 0; s < newSheets.length; s++) {
+              strip.appendChild(el("span", "sheet-pill", newSheets[s]));
+            }
+            body.appendChild(strip);
+          }
+
+          var changes = Array.isArray(item.changes) ? item.changes : [];
+          if (changes.length > 0) {
+            var box = el("div", "box");
+            var scroll = el("div", "table-scroll");
+            var table = el("table");
+
+            var thead = el("thead");
+            var hr = el("tr");
+            var thCell = el("th", "", "Cell");
+            var thBefore = el("th", "", "Now");
+            var thAfter = el("th", "", "After");
+            hr.appendChild(thCell);
+            hr.appendChild(thBefore);
+            hr.appendChild(thAfter);
+            thead.appendChild(hr);
+            table.appendChild(thead);
+
+            var tbody = el("tbody");
+            var allNumBefore = changes.some(function (c) {
+              return c && c.before != null && String(c.before) !== "";
+            });
+            var allNumAfter = true;
+            for (var k = 0; k < changes.length; k++) {
+              var bVal =
+                changes[k] && changes[k].before != null
+                  ? String(changes[k].before)
+                  : "";
+              var aVal =
+                changes[k] && changes[k].after != null
+                  ? String(changes[k].after)
+                  : "";
+              if (bVal && !looksNumeric(bVal)) allNumBefore = false;
+              if (aVal && !looksNumeric(aVal)) allNumAfter = false;
+            }
+            if (allNumBefore) thBefore.classList.add("is-num");
+            if (allNumAfter) thAfter.classList.add("is-num");
+
+            for (var i = 0; i < changes.length; i++) {
+              var ch = changes[i] || {};
+              var tr = el("tr");
+              tr.appendChild(el("td", "cell-ref", ch.cell || ""));
+
+              var beforeStr = ch.before != null ? String(ch.before) : "";
+              var afterStr = ch.after != null ? String(ch.after) : "";
+
+              var tdBefore = el("td", "val-before");
+              if (allNumBefore) tdBefore.classList.add("is-num");
+              else if (beforeStr.length > 24) tdBefore.classList.add("is-wrap");
+              if (beforeStr === "") {
+                tdBefore.classList.add("val-empty");
+                tdBefore.textContent = "Empty";
+              } else {
+                if (beforeStr !== afterStr && status !== "no") {
+                  tdBefore.classList.add("is-replaced");
+                }
+                tdBefore.textContent = beforeStr;
+              }
+              tr.appendChild(tdBefore);
+
+              var tdAfter = el("td", "val-after");
+              if (allNumAfter) tdAfter.classList.add("is-num");
+              else if (afterStr.length > 24) tdAfter.classList.add("is-wrap");
+              if (afterStr === "") {
+                tdAfter.classList.add("val-empty");
+                tdAfter.textContent = "Empty";
+              } else {
+                tdAfter.textContent = afterStr;
+              }
+              tr.appendChild(tdAfter);
+              tbody.appendChild(tr);
+            }
+            table.appendChild(tbody);
+            scroll.appendChild(table);
+            box.appendChild(scroll);
+
+            if (typeof item.more === "number" && item.more > 0) {
+              var moreText =
+                "And " +
+                item.more +
+                " more " +
+                (item.more === 1 ? "change" : "changes");
+              box.appendChild(el("div", "box-foot", moreText));
+            }
+            body.appendChild(box);
+          }
+
+          var formulas = Array.isArray(item.formulas) ? item.formulas : [];
+          if (formulas.length > 0) {
+            var fWrap = el("div", "formulas");
+            fWrap.appendChild(
+              el(
+                "p",
+                "section-label",
+                formulas.length === 1 ? "Formula" : "Formulas",
+              ),
+            );
+            var fList = el("ul", "formula-list");
+            for (var f = 0; f < formulas.length; f++) {
+              var fm = formulas[f] || {};
+              var li = el("li");
+              if (fm.range)
+                li.appendChild(el("span", "formula-range", fm.range));
+              if (fm.formula)
+                li.appendChild(el("code", "formula-code", fm.formula));
+              fList.appendChild(li);
+            }
+            fWrap.appendChild(fList);
+            body.appendChild(fWrap);
+          }
+
+          if (state.actionError) {
+            var errBox = el("div", "notice notice-danger", state.actionError);
+            errBox.setAttribute("role", "alert");
+            body.appendChild(errBox);
+          }
+
+          if (status === "waiting") {
+            if (state.code) {
+              var actions = el("div", "actions");
+              var yesBtn = el("button", "btn btn-primary");
+              yesBtn.type = "button";
+              yesBtn.disabled = !!state.working;
+              if (state.working === "yes") {
+                var yDot = el("span", "hot-dot");
+                yDot.setAttribute("aria-hidden", "true");
+                yesBtn.appendChild(yDot);
+                yesBtn.appendChild(document.createTextNode("Changing..."));
+              } else {
+                yesBtn.textContent = "Yes, change it";
+              }
+              yesBtn.addEventListener("click", function () {
+                decide(true);
+              });
+              actions.appendChild(yesBtn);
+
+              var noBtn = el("button", "btn btn-quiet");
+              noBtn.type = "button";
+              noBtn.disabled = !!state.working;
+              if (state.working === "no") {
+                var nDot = el("span", "hot-dot");
+                nDot.setAttribute("aria-hidden", "true");
+                noBtn.appendChild(nDot);
+                noBtn.appendChild(document.createTextNode("Keeping as is..."));
+              } else {
+                noBtn.textContent = "No";
+              }
+              noBtn.addEventListener("click", function () {
+                decide(false);
+              });
+              actions.appendChild(noBtn);
+
+              var openBtn = makeOpenButton(item.openAt, "Open in Tend", false);
+              if (openBtn) {
+                openBtn.disabled = !!state.working;
+                actions.appendChild(openBtn);
+              }
+              body.appendChild(actions);
+            } else {
+              var handoff = el("div", "handoff-row");
+              handoff.appendChild(el("span", "", "Say yes in Tend"));
+              var openQuiet = makeOpenButton(item.openAt, "Open in Tend", true);
+              if (openQuiet) handoff.appendChild(openQuiet);
+              body.appendChild(handoff);
+            }
+          } else if (status === "yes") {
+            var okRow = el("div", "notice notice-ok");
+            okRow.appendChild(makeIcon("check"));
+            okRow.appendChild(
+              document.createTextNode("Saved to your workbook."),
+            );
+            body.appendChild(okRow);
+            var openYes = makeOpenButton(item.openAt, "Open in Tend", false);
+            if (openYes) {
+              var aYes = el("div", "actions");
+              aYes.appendChild(openYes);
+              body.appendChild(aYes);
+            }
+          } else if (status === "no" || status === "taken_back") {
+            body.appendChild(
+              el("div", "notice notice-neutral", "Nothing was changed."),
+            );
+            var openNo = makeOpenButton(item.openAt, "Open in Tend", false);
+            if (openNo) {
+              var aNo = el("div", "actions");
+              aNo.appendChild(openNo);
+              body.appendChild(aNo);
+            }
+          } else if (status === "out_of_date") {
+            body.appendChild(
+              el(
+                "div",
+                "notice notice-held",
+                "The sheet changed since this was suggested. Ask again to see the latest numbers.",
+              ),
+            );
+            var openOld = makeOpenButton(item.openAt, "Open in Tend", false);
+            if (openOld) {
+              var aOld = el("div", "actions");
+              aOld.appendChild(openOld);
+              body.appendChild(aOld);
+            }
+          }
+
+          if (state.linkError) {
+            var lErr = el("p", "note", state.linkError);
+            lErr.setAttribute("role", "status");
+            body.appendChild(lErr);
+          }
+
+          rootEl.appendChild(body);
+        }
+
+        function renderTable(item) {
+          var openBtn = makeOpenButton(item.openAt, "Open in Tend", false);
+          rootEl.appendChild(makeHeader(item.workbook, openBtn));
+
+          var body = el("div", "card-body");
+          var titleBlock = el("div", "title-block");
+          titleBlock.appendChild(
+            el("h1", "card-title", item.title || "Numbers"),
+          );
+          body.appendChild(titleBlock);
+
+          var cols = Array.isArray(item.columns) ? item.columns : [];
+          var rows = Array.isArray(item.rows) ? item.rows : [];
+
+          var numericCols = [];
+          for (var c = 0; c < cols.length; c++) {
+            var hasValue = false;
+            var allNumeric = true;
+            for (var r = 0; r < rows.length; r++) {
+              var val =
+                rows[r] && rows[r][c] != null ? String(rows[r][c]).trim() : "";
+              if (!val) continue;
+              hasValue = true;
+              if (!looksNumeric(val)) {
+                allNumeric = false;
+                break;
+              }
+            }
+            numericCols[c] = hasValue && allNumeric;
+          }
+
+          var box = el("div", "box");
+          if (cols.length === 0 && rows.length === 0) {
+            box.appendChild(el("div", "box-foot", "Nothing to show here yet."));
+          } else {
+            var scroll = el("div", "table-scroll");
+            var table = el("table");
+
+            if (cols.length > 0) {
+              var thead = el("thead");
+              var hr = el("tr");
+              for (var ci = 0; ci < cols.length; ci++) {
+                var th = el("th", numericCols[ci] ? "is-num" : "", cols[ci]);
+                hr.appendChild(th);
+              }
+              thead.appendChild(hr);
+              table.appendChild(thead);
+            }
+
+            var tbody = el("tbody");
+            if (rows.length === 0) {
+              var emptyRow = el("tr");
+              var emptyCell = el(
+                "td",
+                "val-empty",
+                "Nothing to show here yet.",
+              );
+              if (cols.length > 1) emptyCell.colSpan = cols.length;
+              emptyRow.appendChild(emptyCell);
+              tbody.appendChild(emptyRow);
+            } else {
+              for (var ri = 0; ri < rows.length; ri++) {
+                var row = Array.isArray(rows[ri]) ? rows[ri] : [];
+                var tr = el("tr");
+                var count = Math.max(cols.length, row.length);
+                for (var cj = 0; cj < count; cj++) {
+                  var raw = row[cj] != null ? String(row[cj]) : "";
+                  var td = el("td", numericCols[cj] ? "is-num" : "");
+                  if (!numericCols[cj] && raw.length > 28) {
+                    td.classList.add("is-wrap");
+                  }
+                  if (raw === "") {
+                    td.classList.add("val-empty");
+                    td.textContent = "Empty";
+                  } else {
+                    td.textContent = raw;
+                  }
+                  tr.appendChild(td);
+                }
+                tbody.appendChild(tr);
+              }
+            }
+            table.appendChild(tbody);
+            scroll.appendChild(table);
+            box.appendChild(scroll);
+
+            if (typeof item.more === "number" && item.more > 0) {
+              var total = rows.length + item.more;
+              var moreText =
+                "Showing " + rows.length + " of " + total + " rows";
+              box.appendChild(el("div", "box-foot", moreText));
+            }
+          }
+          body.appendChild(box);
+
+          if (item.note) {
+            body.appendChild(el("p", "note", item.note));
+          }
+          if (state.linkError) {
+            var lErr = el("p", "note", state.linkError);
+            lErr.setAttribute("role", "status");
+            body.appendChild(lErr);
+          }
+
+          rootEl.appendChild(body);
+        }
+
+        function renderFindings(item) {
+          var list = Array.isArray(item.findings) ? item.findings : [];
+          var badge =
+            list.length === 0
+              ? makeBadge("ok", "check", "Checked")
+              : makeBadge(
+                  "waiting",
+                  "alert",
+                  list.length + (list.length === 1 ? " to check" : " to check"),
+                );
+
+          rootEl.appendChild(makeHeader(item.workbook, badge));
+
+          var body = el("div", "card-body");
+          var titleBlock = el("div", "title-block");
+          titleBlock.appendChild(
+            el("h1", "card-title", item.title || "Checks"),
+          );
+          body.appendChild(titleBlock);
+
+          if (list.length === 0) {
+            var empty = el("div", "calm-empty");
+            empty.appendChild(makeIcon("check"));
+            var copy = el("div");
+            copy.appendChild(el("strong", "", "Nothing stood out"));
+            copy.appendChild(
+              el("p", "", "Tend’s checks turned nothing up in this workbook."),
+            );
+            empty.appendChild(copy);
+            body.appendChild(empty);
+          } else {
+            var ul = el("ul", "findings-list");
+            for (var i = 0; i < list.length; i++) {
+              var f = list[i] || {};
+              var li = el("li");
+              var top = el("div", "finding-top");
+              top.appendChild(el("span", "finding-what", f.what || ""));
+              if (f.where) {
+                top.appendChild(el("span", "finding-where", f.where));
+              }
+              li.appendChild(top);
+              if (f.more) {
+                li.appendChild(el("p", "finding-more", f.more));
+              }
+              ul.appendChild(li);
+            }
+            body.appendChild(ul);
+          }
+
+          var openBtn = makeOpenButton(item.openAt, "Open in Tend", false);
+          if (openBtn) {
+            var actions = el("div", "actions");
+            actions.appendChild(openBtn);
+            body.appendChild(actions);
+          }
+          if (state.linkError) {
+            var lErr = el("p", "note", state.linkError);
+            lErr.setAttribute("role", "status");
+            body.appendChild(lErr);
+          }
+
+          rootEl.appendChild(body);
+        }
+
+        function render() {
+          while (rootEl.firstChild) rootEl.removeChild(rootEl.firstChild);
+
+          if (state.phase === "loading") {
+            var row = el("div", "loading-row");
+            row.setAttribute("role", "status");
+            var dot = el("span", "hot-dot");
+            dot.setAttribute("aria-hidden", "true");
+            row.appendChild(dot);
+            row.appendChild(el("span", "", "Loading from Tend..."));
+            rootEl.appendChild(row);
+            scheduleSizeReport();
+            return;
+          }
+
+          if (state.phase === "cancelled") {
+            rootEl.appendChild(
+              makeHeader("Tend", makeBadge("neutral", "minus", "Stopped")),
+            );
+            var cBody = el("div", "card-body");
+            cBody.appendChild(
+              el(
+                "p",
+                "card-why",
+                state.fallbackText || "Stopped before finishing.",
+              ),
+            );
+            rootEl.appendChild(cBody);
+            scheduleSizeReport();
+            return;
+          }
+
+          if (state.phase === "error") {
+            rootEl.appendChild(
+              makeHeader(
+                "Tend",
+                makeBadge("danger", "alert", "Could not load"),
+              ),
+            );
+            var eBody = el("div", "card-body");
+            var eBox = el(
+              "div",
+              "notice notice-danger",
+              state.fallbackText || "Something went wrong.",
+            );
+            eBox.setAttribute("role", "alert");
+            eBody.appendChild(eBox);
+            rootEl.appendChild(eBody);
+            scheduleSizeReport();
+            return;
+          }
+
+          var d = state.data;
+          if (d && d.kind === "suggestion") {
+            renderSuggestion(d);
+          } else if (d && d.kind === "table") {
+            renderTable(d);
+          } else if (d && d.kind === "findings") {
+            renderFindings(d);
+          } else {
+            rootEl.appendChild(
+              makeHeader(d && d.workbook ? d.workbook : "Tend", null),
+            );
+            var fBody = el("div", "card-body");
+            if (d && d.title)
+              fBody.appendChild(el("h1", "card-title", d.title));
+            fBody.appendChild(
+              el("p", "card-why", state.fallbackText || "Nothing to display."),
+            );
+            rootEl.appendChild(fBody);
+          }
+
+          scheduleSizeReport();
+        }
+
+        /* ---- Message listener (attached before ui/initialize) ---- */
+        window.addEventListener("message", function (event) {
+          if (
+            window.parent &&
+            window.parent !== window &&
+            event.source !== window.parent
+          ) {
+            return;
+          }
+          var msg = event.data;
+          if (!msg || typeof msg !== "object" || msg.jsonrpc !== "2.0") return;
+
+          // Response to one of our requests
+          if (
+            msg.id !== undefined &&
+            msg.method === undefined &&
+            Object.prototype.hasOwnProperty.call(pending, msg.id)
+          ) {
+            var waiter = pending[msg.id];
+            delete pending[msg.id];
+            if (msg.error) {
+              var message =
+                msg.error && typeof msg.error.message === "string"
+                  ? msg.error.message
+                  : "Something went wrong. Try again.";
+              waiter.reject(new Error(message));
+            } else {
+              waiter.resolve(msg.result);
+            }
+            return;
+          }
+
+          // Host requests expecting a response
+          if (msg.id !== undefined && typeof msg.method === "string") {
+            if (
+              msg.method === "ui/resource-teardown" ||
+              msg.method === "ping"
+            ) {
+              post({ jsonrpc: "2.0", id: msg.id, result: {} });
+            }
+            return;
+          }
+
+          // Host notifications
+          if (msg.method === "ui/notifications/host-context-changed") {
+            applyHostContext(msg.params);
+          } else if (msg.method === "ui/notifications/tool-result") {
+            applyToolResult(msg.params);
+          } else if (msg.method === "ui/notifications/tool-cancelled") {
+            if (!state.data) {
+              state.phase = "cancelled";
+              state.fallbackText =
+                msg.params &&
+                typeof msg.params.reason === "string" &&
+                msg.params.reason.trim()
+                  ? msg.params.reason.trim()
+                  : "Stopped before finishing.";
+              render();
+            }
+          }
+        });
+
+        /* ---- Handshake ---- */
+        function boot() {
+          if (!window.parent || window.parent === window) return;
+          sendRequest(
+            "ui/initialize",
+            {
+              protocolVersion: PROTOCOL_VERSION,
+              appInfo: { name: "Tend", version: "0.1.0" },
+              appCapabilities: { availableDisplayModes: ["inline"] },
+            },
+            10000,
+          ).then(
+            function (result) {
+              if (result && result.hostContext) {
+                applyHostContext(result.hostContext);
+              }
+              initialized = true;
+              sendNotification("ui/notifications/initialized", {});
+              startSizeObserver();
+            },
+            function () {
+              // If host did not reply to ui/initialize, stay usable if tool-result arrives
+            },
+          );
+        }
+
+        boot();
+      })();
+    </script>
+  </body>
+</html>

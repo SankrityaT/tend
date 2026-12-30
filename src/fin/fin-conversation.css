@@ -1,0 +1,935 @@
+@layer components {
+  .t-fin-conversation {
+    --fc-ink: var(--t-ink);
+    --fc-muted: var(--t-muted);
+    --fc-line: var(--t-line);
+    --fc-blue: var(--t-accent-deep);
+    --fc-warm: var(--t-accent-deep);
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+    background: var(--t-surface);
+    color: var(--fc-ink);
+    padding: 18px 18px 24px;
+    font-family: var(
+      --t-font,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif
+    );
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .t-fin-conversation *,
+  .t-fin-conversation *::before,
+  .t-fin-conversation *::after {
+    box-sizing: border-box;
+  }
+  .t-fin-conversation :is(p, h2, h3, h4, dl, dd, ul, ol) {
+    margin: 0;
+  }
+  :where(.t-fin-conversation) button {
+    font: inherit;
+    cursor: pointer;
+    color: inherit;
+  }
+  .t-fin-conversation button:disabled {
+    cursor: not-allowed;
+    opacity: 0.48;
+  }
+  .t-fin-conversation button:focus-visible,
+  .t-fin-conversation summary:focus-visible {
+    outline: 2px solid var(--t-focus);
+    outline-offset: 2px;
+  }
+  .t-fin-conversation button svg {
+    flex-shrink: 0;
+  }
+  :where(.t-fin-conversation) button {
+    transition: transform 120ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .t-fin-conversation button:active:not(:disabled):not(:focus-visible) {
+    transform: scale(0.96);
+  }
+  .t-fin-conversation .fc-scope {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 9px;
+    color: var(--fc-muted);
+    font-size: 13px;
+    margin-bottom: 27px;
+  }
+  .t-fin-conversation .fc-scope > span + span {
+    border-left: 1px solid var(--t-line-strong);
+    padding-left: 9px;
+  }
+  .t-fin-conversation .fc-small-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--fc-warm);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .t-fin-conversation .fc-welcome {
+    margin: 32px 0 23px;
+  }
+  .t-fin-conversation .fc-welcome h2 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    margin-top: 13px;
+  }
+  .t-fin-conversation .fc-welcome > p {
+    margin-top: 9px;
+    color: var(--fc-muted);
+    line-height: 1.65;
+  }
+  .t-fin-conversation .fc-suggestions {
+    margin-top: 23px;
+    display: grid;
+    gap: 9px;
+  }
+  /* First run: an empty workbook created inside Tend. Fin opens with one
+   question, four starters and the file path; a chosen starter previews as a
+   small table before anything is written. */
+  .t-fin-conversation .fc-suggestions > button {
+    border: 0;
+    padding: 12px 10px 12px 13px;
+    background: var(--t-surface);
+    border-radius: 10px;
+    box-shadow:
+      0 0 0 1px var(--t-line),
+      0 1px 2px rgb(30 20 10 / 3%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+  }
+  .t-fin-conversation .fc-suggestions > button > span {
+    flex: 1;
+    min-width: 0;
+  }
+  .t-fin-conversation .fc-suggestions strong {
+    display: block;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .t-fin-conversation .fc-suggestions small {
+    display: block;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--fc-muted);
+    margin-top: 3px;
+  }
+  .t-fin-conversation .fc-suggestions svg {
+    color: var(--t-accent);
+  }
+  .t-fin-conversation .fc-welcome > .fc-prompt-note {
+    font-size: 13px;
+    margin-top: 10px;
+  }
+  .t-fin-conversation .fc-setup {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    width: 100%;
+    border: 0;
+    border-top: 1px solid var(--fc-line);
+    background: none;
+    padding: 15px 0;
+    text-align: left;
+    color: var(--fc-blue);
+    font-size: 14px;
+  }
+  .t-fin-conversation .fc-setup > svg {
+    margin-top: 3px;
+  }
+  .t-fin-conversation .fc-setup > span {
+    flex: 1;
+  }
+  .t-fin-conversation .fc-setup small {
+    display: block;
+    color: var(--fc-muted);
+    font-size: 13px;
+    margin-top: 2px;
+  }
+  .t-fin-conversation .fc-user-message {
+    margin: 6px 0 27px 26px;
+    border-radius: 16px 16px 4px 16px;
+    padding: 10px 14px;
+    background: var(--t-bg-deep);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+  .t-fin-conversation .fc-answer {
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0 0 25px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .t-fin-conversation .fc-answer header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 5px 10px;
+    margin-bottom: 12px;
+  }
+  .t-fin-conversation .fc-answer header > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .t-fin-conversation .fc-answer header svg {
+    color: var(--fc-warm);
+    align-self: center;
+  }
+  .t-fin-conversation .fc-answer header strong {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .t-fin-conversation .fc-answer header small {
+    font-size: 13px;
+    color: var(--fc-muted);
+  }
+  .t-fin-conversation .fc-answer > p {
+    color: var(--fc-ink);
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .t-fin-conversation .fc-answer-label {
+    display: block;
+    color: var(--fc-muted);
+    font-size: 13px;
+    margin: -5px 0 8px;
+  }
+  .t-fin-conversation .fc-answer-unavailable {
+    color: var(--fc-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+  .t-fin-conversation .fc-sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 0;
+  }
+  .t-fin-conversation .fc-sources button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--t-line);
+    border-radius: 6px;
+    background: var(--t-surface);
+    padding: 3px 6px 3px 8px;
+    color: var(--fc-blue);
+    font-family: var(--t-font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: 28px;
+    max-width: 100%;
+  }
+  .t-fin-conversation .fc-sources button span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+  .t-fin-conversation .fc-result-action {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--t-accent-soft);
+    color: var(--t-accent-deep);
+    padding: 8px 10px 8px 12px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .t-fin-conversation .fc-result-action > span {
+    flex: 1;
+    text-align: left;
+  }
+  .t-fin-conversation .fc-notice,
+  .t-fin-conversation .fc-stale,
+  .t-fin-conversation .fc-run-outcome {
+    display: flex;
+    gap: 9px;
+    color: var(--color-held);
+    background: var(--color-held-soft, var(--t-bg));
+    border-radius: 8px;
+    padding: 12px;
+    margin: 0 0 20px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .t-fin-conversation :is(.fc-notice, .fc-stale, .fc-run-outcome) > svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .t-fin-conversation :is(.fc-stale, .fc-run-outcome) strong {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .t-fin-conversation :is(.fc-stale, .fc-run-outcome) p {
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+  }
+  .t-fin-conversation .fc-text-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--fc-blue);
+    background: transparent;
+    padding: 4px 0;
+    min-height: 30px;
+    border: 0;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 7px;
+  }
+  .t-fin-conversation .fc-running {
+    padding: 1px 0 22px;
+    margin-bottom: 8px;
+  }
+  .t-fin-conversation .fc-running > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .t-fin-conversation .fc-running strong {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .t-fin-conversation .fc-running p {
+    font-size: 14px;
+    color: var(--fc-muted);
+    margin: 7px 0 0 24px;
+  }
+  .t-fin-conversation .fc-running .fc-text-action {
+    margin-left: 24px;
+    color: var(--fc-ink);
+  }
+  .t-fin-conversation .fc-worklog,
+  .t-fin-conversation .fc-questions {
+    border-top: 1px solid var(--fc-line);
+    padding: 13px 0;
+    margin: 0;
+  }
+  .t-fin-conversation :is(.fc-worklog, .fc-questions) > summary {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--fc-muted);
+    cursor: pointer;
+    list-style: none;
+    min-height: 26px;
+  }
+  .t-fin-conversation summary::-webkit-details-marker {
+    display: none;
+  }
+  .t-fin-conversation summary strong {
+    color: var(--t-ink-soft);
+    font-weight: 500;
+  }
+  .t-fin-conversation summary > span {
+    margin-left: auto;
+    font-size: 13px;
+  }
+  .t-fin-conversation .fc-worklog:not([open]) summary > svg {
+    transform: rotate(-90deg);
+  }
+  .t-fin-conversation .fc-log-caption,
+  .t-fin-conversation .fc-log-empty {
+    color: var(--fc-muted);
+    font-size: 13px;
+    margin-top: 9px;
+  }
+  .t-fin-conversation .fc-worklog ol {
+    list-style: none;
+    padding: 0;
+    margin-top: 14px;
+  }
+  .t-fin-conversation .fc-worklog li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 0 0 15px;
+  }
+  .t-fin-conversation .fc-worklog li > div {
+    min-width: 0;
+    flex: 1;
+  }
+  .t-fin-conversation .fc-event-icon {
+    height: 20px;
+    width: 16px;
+    display: grid;
+    place-items: center;
+    color: var(--t-muted);
+    flex-shrink: 0;
+  }
+  .t-fin-conversation .fc-worklog li strong {
+    display: inline;
+    font-size: 13px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .t-fin-conversation .fc-worklog li p {
+    color: var(--fc-muted);
+    font-size: 13px;
+    margin-top: 3px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .t-fin-conversation .fc-event-status {
+    color: var(--fc-muted);
+    font-size: 13px;
+    margin-left: 7px;
+  }
+  .t-fin-conversation .fc-worklog .fc-sources {
+    margin-top: 8px;
+  }
+  .t-fin-conversation .fc-worklog li.is-failed .fc-event-icon,
+  .t-fin-conversation .fc-worklog li.is-failed .fc-event-status {
+    color: var(--t-danger);
+  }
+  .t-fin-conversation .fc-questions ul {
+    list-style: none;
+    padding: 0;
+  }
+  .t-fin-conversation .fc-questions li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--t-line);
+  }
+  .t-fin-conversation .fc-questions li p {
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .t-fin-conversation .fc-questions li span {
+    display: block;
+    margin-top: 5px;
+    font-size: 13px;
+    color: var(--fc-muted);
+    overflow-wrap: anywhere;
+  }
+  .t-fin-conversation .fc-proposals {
+    margin: 22px 0 25px;
+  }
+  .t-fin-conversation .fc-proposals h3 {
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .t-fin-conversation .fc-proposals h3 > span {
+    font-size: 13px;
+    color: var(--fc-muted);
+    font-weight: 400;
+  }
+  .t-fin-conversation .fc-proposal {
+    padding: 14px;
+    background: var(--t-bg);
+    border: 1px solid var(--t-line);
+    border-radius: 10px;
+    margin: 0 0 12px;
+  }
+  .t-fin-conversation .fc-proposal-meta {
+    font-size: 13px;
+    color: var(--fc-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 7px;
+  }
+  .t-fin-conversation .fc-proposal h4 {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .t-fin-conversation .fc-proposal > p {
+    color: var(--fc-ink);
+    font-size: 14px;
+    margin-top: 7px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .t-fin-conversation .fc-proposal dl {
+    margin-top: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--fc-line);
+    border-bottom: 1px solid var(--fc-line);
+  }
+  .t-fin-conversation .fc-proposal dl > div {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 3px 0;
+  }
+  .t-fin-conversation .fc-proposal dt {
+    color: var(--fc-muted);
+    overflow-wrap: anywhere;
+  }
+  .t-fin-conversation .fc-proposal dd {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+  .t-fin-conversation .fc-proposal > .fc-proposal-stale {
+    font-size: 13px;
+    color: var(--color-held);
+    margin: 11px 0 0;
+  }
+  .t-fin-conversation .fc-proposal-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .t-fin-conversation .fc-proposal-actions button {
+    border: 1px solid var(--t-line-strong);
+    border-radius: 999px;
+    background: var(--t-surface);
+    padding: 6px 12px;
+    color: var(--t-ink-soft);
+    min-height: 32px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .t-fin-conversation .fc-proposal-actions .fc-approve {
+    color: var(--t-surface);
+    background: var(--t-accent);
+    border-color: var(--t-accent-deep);
+  }
+  .t-fin-conversation .fc-review-actions {
+    border-top: 1px solid var(--fc-line);
+    padding: 7px 0;
+    margin: 5px 0 0;
+  }
+  .t-fin-conversation .fc-review-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--fc-muted);
+    font-size: 13px;
+    text-align: left;
+  }
+  .t-fin-conversation .fc-review-link > span {
+    color: var(--t-ink-soft);
+    flex: 1;
+  }
+  .t-fin-conversation .fc-review-link b {
+    font-weight: 500;
+    color: var(--fc-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .t-fin-conversation .fc-local-note {
+    border-top: 1px solid var(--fc-line);
+    margin-top: 15px;
+    padding-top: 13px;
+    color: var(--fc-muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .t-fin-conversation .fc-snapshot {
+    padding-top: 16px;
+  }
+  .t-fin-conversation .fc-snapshot h2 {
+    margin-top: 12px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .t-fin-conversation .fc-snapshot > p {
+    font-size: 14px;
+    line-height: 1.65;
+    margin-top: 10px;
+    color: var(--fc-muted);
+  }
+  .t-fin-conversation .fc-snapshot dl {
+    margin: 22px 0 14px;
+    border-top: 1px solid var(--fc-line);
+    border-bottom: 1px solid var(--fc-line);
+    padding: 12px 0;
+  }
+  .t-fin-conversation .fc-snapshot dl > div {
+    display: grid;
+    grid-template-columns: 115px minmax(0, 1fr);
+    gap: 10px;
+    font-size: 13px;
+  }
+  .t-fin-conversation .fc-snapshot dt {
+    color: var(--fc-muted);
+  }
+  .t-fin-conversation .fc-snapshot dd {
+    overflow-wrap: anywhere;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .t-fin-conversation .fc-suggestions > button:hover:not(:disabled) {
+      background: var(--t-bg);
+    }
+    .t-fin-conversation
+      :is(.fc-text-action, .fc-review-link, .fc-setup):hover:not(:disabled) {
+      color: var(--t-accent);
+    }
+    .t-fin-conversation .fc-sources button:hover:not(:disabled) {
+      background: var(--t-accent-tint);
+      border-color: var(--color-line);
+    }
+    .t-fin-conversation .fc-result-action:hover:not(:disabled) {
+      background: var(--t-line);
+    }
+    .t-fin-conversation .fc-proposal-actions .fc-approve:hover:not(:disabled) {
+      background: var(--t-accent-deep);
+    }
+  }
+  @media (max-width: 480px) {
+    .t-fin-conversation {
+      padding: 18px;
+    }
+    .t-fin-conversation .fc-welcome {
+      margin-top: 24px;
+    }
+    .t-fin-conversation .fc-sources button,
+    .t-fin-conversation .fc-text-action {
+      min-height: 36px;
+    }
+    .t-fin-conversation .fc-proposal-actions button {
+      min-height: 40px;
+    }
+  }
+  @keyframes fc-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .t-fin-conversation button {
+      transition: none;
+    }
+    .t-fin-conversation button:active:not(:disabled):not(:focus-visible) {
+      transform: none;
+    }
+  }
+}
+/* Fin's reading of an imported workbook: one card with every meaning and
+   its column, the project facts, the owner's correction, and two actions. */
+.t-fin-conversation .fc-mapping {
+  margin: 8px 0 24px;
+}
+.t-fin-conversation .fc-mapping h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-top: 12px;
+}
+.t-fin-conversation .fc-mapping > p {
+  margin-top: 10px;
+  color: var(--fc-muted);
+  line-height: 1.6;
+}
+.t-fin-conversation .fc-mapping-status {
+  font-size: 14px;
+}
+.t-fin-conversation .fc-mapping-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 16px;
+  border: 1px solid var(--t-line);
+  border-radius: 10px;
+  background: var(--t-line);
+  overflow: hidden;
+}
+.t-fin-conversation .fc-mapping-columns > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 9px 11px;
+  background: var(--t-surface);
+}
+.t-fin-conversation .fc-mapping-columns dt {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--fc-muted);
+}
+.t-fin-conversation .fc-mapping-columns dd {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+}
+.t-fin-conversation .fc-mapping-columns dd strong {
+  flex: none;
+  font-family: var(--t-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--t-bg);
+  color: var(--t-ink);
+}
+.t-fin-conversation .fc-mapping-columns dd span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fc-muted);
+}
+.t-fin-conversation .fc-mapping-columns .is-formula dd strong {
+  background: var(--t-accent-tint);
+  color: var(--t-accent-deep);
+}
+.t-fin-conversation .fc-mapping-columns .is-missing {
+  background: var(--color-wash);
+}
+.t-fin-conversation .fc-mapping-columns .is-missing dd em {
+  font-style: normal;
+  color: var(--t-accent-deep);
+}
+.t-fin-conversation .fc-mapping-facts {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.t-fin-conversation .fc-mapping-facts strong {
+  font-weight: 600;
+  color: var(--t-ink);
+}
+.t-fin-conversation .fc-mapping-facts code {
+  font-family: var(--t-font-mono);
+  font-size: 13px;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: var(--t-bg);
+  color: var(--t-ink);
+}
+.t-fin-conversation .fc-mapping-note {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--t-accent-tint);
+  color: var(--t-accent-deep);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.t-fin-conversation .fc-mapping-warning {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+.t-fin-conversation .fc-mapping-hint {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--fc-muted);
+}
+.t-fin-conversation .fc-mapping .fc-proposal-actions {
+  margin-top: 14px;
+}
+.t-fin-conversation .fc-mapping .fc-secondary {
+  padding: 8px 14px;
+  border: 1px solid var(--t-line-strong);
+  border-radius: 999px;
+  background: var(--t-surface);
+  color: var(--t-ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+.t-fin-conversation .fc-mapping .fc-secondary:hover:not(:disabled) {
+  background: var(--t-bg);
+}
+@media (max-width: 420px) {
+  .t-fin-conversation .fc-mapping-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* A run the agent started on its own reads as its note, not as a request. */
+.t-fin-conversation .fc-user-message.is-automatic p {
+  font-style: italic;
+  color: var(--fc-muted);
+}
+
+/* An imported workbook read in its own terms. */
+.t-fin-conversation .fc-reading-sheets {
+  display: grid;
+  gap: 1px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--t-line);
+  border-radius: 10px;
+  background: var(--t-line);
+  overflow: hidden;
+}
+.t-fin-conversation .fc-reading-sheets li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  background: var(--t-surface);
+}
+.t-fin-conversation .fc-reading-sheets strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fc-ink);
+}
+.t-fin-conversation .fc-reading-sheets span {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fc-muted);
+  overflow-wrap: anywhere;
+}
+.t-fin-conversation .fc-reading-findings {
+  margin-top: 16px;
+}
+.t-fin-conversation .fc-reading-findings h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fc-muted);
+}
+.t-fin-conversation .fc-reading-findings ol {
+  display: grid;
+  gap: 10px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.t-fin-conversation .fc-reading-findings li {
+  padding: 11px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: var(--t-accent-tint);
+}
+.t-fin-conversation .fc-reading-findings p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--fc-ink);
+  overflow-wrap: anywhere;
+}
+.t-fin-conversation .fc-reading-findings .fc-sources {
+  margin-top: 8px;
+}
+.t-fin-conversation .fc-quiet-link {
+  padding: 8px 4px;
+  border: 0;
+  background: none;
+  color: var(--fc-muted);
+  font-size: 14px;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+}
+.t-fin-conversation .fc-quiet-link:hover:not(:disabled) {
+  color: var(--fc-ink);
+  text-decoration-color: currentColor;
+}
+
+/* A proposed change to one cell: what it holds now and after, and what
+   each shows. */
+.t-fin-conversation .fc-cell-change {
+  display: grid;
+  gap: 1px;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 1px solid var(--fc-line);
+  border-radius: 10px;
+  background: var(--fc-line);
+  overflow: hidden;
+}
+.t-fin-conversation .fc-cell-change > div {
+  display: grid;
+  margin: 0;
+  font-size: 14px;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--t-surface);
+}
+.t-fin-conversation .fc-cell-change > div:last-child {
+  background: var(--t-accent-tint);
+}
+.t-fin-conversation .fc-cell-change dt {
+  color: var(--fc-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+.t-fin-conversation .fc-cell-change dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 0;
+  min-width: 0;
+  white-space: normal;
+}
+.t-fin-conversation .fc-cell-change code {
+  font-family: var(--t-font-mono);
+  font-size: 14px;
+  color: var(--fc-ink);
+  overflow-wrap: anywhere;
+}
+.t-fin-conversation .fc-cell-change span {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--fc-ink);
+}
+.t-fin-conversation .fc-reading-findings .fc-reading-fix {
+  margin-top: 6px;
+  color: var(--fc-muted);
+  font-size: 14px;
+}
+.t-fin-conversation .fc-reading-fix code {
+  margin-left: 4px;
+  font-family: var(--t-font-mono);
+  color: var(--fc-ink);
+  overflow-wrap: anywhere;
+}
+.t-fin-conversation .fc-answer-unverified {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--color-held) 9%, transparent);
+  color: var(--color-held);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.t-fin-conversation .fc-answer-unverified strong {
+  font-variant-numeric: tabular-nums;
+}

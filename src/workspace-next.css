@@ -1,0 +1,827 @@
+@layer components {
+  /* The workbench: the workbook is one white sheet of paper lying on a warm
+     desk, and the way round it stands on the desk beside it. */
+  .t-workspace {
+    --t-panel-width: 380px;
+    --t-sidebar-width: 240px;
+    display: grid;
+    grid-template-columns: var(--t-sidebar-width) minmax(0, 1fr);
+    width: 100%;
+    height: 100dvh;
+    /* Clipped and not hidden: what is hidden can still be scrolled by a card
+       coming into view, and then the whole app stands crooked. */
+    overflow: clip;
+    padding: 8px 8px 8px 0;
+    background: var(--t-page);
+    transition: grid-template-columns 260ms var(--t-ease);
+  }
+  .t-workspace[data-nav="rail"] {
+    --t-sidebar-width: 56px;
+  }
+  .t-main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    overflow: clip;
+    border-radius: 14px;
+    background: var(--t-surface);
+    box-shadow: var(--t-shadow-card);
+  }
+
+  /* What has just happened is said in the empty middle of the header, and
+     stops short of the tools under it. */
+  [data-toasts] > [data-place="top"] {
+    margin-top: -8px;
+  }
+
+  /* ---- what is open, and whether it is saved ---- */
+  .t-workspace-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+    height: 52px;
+    padding: 0 8px 0 20px;
+    border-bottom: 1px solid var(--t-line);
+  }
+  .t-header-title,
+  .t-header-heading,
+  .t-header-project-line {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .t-header-title {
+    gap: 8px;
+  }
+  .t-header-project-line {
+    gap: 10px;
+  }
+  .t-header-title h1 {
+    max-width: 420px;
+    margin: 0;
+    overflow: hidden;
+    color: var(--t-ink);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .t-save-status {
+    color: var(--t-muted);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .t-save-status.dirty {
+    color: var(--color-held);
+  }
+  .t-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .t-period-control {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--t-muted);
+  }
+  .t-period-control > svg {
+    display: none;
+  }
+  .t-period-control .t-select {
+    min-height: 30px;
+    padding: 0 8px 0 10px;
+    background: transparent;
+    box-shadow: none;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .t-period-control .t-select:hover:not(:disabled),
+  .t-period-control .t-select[aria-expanded="true"] {
+    background: var(--color-wash);
+  }
+  .t-header-status {
+    margin-right: 4px;
+  }
+  .t-header-actions > [data-menu] > button {
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+  }
+  .t-ask-fin {
+    min-height: 36px;
+    padding: 0 12px 0 8px;
+  }
+  .t-ask-fin[data-open] {
+    background: color-mix(in oklab, var(--color-ink) 8%, var(--color-shell));
+  }
+
+  /* ---- what the page has to say above itself ---- */
+  .t-notice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 8px 8px 8px 20px;
+    border-bottom: 1px solid var(--t-line);
+    color: var(--t-ink-soft);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .t-notice > span {
+    flex: 1;
+  }
+  .t-notice.error {
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+  }
+  .t-notice .t-icon-button {
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+    color: inherit;
+  }
+  .t-context-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+    min-height: 46px;
+    padding: 8px 8px 8px 20px;
+    border-bottom: 1px solid var(--t-line);
+    background: var(--t-card);
+    color: var(--t-ink-soft);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .t-context-strip p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .t-context-strip strong {
+    color: var(--t-ink);
+    font-weight: 600;
+  }
+  .t-context-strip button {
+    flex-shrink: 0;
+  }
+  .t-context-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  /* ---- the page, and who is beside it ---- */
+  .t-content-row {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+  }
+  .t-content {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  /* Views scroll inside the paper; the sheet manages its own viewport. */
+  .t-content
+    > :is(
+      .tend-desk,
+      .tend-memory,
+      .tend-overview,
+      .tend-review,
+      .tend-history,
+      .tend-evidence
+    ) {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  /* One shared toolbar: the sheet's control groups are portaled here so the
+     document has a single instrument row. Kept under 70px for the layout test. */
+  .t-global-toolbar {
+    position: relative;
+    z-index: 35;
+    display: flex;
+    align-items: stretch;
+    flex-shrink: 0;
+    min-height: 44px;
+    border-bottom: 1px solid var(--t-line);
+  }
+  .tend-sheet.t-workbench-toolbar-host {
+    display: block;
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    isolation: auto;
+  }
+  .t-global-toolbar-actions {
+    display: flex;
+    align-items: center;
+    padding: 0 8px 0 4px;
+  }
+  .t-global-toolbar-actions .t-button {
+    min-height: 30px;
+    padding: 0 8px 0 10px;
+    font-size: 13px;
+  }
+  .t-global-toolbar-actions b {
+    display: grid;
+    place-items: center;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 99px;
+    padding: 0 5px;
+    background: var(--t-ink);
+    color: var(--color-page);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .t-workbook-area {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .t-workbook-surface {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+  }
+  .t-workbook-surface .tend-sheet {
+    width: 100%;
+    border-radius: 0;
+  }
+  .t-context-panel {
+    display: flex;
+    flex-direction: column;
+    width: var(--t-panel-width);
+    min-width: var(--t-panel-width);
+    min-height: 0;
+    border-left: 1px solid var(--t-line);
+    background: var(--t-surface);
+  }
+  .t-workspace[data-panel-open="true"] .t-context-panel {
+    padding-bottom: var(--t-composer-height);
+  }
+  /* The chat carries its own composer. */
+  .t-workspace[data-chat="true"] .t-context-panel {
+    padding-bottom: 0;
+  }
+  .t-composer {
+    flex-shrink: 0;
+    border-top: 1px solid var(--t-line);
+    padding: 12px 20px;
+    background: var(--t-surface);
+  }
+  .t-workspace[data-panel-open="true"] .t-main > .t-task-composer {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 32;
+    width: var(--t-panel-width);
+    border-top: 0;
+    border-left: 1px solid var(--t-line);
+    padding: 16px 12px 12px;
+  }
+  .t-context-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    height: 44px;
+    padding: 0 6px 0 16px;
+    border-bottom: 1px solid var(--t-line);
+  }
+  .t-context-tabs .t-icon-button,
+  .t-thread-more {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+    border: 0;
+    border-radius: 10px;
+    padding: 0;
+    background: transparent;
+    color: var(--t-ink-soft);
+  }
+  .t-thread-more:hover,
+  .t-thread-more[aria-expanded="true"] {
+    background: var(--color-wash);
+    color: var(--t-ink);
+  }
+  /* Who is on the other side of the conversation, then what to do with it. */
+  .t-thread-agent {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    margin-right: auto;
+    font-size: 14px;
+  }
+  .t-thread-agent > strong {
+    font-weight: 600;
+  }
+  .t-thread-state {
+    color: var(--t-muted);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .t-panel-fin-mark {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+  }
+  .t-thread-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    margin-right: auto;
+    margin-left: -8px;
+    border: 0;
+    border-radius: 10px;
+    padding: 0 10px 0 6px;
+    background: transparent;
+    color: var(--t-ink);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .t-thread-back:hover {
+    background: var(--color-wash);
+  }
+  .t-panel-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+  .t-thread-card {
+    margin: 0 0 16px;
+    border-radius: 14px;
+    padding: 16px;
+    background: var(--t-card);
+    box-shadow: var(--t-shadow-card);
+  }
+  .t-thread-card-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .t-thread-card-heading > span {
+    color: var(--t-muted);
+    font-size: 13px;
+  }
+  .t-thread-card-heading > h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .t-thread-card .t-workbook-updates {
+    max-height: 260px;
+  }
+  .t-thread-card .t-next-period {
+    padding: 0;
+  }
+
+  /* ---- what an agent said, in the cost project ---- */
+  .t-fin-answer {
+    padding: 16px;
+    border-bottom: 1px solid var(--t-line);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .t-fin-answer > p {
+    color: var(--t-ink-soft);
+    white-space: pre-wrap;
+  }
+  .t-fin-answer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: var(--t-muted);
+    font-size: 13px;
+  }
+  .t-source-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .t-source-chips button {
+    max-width: 100%;
+    overflow: hidden;
+    border: 0;
+    border-radius: 6px;
+    padding: 1px 6px;
+    background: var(--color-wash);
+    color: var(--t-ink-soft);
+    font-family: var(--t-font-mono);
+    font-size: 12px;
+    line-height: 18px;
+    text-overflow: ellipsis;
+  }
+  .t-source-chips button:hover {
+    background: var(--color-bubble);
+    color: var(--t-ink);
+  }
+  .t-proposal {
+    margin-bottom: 8px;
+    border-radius: 14px;
+    padding: 16px;
+    background: var(--t-card);
+    box-shadow: var(--t-shadow-card);
+  }
+  .t-proposal h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+  }
+  .t-proposal p {
+    color: var(--t-ink-soft);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .t-proposal code {
+    display: block;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: var(--t-surface);
+    box-shadow: var(--t-well);
+    font-family: var(--t-font-mono);
+    font-size: 13px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .t-proposal-actions {
+    display: flex;
+    gap: 4px;
+    margin-top: 12px;
+  }
+  .t-fin-worklog {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--t-line);
+    font-size: 14px;
+  }
+  .t-fin-worklog summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--t-muted);
+  }
+  .t-run-event {
+    position: relative;
+    margin-left: 3px;
+    padding: 8px 0 8px 16px;
+    border-left: 1.5px solid var(--t-line-strong);
+  }
+  .t-run-event::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: -4px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--t-subtle);
+  }
+  .t-run-event strong {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .t-run-event small {
+    display: block;
+    color: var(--t-muted);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .t-run-event.failed strong {
+    color: var(--color-danger);
+  }
+  .t-workbench-review-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 16px;
+  }
+  .t-workbench-review-note {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0 0;
+    color: var(--t-muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .t-next-period {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 0;
+  }
+  .t-next-period > div {
+    flex: 1;
+  }
+  .t-next-period h3 {
+    margin: 0 0 2px;
+    font-size: 15px;
+  }
+  .t-next-period p {
+    margin: 0;
+    color: var(--t-muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .t-next-period > .t-button {
+    width: 100%;
+  }
+  .t-complete-mark {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--color-ok-soft);
+    color: var(--color-ok);
+  }
+
+  /* ---- one record, from the side ---- */
+  .t-drawer:has(.t-workbook-record-preview) {
+    width: min(480px, calc(100vw - 16px));
+  }
+  .tend-review.t-workbook-record-preview {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    overflow: auto;
+    padding: 0;
+    background: var(--t-surface);
+  }
+  .t-record-preview-context {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--t-line);
+    background: var(--t-card);
+  }
+  .t-record-preview-context > span {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .t-record-preview-context i {
+    margin: 0 5px;
+    color: var(--t-muted);
+    font-style: normal;
+  }
+  .t-record-preview-context > small {
+    color: var(--t-muted);
+    font-family: var(--t-font-mono);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .t-workbook-record-preview .tv-record-detail {
+    border: 0;
+    background: var(--t-surface);
+  }
+  .t-workbook-record-preview .tv-record-detail > header {
+    height: 52px;
+    padding: 0 24px;
+  }
+  .t-workbook-record-preview .tv-record-detail-body {
+    display: block;
+    padding: 20px 24px 24px;
+  }
+  .t-workbook-record-preview .tv-detail-record-name h2 {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .t-workbook-record-preview .tv-detail-record-name > strong {
+    margin-top: 8px;
+    font-size: 34px;
+    letter-spacing: -0.03em;
+  }
+  .t-workbook-record-preview .tv-detail-issue {
+    margin: 16px 0;
+    border: 0;
+    border-radius: 14px;
+    padding: 12px 16px;
+    background: var(--color-held-soft);
+  }
+  .t-workbook-record-preview .tv-detail-issue h3 {
+    color: var(--color-held);
+    font-size: 14px;
+  }
+  .t-workbook-record-preview .tv-detail-issue p {
+    margin-bottom: 0;
+    color: var(--t-ink);
+  }
+  .t-workbook-record-preview .tv-record-differences > div {
+    padding: 12px 0;
+    border-color: var(--t-line);
+  }
+  .t-workbook-record-preview .tv-record-differences dd {
+    border-radius: 6px;
+    padding: 6px 8px;
+    color: var(--t-ink);
+    font-size: 15px;
+  }
+  .t-workbook-record-preview .tv-record-differences dd:last-child {
+    background: var(--color-wash);
+  }
+  .t-workbook-record-preview .tv-properties > div {
+    grid-template-columns: 120px 1fr;
+    padding: 6px 0;
+    font-size: 14px;
+  }
+  .t-workbook-record-preview .tv-detail-actions {
+    margin: 16px 0;
+  }
+  .t-workbook-record-preview .tv-detail-source {
+    padding-top: 20px;
+  }
+  .t-workbook-record-preview .tv-detail-source h3 {
+    font-size: 14px;
+  }
+
+  @media (min-width: 1700px) {
+    .t-workspace {
+      --t-panel-width: 420px;
+      --t-sidebar-width: 256px;
+    }
+  }
+  @media (max-width: 1250px) {
+    .t-workspace {
+      --t-sidebar-width: 216px;
+      --t-panel-width: 340px;
+    }
+    .t-global-toolbar-actions .t-button span {
+      display: none;
+    }
+    .t-header-title h1 {
+      max-width: 260px;
+    }
+  }
+  @media (max-width: 1050px) {
+    .t-header-title h1 {
+      max-width: 200px;
+    }
+    .t-header-status {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .t-workspace {
+      display: flex;
+      padding: 0;
+    }
+    .t-main {
+      width: 100%;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .t-workspace-header {
+      height: 56px;
+      padding: 0 8px;
+      gap: 8px;
+    }
+    .t-header-title {
+      gap: 4px;
+    }
+    .t-header-title h1 {
+      max-width: 46vw;
+    }
+    .t-save-status {
+      display: none;
+    }
+    .t-period-control .t-select {
+      max-width: 124px;
+      padding: 0 4px 0 6px;
+    }
+    .t-header-actions {
+      gap: 0;
+    }
+    /* Only the face: whose name it is, everybody knows by now. */
+    .t-ask-fin {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      gap: 0;
+      background: transparent;
+      box-shadow: none;
+      font-size: 0;
+    }
+    .t-context-strip {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 16px;
+    }
+    .t-context-helper {
+      display: none;
+    }
+    .t-notice {
+      padding-left: 16px;
+    }
+    .t-composer {
+      padding: 12px;
+    }
+    .t-global-toolbar-actions .t-button b {
+      display: none;
+    }
+    .t-drawer > .t-task-composer {
+      border-top: 1px solid var(--t-line);
+      padding: 12px;
+    }
+  }
+  @media print {
+    .t-workspace,
+    .t-main,
+    .t-content-row,
+    .t-content {
+      display: block;
+      height: auto;
+      min-height: 0;
+      overflow: visible;
+      border-radius: 0;
+      padding: 0;
+    }
+    .t-workspace-header,
+    .t-global-toolbar,
+    .t-composer,
+    .t-context-panel,
+    .t-notice,
+    .t-context-strip {
+      display: none !important;
+    }
+    .t-print-heading {
+      display: block;
+      margin: 0 0 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--color-bar);
+    }
+    .t-print-heading h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+    }
+    .t-print-heading p {
+      margin: 0;
+      font-size: 12px;
+    }
+    /* The shell already supplies project, period, status, owner and version.
+       Keep the standalone view heading out of the same printed report. */
+    .t-print-heading + .tend-overview .tv-page-heading {
+      display: none;
+    }
+    .tend-overview,
+    .tend-review,
+    .tend-history {
+      height: auto !important;
+      overflow: visible !important;
+    }
+  }
+}
+
+@layer components {
+  @media print {
+    .t-workspace > aside,
+    .t-ask-fin {
+      display: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* The name over the menus, as in every other spreadsheet. */
+  .t-header-heading:has(.t-header-menus:not(:empty)) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+  }
+  .t-header-heading:has(.t-header-menus:not(:empty)) h1 {
+    font-size: 14px;
+    line-height: 18px;
+  }
+}

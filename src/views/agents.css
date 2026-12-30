@@ -1,0 +1,269 @@
+/* The owner's agents: a list beside one agent's editor. */
+.agents-layout {
+  display: grid;
+  gap: 14px;
+}
+
+/* The list */
+.agents-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 4px;
+}
+.agents-whose {
+  grid-column: 1 / -1;
+  margin: 12px 0 0;
+  padding: 0 10px;
+  color: var(--t-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+.agents-whose:first-child {
+  margin-top: 0;
+}
+.agents-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: none;
+  color: inherit;
+  text-align: left;
+  transition: background-color 150ms;
+}
+.agents-row:hover {
+  background: var(--color-wash);
+}
+.agents-row > span:last-child {
+  display: grid;
+  min-width: 0;
+}
+.agents-row strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+.agents-row small {
+  overflow: hidden;
+  color: var(--t-muted);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.agents-plus {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--color-wash);
+  color: var(--t-ink-soft);
+}
+
+/* What one agent's window is made of. The window is agent-window.css. */
+.agents-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.agents-shuffle {
+  margin-top: 8px;
+}
+.agents-shuffle svg {
+  transition: transform 240ms var(--t-ease);
+}
+.agents-shuffle:hover:not(:disabled) svg {
+  transform: rotate(-12deg);
+}
+
+.agents-field > label {
+  color: var(--t-ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+.agents-field input:not([type]),
+.agents-field textarea {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  outline: none;
+  background: var(--t-surface);
+  box-shadow: inset 0 0 0 1px var(--t-line-strong);
+  color: var(--t-ink);
+  font-size: 14px;
+  line-height: 20px;
+}
+.agents-field textarea {
+  resize: vertical;
+}
+.agents-field input::placeholder,
+.agents-field textarea::placeholder {
+  color: var(--color-dim);
+}
+.agents-field input:focus-visible,
+.agents-field textarea:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--t-ink);
+}
+.agents-field > small {
+  color: var(--t-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.agents-can {
+  display: grid;
+  gap: 12px;
+}
+.agents-can label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+.agents-can input {
+  margin-top: 1px;
+}
+.agents-can span {
+  display: grid;
+}
+.agents-can strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+.agents-can small {
+  color: var(--t-muted);
+  font-size: 13px;
+}
+.agents-can label:has(input:disabled) {
+  cursor: default;
+}
+
+.agents-error {
+  margin: 16px 0 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  font-size: 14px;
+}
+.agents-primary,
+.agents-quiet,
+.agents-remove,
+.agents-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 12px;
+  background: var(--t-card);
+  box-shadow:
+    inset 0 0 0 1px var(--t-line),
+    0 1px 1.5px rgb(30 20 10 / 7%);
+  color: var(--t-ink);
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background-color 150ms,
+    scale 150ms var(--t-ease);
+}
+.agents-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 14px;
+  background: var(--t-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 14%),
+    0 1px 2px rgb(30 20 10 / 18%);
+  color: var(--color-page);
+  font-size: 14px;
+  font-weight: 500;
+}
+.agents-primary:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--color-ink) 84%, var(--color-page));
+}
+.agents-primary:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.agents-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 12px;
+  background: var(--t-card);
+  box-shadow:
+    inset 0 0 0 1px var(--t-line),
+    0 1px 1.5px rgb(30 20 10 / 7%);
+  color: var(--t-ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+.agents-quiet:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--color-ink) 7%, var(--color-shell));
+}
+.agents-remove {
+  margin-left: auto;
+  background: none;
+  box-shadow: none;
+  color: var(--color-danger);
+}
+.agents-remove:hover:not(:disabled) {
+  background: var(--color-danger-soft);
+}
+.agents-primary:active:not(:disabled),
+.agents-quiet:active:not(:disabled),
+.agents-danger:active:not(:disabled) {
+  scale: 0.97;
+}
+.agents-confirm {
+  margin-top: 12px;
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--color-danger-soft);
+}
+.agents-confirm p {
+  margin: 0;
+  color: var(--t-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.agents-confirm div {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+}
+.agents-danger {
+  background: var(--color-danger);
+  box-shadow: 0 1px 2px rgb(30 20 10 / 18%);
+  color: var(--color-page);
+}
+.agents-danger:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--color-danger) 88%, var(--color-ink));
+}
+@media (prefers-reduced-motion: reduce) {
+  .agents-shuffle svg,
+  .agents-row,
+  .agents-primary,
+  .agents-quiet,
+  .agents-remove,
+  .agents-danger {
+    transition: none;
+  }
+}

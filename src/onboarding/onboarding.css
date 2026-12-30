@@ -1,0 +1,423 @@
+@layer components {
+  .onboarding-dialog {
+    font-family: var(--t-font);
+    color: var(--t-ink);
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 400;
+    letter-spacing: normal;
+    background: var(--t-card);
+    border: 0;
+    border-radius: 14px;
+    box-shadow:
+      0 0 0 1px var(--t-line),
+      0 2px 6px rgb(20 14 8 / 7%),
+      0 18px 44px -12px rgb(20 14 8 / 34%),
+      inset 0 1px 0 light-dark(#fff, rgb(255 250 240 / 8%));
+    animation: onboarding-enter 220ms var(--t-ease);
+  }
+  .tend-auth-workspace-host {
+    display: contents;
+  }
+  .tend-auth-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0 !important;
+    border-radius: 6px;
+    padding: 4px 0;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--t-ink);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .tend-auth-link:hover {
+    text-decoration: underline;
+  }
+  .onboarding-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 36px;
+    border: 0;
+    border-radius: 10px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 150ms,
+      scale 150ms var(--t-ease);
+  }
+  .onboarding-primary {
+    background: var(--t-ink);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 14%),
+      0 1px 2px rgb(30 20 10 / 18%);
+    color: var(--color-page);
+  }
+  .onboarding-primary:hover {
+    background: color-mix(in oklab, var(--color-ink) 84%, var(--color-page));
+    color: var(--color-page);
+  }
+  .onboarding-secondary {
+    background: var(--t-card);
+    box-shadow:
+      inset 0 0 0 1px var(--t-line),
+      0 1px 1.5px rgb(30 20 10 / 7%);
+    color: var(--t-ink);
+  }
+  .onboarding-secondary:hover {
+    background: color-mix(in oklab, var(--color-ink) 7%, var(--color-shell));
+    color: var(--t-ink);
+  }
+  .onboarding-button:disabled,
+  .onboarding-dialog button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .onboarding-button:focus-visible,
+  .onboarding-dialog button:focus-visible,
+  .onboarding-dialog summary:focus-visible {
+    outline: 2px solid var(--t-ink);
+    outline-offset: 2px;
+  }
+  .onboarding-dialog {
+    margin: auto;
+    padding: 0;
+    width: min(700px, calc(100vw - 48px));
+    max-width: none;
+    max-height: calc(100dvh - 48px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 76px 92px;
+    background: var(--t-card);
+    border: 0;
+    border-radius: 14px;
+    box-shadow:
+      0 0 0 1px var(--t-line),
+      0 2px 6px rgb(20 14 8 / 7%),
+      0 18px 44px -12px rgb(20 14 8 / 34%),
+      inset 0 1px 0 light-dark(#fff, rgb(255 250 240 / 8%));
+    animation: onboarding-enter 220ms var(--t-ease);
+    outline: 0;
+    font-family: var(--t-font);
+    color: var(--t-ink);
+  }
+  .onboarding-dialog::backdrop {
+    background: light-dark(rgb(46 38 28 / 20%), rgb(0 0 0 / 50%));
+  }
+  .onboarding-dialog-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 12px 8px 24px;
+    background: var(--t-card);
+    color: var(--t-ink);
+    font-size: 14px;
+  }
+  .onboarding-dialog-header > span {
+    font-size: 16px;
+    font-weight: 640;
+  }
+  .onboarding-icon-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 10px;
+    padding: 0;
+    background: transparent;
+    color: var(--t-ink-soft);
+    cursor: pointer;
+  }
+  .onboarding-icon-button:hover {
+    background: var(--color-wash);
+    color: var(--t-ink);
+  }
+  .onboarding-dialog-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 1px solid var(--t-line);
+    padding: 14px 24px;
+    background: var(--t-card);
+  }
+  .onboarding-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0 0 16px;
+    color: var(--t-ink);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .onboarding-field > span:has(svg) {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .onboarding-field input,
+  .onboarding-field select,
+  .onboarding-field .t-select,
+  .onboarding-column-row select,
+  .onboarding-column-row .t-select {
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    border: 0;
+    border-radius: 10px;
+    padding: 7px 12px;
+    outline: 0;
+    background: var(--t-surface);
+    box-shadow: inset 0 0 0 1px var(--t-line-strong);
+    color: var(--t-ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+  .onboarding-field input:focus,
+  .onboarding-field select:focus,
+  .onboarding-field .t-select:focus,
+  .onboarding-column-row select:focus,
+  .onboarding-column-row .t-select:focus {
+    box-shadow: inset 0 0 0 1.5px var(--t-ink);
+  }
+  .onboarding-field input::placeholder {
+    color: var(--t-muted);
+  }
+  .onboarding-field-note {
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 400;
+    color: var(--t-muted);
+  }
+  .onboarding-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+    font-size: 14px;
+    line-height: 1.45;
+    outline: 0;
+    margin: 12px 0;
+  }
+  .onboarding-error > svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .onboarding-stepper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 24px 0;
+    color: var(--t-muted);
+    font-size: 14px;
+  }
+  .onboarding-stepper > span:not(.onboarding-step-line) {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+  }
+  .onboarding-stepper i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--t-line-strong);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+  }
+  .onboarding-stepper .is-current {
+    color: var(--t-ink);
+    font-weight: 500;
+  }
+  .onboarding-stepper .is-current i {
+    background: var(--t-ink);
+    box-shadow: none;
+    color: var(--color-page);
+  }
+  .onboarding-stepper .is-complete {
+    color: var(--t-ink-soft);
+  }
+  .onboarding-stepper .is-complete i {
+    background: color-mix(in oklab, var(--color-ink) 9%, transparent);
+    box-shadow: none;
+    color: var(--t-ink);
+  }
+  .onboarding-setup-body {
+    padding: 20px 24px 24px;
+  }
+  .onboarding-file-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--t-surface);
+    box-shadow: var(--t-well);
+  }
+  .onboarding-file-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--color-wash);
+    color: var(--t-ink-soft);
+  }
+  .onboarding-file-strip > div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .onboarding-file-strip strong {
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .onboarding-file-strip div > span {
+    font-size: 13px;
+    color: var(--t-muted);
+  }
+  .onboarding-section-heading {
+    margin: 20px 0 16px;
+  }
+  .onboarding-section-heading h2 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 640;
+    line-height: 1.35;
+  }
+  .onboarding-section-heading p {
+    margin: 0;
+    color: var(--t-ink-soft);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .onboarding-permission {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 16px 0 0;
+    color: var(--t-muted);
+  }
+  .onboarding-permission > svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .onboarding-permission p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  @keyframes onboarding-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes onboarding-enter {
+    from {
+      transform: translateY(5px);
+      opacity: 0.65;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @media (max-width: 620px) {
+    .onboarding-dialog {
+      width: calc(100vw - 24px);
+      max-height: calc(100dvh - 24px);
+      border-radius: 14px;
+    }
+    .onboarding-dialog-header {
+      height: auto;
+      padding: 10px 8px 6px 16px;
+      font-size: 14px;
+    }
+    .onboarding-dialog-footer {
+      padding: 15px 19px;
+      gap: 10px;
+    }
+    .onboarding-setup-body {
+      padding: 19px;
+    }
+    .onboarding-stepper {
+      padding: 20px 19px 0;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .onboarding-stepper > span:not(.onboarding-step-line) {
+      gap: 5px;
+    }
+    .onboarding-section-heading h2 {
+      overflow-wrap: anywhere;
+      font-size: 18px;
+    }
+    .onboarding-button {
+      font-size: 14px;
+      min-height: 44px;
+      padding: 0 14px;
+    }
+    .onboarding-field input,
+    .onboarding-field select,
+    .onboarding-field .t-select {
+      font-size: 16px;
+      min-height: 44px;
+    }
+  }
+  @media (max-width: 380px) {
+    .onboarding-stepper > span:not(.onboarding-step-line) {
+      min-width: 0;
+      flex: 1;
+      white-space: normal;
+    }
+    .onboarding-stepper i {
+      flex-shrink: 0;
+    }
+    .onboarding-binding-steps {
+      gap: 7px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .onboarding-dialog {
+      animation: none;
+    }
+    .onboarding-button {
+      transition: none;
+    }
+  }
+}

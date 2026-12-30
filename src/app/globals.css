@@ -1,0 +1,78 @@
+@import "tailwindcss" source("../");
+/* The look is bussin ui's. Its theme holds every colour, shadow and movement,
+   each one in light and in dark, and nothing in Tend may bring a second set. */
+@import "../components/theme.css";
+
+/* What a ledger has to be able to say in colour: this is right, this waits,
+   this is wrong. Always beside a word or an icon, never on their own, and
+   never for decoration. Everything else is ink on paper. */
+@theme static {
+  --color-ok: light-dark(#0d7a52, #45c193);
+  --color-held: light-dark(#8a5a06, #dca74a);
+  --color-danger: light-dark(#b32900, #ff8d72);
+  --color-ok-soft: color-mix(in srgb, var(--color-ok) 10%, transparent);
+  --color-held-soft: color-mix(in srgb, var(--color-held) 11%, transparent);
+  --color-danger-soft: color-mix(in srgb, var(--color-danger) 9%, transparent);
+}
+
+/* The names Tend's own stylesheets use. They are other words for the theme's,
+   never values of their own: change a colour there and it changes here. The
+   two greys are solid, because some of what they fill has things passing
+   under it. */
+@layer base {
+  :root {
+    --t-font: var(--font-sans);
+    --t-font-display: var(--font-sans);
+    --t-font-mono: var(--font-mono);
+    --t-ink: var(--color-ink);
+    --t-ink-soft: var(--color-soft);
+    --t-muted: var(--color-dim);
+    --t-subtle: var(--color-bar);
+    --t-line: var(--color-edge);
+    --t-line-strong: var(--color-line);
+    --t-accent: var(--color-ink);
+    --t-accent-deep: var(--color-ink);
+    --t-accent-soft: var(--color-wash);
+    --t-accent-tint: var(--color-wash);
+    --t-focus: var(--color-ink);
+    --t-now: var(--color-hot);
+    --t-now-ink: var(--color-hot-ink);
+    --t-surface: var(--color-well);
+    --t-card: var(--color-shell);
+    --t-page: var(--color-page);
+    --t-panel: var(--color-panel);
+    --t-bubble: var(--color-bubble);
+    --t-bg: color-mix(in oklab, var(--color-ink) 4%, var(--color-well));
+    --t-bg-deep: color-mix(in oklab, var(--color-ink) 7%, var(--color-well));
+    --t-success: var(--color-ok);
+    --t-warning: var(--color-held);
+    --t-danger: var(--color-danger);
+    /* Agents are paper things: a colour each, drawn with a warm ink line. */
+    --t-agent-fin: #f2935f;
+    --t-agent-rey: #7eaaf5;
+    --t-agent-ink: #2b2724;
+    --t-radius: 10px;
+    --t-shadow-card: var(--shadow-compact);
+    --t-shadow-pop: var(--shadow-soft);
+    --t-well: var(--shadow-well);
+    --t-outline: var(--shadow-outline);
+    --t-ease: var(--ease-out);
+    background: var(--color-page);
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+  }
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+/* Whoever follows their computer follows it here as well. */
+:root[data-theme="system"] {
+  color-scheme: light dark;
+}

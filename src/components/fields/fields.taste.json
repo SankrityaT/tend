@@ -1,0 +1,91 @@
+{
+  "component": "Fields",
+  "job": "Ask for something in a way that is pleasant to answer, say in plain words what is wrong at the moment it helps, and never lose what was filled in.",
+  "idea": "Every field hangs on one line. It is drawn round what you are in, from where you pressed. It goes slack under what is wrong and is pulled tight when that is right. It is tied round a word to make a tag, pinched into a switch, written into a box as a tick, and weighed down by the bead you slide.",
+  "words": {
+    "label": "What it is, in a word or two. It is always there, also when something is filled in.",
+    "help": "One quiet line below. When something is wrong, that stands in the same place.",
+    "missing": "Said when it is empty and can't be: Who is it for?",
+    "check": "Your own rule. Give back what is wrong in words for the person, or nothing.",
+    "error": "What only a server can know: Someone uses this one already. It goes when the answer changes.",
+    "off": "Why it can't be changed now. It stands where the help stands.",
+    "room": "Lines kept below for what may be wrong. One, unless a narrow field has much to say.",
+    "inline": "For a row with buttons: the label stands inside, and no room is kept below.",
+    "wipe": "A cross that empties it. Pressed again in the same place, it brings the words back.",
+    "known": "Of a form: what you know already. It is filled in, so nobody is asked twice.",
+    "keep": "Of a form: what is filled in is still there after a reload, until it is sent. Passwords and codes never are.",
+    "bars": "Of a slider: how many there are at each place, such as prices.",
+    "material": "solid, frost or glass."
+  },
+  "choose": {
+    "Field": "Words. With lines it is for sentences, and grows with them.",
+    "NumberField": "A number that has to be exact and is small enough to step to: people, nights, copies.",
+    "Slider": "A number where about right will do, and seeing it in its range helps. With two for from and to.",
+    "Switch": "On or off, and it counts at once.",
+    "Checkbox": "Yes or no that only counts when the form is sent, such as agreeing.",
+    "Checks": "Several of a list, when each needs its own line. With all it has one on top for the whole list.",
+    "Radios": "One of two to six, when they need a few words each.",
+    "Chips": "One or several of up to ten short words.",
+    "Cards": "One of a few that are worth a picture or a price.",
+    "Select": "One of many. It is in Menus.",
+    "TagsField": "Several words, of a list or their own.",
+    "CodeField": "A code from a message. The phone fills it in by itself.",
+    "PasswordField": "kind new when it is made up, and it says what would make it stronger."
+  },
+  "compose": {
+    "why": "Each stands alone and works in a plain HTML form with name and required. Form adds the rest: it takes you to what is wrong, counts down on its button, and keeps everything if sending fails.",
+    "example": "<Form onSend={(v) => save(v)} known={{ email }}><Field label=\"Email\" name=\"email\" type=\"email\" required /><Switch label=\"Letters now and then\" name=\"news\" /><Send>Save</Send></Form>",
+    "your own part": "useAnswer() in answer.ts knows when to speak and tells the form. Box in look.tsx is the well with its line. wrap() in line.ts draws a line round anything."
+  },
+  "inChat": {
+    "tool": "formTool and askForm in tool.ts",
+    "show": "const shown = askForm(call.input, { known })\nshown.ok && <AskForm asked={shown.asked} value={answers} start={last} onChange={(a) => { setAnswers(a); if (a) send(tellForm(shown.asked, a)) }} />",
+    "why": "Two to five details at once are less work as a small form than as five messages. Sent, it folds to what was said, and Change opens it again as it was.",
+    "never": "Let it ask for a password, a code or a card number. askForm sends those back."
+  },
+  "finishes": {
+    "compact": { "radius": 14, "gap": 5, "feel": "Editors and side panels." },
+    "soft": { "radius": 22, "gap": 7, "feel": "Apps for everyone." },
+    "outline": { "radius": 18, "gap": 6, "feel": "Documents and quiet pages." }
+  },
+  "sizes": { "small": "30, as a small button", "medium": "36, as a button", "large": "44, as a large button", "to a finger": "44 to press, and 16px words, so a phone doesn't zoom in", "label": "20 high, 6 above the field", "line below": "23, kept whether anything is said or not" },
+  "behaviour": {
+    "when it speaks": "When you leave a field you have typed in, or when you send. Never while you type, and never because you passed through.",
+    "when it is quiet again": "In the moment it is right, while you still type.",
+    "right at once": "A small tick beside the label once you have moved on. No colour.",
+    "nothing moves": "Below every field one line is kept. Help stands there, or what is wrong, or what the limit is.",
+    "too much": "More than fits is never cut off. It says how many letters are too many.",
+    "a number by its name": "Pull the label sideways. Up, Down, Page Up and Page Down do the same, and Shift goes ten at a time.",
+    "at the end": "Past the least or the most the digits give a little and fall back, and the line says where the end is.",
+    "a code": "Paste it anywhere, or let the phone fill it in. It is one field, so a screen reader hears one.",
+    "a phone number": "+46 or 0046 at the start picks the country. The first 0 is dropped, as it has to be.",
+    "a tag": "Enter or a comma ties it. Backspace marks the last one, and only the second press takes it away. Words not tied yet go in when you leave.",
+    "a switch": "Press it, or throw it. Let go half way, it falls to the side it is nearer to.",
+    "a slider": "Arrows go by one step, Page Up and Page Down by ten. Two beads stop at each other.",
+    "sending": "Sent too early, it goes to the first thing that is wrong. The button says how many are left, and a press goes to the next.",
+    "didn't work": "Everything stays filled in, and the button says Try again.",
+    "right to left": "Everything turns round but digits, codes and phone numbers."
+  },
+  "motion": {
+    "line": { "ms": 420, "why": "The line gives under what weighs on it, hangs loose under what is wrong, and hums when it is pulled tight." },
+    "write": { "ms": 260, "why": "A tick is written by a pen and taken back the way it came. The line round what you pick starts at your finger." },
+    "weight": { "ms": 300, "why": "The bead of a switch has to be pushed through, the dot of a choice is pulled over like rubber. Both can be stopped half way." },
+    "turn": { "ms": 260, "why": "Digits turn over one by one, and dots open into letters, so you see what changed." }
+  },
+  "whole": [
+    { "law": "begins", "name": "One left edge", "derive": "labels and what is under them start within 0.5px", "why": "A form is read down its left edge. A label that starts elsewhere than its field belongs to nothing." },
+    { "law": "abreast", "name": "In a row with buttons", "derive": "as tall and as round as a button", "why": "Fields and buttons stand beside each other in every app. A pixel of difference is what makes it look put together." }
+  ],
+  "parts": [
+    { "id": "words", "name": "Field", "use": "Field", "does": "A name above, a line to write on, and one quiet line below.", "why": "A name that is only inside is gone as soon as you type, and then nobody knows what was asked.", "law": "holds", "min": 30, "derive": "≥ 30px, and 44px to a finger", "never": "Put the label inside as grey words that vanish." },
+    { "id": "wrong", "name": "What is wrong", "use": "check", "does": "The line below goes slack, and the words say what to do.", "why": "Found by its shape, not only by a colour. The words stand where the help stood, so nothing moves.", "law": "says", "min": 7, "derive": "contrast ≥ 7 : 1, in room that was kept", "never": "Say “invalid”. Say what would be right." },
+    { "id": "number", "name": "Number", "use": "NumberField", "does": "Type it, step it, or pull its name sideways.", "why": "Each hand has its own way to a number. Digits that turn show which way it went.", "law": "holds", "min": 30, "derive": "≥ 30px, and 44px to a finger", "never": "Stop at the most without saying so." },
+    { "id": "code", "name": "Code", "use": "CodeField", "does": "A box for every sign, and one field for the phone that fills it in.", "why": "You see how many are still to come, and which one is wrong.", "law": "holds", "min": 30, "derive": "≥ 30px, and 44px to a finger", "never": "Make six fields of it. Pasting breaks." },
+    { "id": "tags", "name": "Tags", "use": "TagsField", "does": "Several things in one field, each with the line tied round it.", "why": "The first Backspace only marks, so nothing goes that you didn't mean.", "law": "holds", "min": 30, "derive": "≥ 30px, and 44px to a finger", "never": "Throw away a word because Enter wasn't pressed." },
+    { "id": "ticks", "name": "Ticks", "use": "Checks", "does": "A square that is written in, and one on top for all.", "why": "A dash says some. Nobody has to count.", "law": "holds", "min": 18, "derive": "≥ 18px, and 44px to a finger", "never": "Make only the square pressable." },
+    { "id": "switch", "name": "Switch", "use": "Switch", "does": "A bead in a pinched loop. Dark behind it is on.", "why": "The narrow place in the middle means it is never in between, and you feel when it goes over.", "law": "holds", "min": 18, "derive": "≥ 18px, and 44px to a finger", "never": "Use it for something that only counts after sending." },
+    { "id": "chips", "name": "Chips", "use": "Chips", "does": "Short words with a line drawn round what you take.", "why": "All answers in sight, and one press each.", "law": "holds", "min": 30, "derive": "≥ 30px, and 44px to a finger", "never": "Use the hot colour for what is picked. Picked isn't happening." },
+    { "id": "slider", "name": "Slider", "use": "Slider", "does": "A line that gives under the bead, with how many there are at each place standing on it.", "why": "The bars show where most things are before you move, so you don't slide into nothing.", "law": "holds", "min": 20, "derive": "≥ 20px, and 44px to a finger", "never": "Ask for an exact number with it." },
+    { "id": "send", "name": "Send", "use": "Send", "does": "Sends, or says how much is left and takes you there.", "why": "A grey button doesn't say why. This one can always be pressed, and always helps.", "law": "holds", "min": 30, "derive": "≥ 30px, and 44px to a finger", "never": "Send twice, or lose what was filled in." }
+  ]
+}

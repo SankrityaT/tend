@@ -1,0 +1,94 @@
+{
+  "component": "Accordion",
+  "job": "Show what there is and what each comes to, so you open only what you want to know more about.",
+  "idea": "What is closed isn't gone. Its lines lie edge-on under its name, like the slats of a blind that is up: a short answer is one line, a long one five. So you see how much is in there before you open it. Press the name and the lines come down, and each turns to face you when it gets to its place. Close it and they gather under the name again.",
+  "words": {
+    "name": "What is in it, in a few words, or a question: \"Deposit\", \"Can I bring my dog?\" Never \"More information\".",
+    "says": "What it comes to, or how it is set now: \"Yes, up to 8 kg\". It is read without opening anything, and stays there once it is open. Closed it takes two lines at most, so the point comes first. Open, on paper, or where nothing opens, all of it is there. Never \"See inside\".",
+    "body": "What it opens to. A blank line starts a new paragraph. A function is only asked for it once it is opened, and until then nobody can say how much it is: it lies there as one line. Without a body there is nothing to open: no arrow, and nothing to press.",
+    "state": "done puts a check in place of its icon, wrong a warning, and then says tells what has to be put right. A sign alone is nothing to whoever can't see it, so each has a word too.",
+    "busy": "What is going on in it right now, in words: \"Reading send-link.ts\". Its lines get more while they are written, open or closed. When it begins, and when it is done, a screen reader says so. A chat says by itself what comes in.",
+    "off": "Why it can't be opened now: \"Once it has read the code\". It stands where its answer would. Then nothing opens it: not a press, not the search of the browser, not its address, and it isn't printed.",
+    "mark": "A face, a colour or a small drawing in place of the icon.",
+    "one": "Opening one closes the one before.",
+    "look": "card: all of them on one. cards: a card for each, the thicker the more is in it. line: no card, on a page that is one already, or inside another.",
+    "all": "One button at the end of the title opens and closes all of them. So does Alt and a press. False says that the button may still come, and keeps its height: nothing moves when it does.",
+    "stay": "An open name stays on top while you read what is under it. With --stay you say how far below the top, under a bar of your own.",
+    "links": "Each has an address, #its-id, and opens for whoever comes with it.",
+    "level": "Which heading a name is on this page. The usual is 3.",
+    "words": "For a page in another language: Open all, Close all, and what a check and a warning are called. More has its own three.",
+    "lines": "For one long text: how many lines are read without asking for more."
+  },
+  "choose": {
+    "Accordion": "Three to about ten things that are looked up one at a time: questions, settings with their values, what was found.",
+    "one": "Steps that come one after another. Never for things somebody holds against each other.",
+    "look=\"cards\"": "Each is a thing by itself: a step, an order.",
+    "look=\"line\"": "Part way down a page, on a card, or inside another accordion.",
+    "More": "One long text of which most people need only the beginning.",
+    "AnswerParts": "A long answer from an agent, in two to twelve parts.",
+    "Tabs instead": "A few pages, each worth all the room there is.",
+    "nothing at all instead": "What everybody has to read. Closed, half of them won't."
+  },
+  "compose": {
+    "why": "It keeps which ones are open, or you do, with open and onChange. A body can hold anything: fields, a picture, another accordion.",
+    "example": "<Accordion title=\"Before you swim\" all look=\"line\" sections={[{ id: \"warm\", name: \"How warm is the water?\", says: \"24°, from May to September\", body: \"The sun does most of it.\" }, { id: \"food\", name: \"Can we bring our own food?\", says: \"Yes, but no glass\", body: <Tables /> }]} />",
+    "settings": "Let says follow the value, and the list reads as a summary while all of it is closed:\n{ id: \"lamp\", name: \"Lamp and blind\", says: `Lamp ${on ? \"on\" : \"off\"}`, body: <Switch label=\"Lamp on the table\" value={on} onChange={setOn} /> }",
+    "one long text": "<More lines={4}><p>It was my grandmother's. She kept bees.</p></More>",
+    "your own part": "blind.ts knows nothing about accordions. Give it a box, what is in it and a place for its lines, and it comes down line by line."
+  },
+  "inChat": {
+    "tool": "partsTool and showParts in tool.ts",
+    "show": "const shown = showParts(call.input)\nshown.ok && <AnswerParts asked={shown.asked}>{(text, writing) => <Words text={text} writing={writing} />}</AnswerParts>",
+    "why": "A long answer is read from the top until somebody gives up. In parts every point is read, and only what matters to them is read in full.",
+    "says": "Each part has to say what it comes to. An agent that writes \"See details\" is told to write what the details are.",
+    "is": "For things it checked: fine or look. What they have to see to comes first and is in ink.",
+    "while it is written": "Give partial: true and what has come so far. A part that is written closed gets its lines one after another, and the last is drawn as far as its words go. Any part can be opened while the rest is written.",
+    "refuses": "A part without an answer beside it, one that only counts (\"Part 1\"), a text that says no more than its line, a check on some and not on others, a word it doesn't know. It says what to put right, and shows nothing until then.",
+    "reads": "A number sent for a word is that word, and the stars and hashes of Markdown come off a name. A sign can be all the difference there is: C and C++, 4 °C and -4 °C, दिन and दीन are never taken for the same.",
+    "never": "Hide what they must not miss. It goes beside the name, or in the message."
+  },
+  "finishes": {
+    "compact": { "radius": 14, "gap": 4, "room": 15, "row": 44, "zone": 12, "foot": 10, "below": 14, "feel": "Editors and side panels." },
+    "soft": { "radius": 22, "gap": 6, "room": 20, "row": 50, "zone": 14, "foot": 12, "below": 18, "feel": "Apps for everyone." },
+    "outline": { "radius": 18, "gap": 5, "room": 17, "row": 47, "zone": 14, "foot": 12, "below": 16, "feel": "Documents and quiet pages." }
+  },
+  "sizes": { "a name": "44, 47 or 50 tall, a small one 6 less, and always 44 to a finger", "its lines": "1px, 3px apart. One for every three lines of what is in there, five at most: more than that nobody counts", "between two names": "12 to 14, where the lines lie. It opens to a press as well", "an answer": "beside its name from 448 wide, below that under it", "what opens": "under its name from 512 wide, below that under its icon. At most 580 wide", "between two cards": "18 from the last sheet of one to the next card, whether one lies behind it or five",
+    "corners": "radius minus gap for the ring of the keyboard, so both turn round one point" },
+  "behaviour": {
+    "press": "The lines come down and each turns to face you once it is in its place. The name you pressed stays where it is in every frame, whatever opens or closes above it. What closes out of sight is gone at once.",
+    "held down": "The row is lit for as long as you press it, and lets go a little later. That is seen without a mouse, and with motion off.",
+    "scrolled meanwhile": "The page goes where your hand wants it, and what moves goes along.",
+    "pressed again": "On its way it turns round where it is.",
+    "at the end of the window": "The page goes along far enough to show what opened, and never so far that its name leaves.",
+    "from deep inside": "The name is still on top. Press it there, and what is under it gathers up to where you are.",
+    "longer than the window": "Only what you can see moves. The rest is there at once.",
+    "point at a name": "Its lines come a little apart, as if you had put a finger between them.",
+    "while it is written": "A new line for every three that are written, and the last one drawn as far as its words go. You needn't open it to see that it goes on.",
+    "search": "The search of the browser finds words that are closed, and opens them.",
+    "off": "Its reason stands where its answer would, and it has no arrow. What was open closes, and doesn't open by itself later.",
+    "keys": "Tab goes from name to name, Enter and Space open. Alt opens or closes all of them. The names are headings, so a screen reader can go from one to the next. Whatever the keyboard goes to comes clear of the name that stays on top.",
+    "one long text": "Press its foot for all of it. Or pull the foot down as far as you want to read: it stops between two lines. With a finger you pull its grip, and beside it the page scrolls as always. With the keyboard the arrows give three lines more or less.",
+    "printed": "All of it, open, also in a conversation, and without the arrows and buttons nobody can press on paper. So is a page without scripts."
+  },
+  "motion": {
+    "blind": { "ms": 420, "why": "The stack goes ahead and leaves a line at each place, and there it turns to face you. So it comes from what you saw lying there, and the first line can be read while the last is still on its way." },
+    "loosen": { "ms": 240, "why": "Point at a name and its lines come 1px further apart each. It shows that they are loose, and that a press would let them down." },
+    "writes": { "ms": 150, "why": "The last line is drawn as far as the words of it have come, so what is written while it is closed is seen to be written." }
+  },
+  "whole": [
+    { "law": "hangs", "name": "One left edge", "derive": "a name, or its icon where it is narrow, and what it opens to start within 0.5px", "why": "A text a few pixels beside its name looks like a mistake, and the eye has to find its beginning again with every line." },
+    { "law": "laddered", "name": "Two columns", "derive": "every name on one edge, every arrow on another, within 0.5px", "why": "A list is read down its left side and pressed down its right. One name without an icon still stands under the others." }
+  ],
+  "parts": [
+    { "id": "heading", "name": "Row", "use": "sections", "does": "Opens and closes, wherever on it you press.", "why": "An arrow alone is a small thing to hit, and the words are what you look at.", "law": "touch", "min": 38, "derive": "≥ 38px, and 44px to a finger", "never": "Put a second button in it. A press that nearly missed would do something else." },
+    { "id": "mark", "name": "Mark", "use": "icon, mark, state", "does": "Says what kind of thing it is, or that it is done or has to be put right.", "why": "In a list of ten you find the clock before you have read a word.", "law": "known", "min": 14, "derive": "≥ 14px", "never": "Give one to some of them only." },
+    { "id": "name", "name": "Name", "use": "name", "does": "What is in there.", "why": "It is all you go by, so it is in ink, and as long as it has to be.", "law": "contrast", "min": 7, "derive": "≥ 7 : 1", "never": "Cut it short with three dots." },
+    { "id": "says", "name": "Answer", "use": "says", "does": "What it comes to, before you open it.", "why": "Most questions are answered by it, so most of them are never opened. That is the point.", "law": "contrast", "min": 4.5, "derive": "≥ 4.5 : 1", "never": "Hide it once it is open. In settings it shows what you are changing." },
+    { "id": "stack", "name": "Lines", "use": "body", "does": "What is closed, edge-on.", "why": "You see whether a sentence or a page is waiting, and it takes 12px.", "law": "stacked", "derive": "one for every three lines of text, five at most", "never": "Draw the same for all. A line that always looks the same is only a border." },
+    { "id": "fold", "name": "Arrow", "use": "sections", "does": "Points to where it will go.", "why": "It flips over like the lines do. A plus that turns into a minus says nothing about which way.", "law": "contrast", "min": 3, "derive": "≥ 3 : 1", "never": "Show it where nothing can be opened." },
+    { "id": "text", "name": "Text", "use": "body", "does": "What you opened it for.", "why": "It starts where its name starts, and its lines aren't longer than you can follow.", "law": "measure", "min": 15, "max": 75, "derive": "≥ 15px and ≤ 75 characters a line", "never": "Put it in a frame of its own. It belongs to its name." },
+    { "id": "work", "name": "Work", "use": "busy", "does": "Says what is going on in there.", "why": "The last of its lines is drawn as far as its words have come, so you see it being written without opening it.", "law": "written", "derive": "a line as far as its last words, and said in words", "never": "A ring that turns. It says wait, and nobody has to." },
+    { "id": "all", "name": "Open all", "use": "all", "does": "Opens every one, or closes them.", "why": "Whoever wants to read or print all of it shouldn't have to press ten times.", "law": "holds", "min": 30, "derive": "≥ 30px, and 44px to a finger", "never": "Make a title wrap to make room for it. Then it goes under the title." },
+    { "id": "more", "name": "Foot", "use": "More", "does": "Holds the rest of one long text. Press it for all of it, or pull it down as far as you like.", "why": "Between a taste of it and all of it there is as much as you want to read.", "law": "touch", "min": 40, "derive": "≥ 40px, and 44px to a finger", "never": "Fade the last line out. It looks as if something were broken, and says nothing about how much is left." }
+  ]
+}

@@ -1,0 +1,4 @@
+# Taken from bussin ui. A reformatted file counts as changed there, and is
+# never brought up to date again.
+src/components/
+src/lib/

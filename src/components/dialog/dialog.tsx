@@ -1,0 +1,5 @@
+export { Dialog, DialogCard } from "./panel"
+export { DialogRoom } from "./room"
+export { DialogBody, DialogFoot, DialogHead, DialogMain, DialogStep, DialogSteps, DialogWords } from "./parts"
+export { DialogAnswered, DialogGoes, DialogPicks, DialogQuestion } from "./goes"
+export type * from "./types"

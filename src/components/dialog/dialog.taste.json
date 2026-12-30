@@ -1,0 +1,83 @@
+{
+  "component": "Dialog",
+  "job": "Ask for one thing without losing what someone was doing, and show where it went.",
+  "idea": "A dialog is a card that is picked up. The side nearest to where it is going leaves first, the far side lets go last, and the card bends in between, with light on the bend and a shadow that falls away under it. Its place stays open until it is laid back. When it has made something new, it is laid down there instead.",
+  "words": {
+    "place": "middle, side or bottom. Where it is narrow, each of them is a sheet from the bottom.",
+    "size": "small for a question, medium for a form, large to look through something.",
+    "from": "What it grows out of. Left out, it is what was just pressed.",
+    "lands": "Where it goes when it closes, if not back: the card it has just made. Asked for at that moment.",
+    "dirty": "Something was changed and not saved. Say what: You changed the name.",
+    "asks": "It is a question before something that can't be undone.",
+    "data-carry": "Give a picture the same data-carry in the card and in the dialog, and it flies from one to the other.",
+    "data-first": "What has the keyboard when it opens. Left out, it is the first field, or nothing on a phone.",
+    "material": "solid, frost or glass, as in the segments.",
+    "clear": "For frost and glass: how much of what is behind comes through, from 0 to 1."
+  },
+  "choose": {
+    "no dialog": "When it can be undone, do it and offer Undo in the button. That is better than any question.",
+    "place middle": "One thing to settle: a name, a cover, a yes.",
+    "place side": "Something to keep beside the page while you go on reading it: a basket, filters, details.",
+    "place bottom": "A sheet on a phone, for a list you may want to see only half of.",
+    "DialogQuestion": "Only before something that can't be undone. Show the things, and hold the button.",
+    "DialogSteps": "Three or four short questions that need each other. More than that is a page.",
+    "DialogCard": "The same question in an answer or on a page, with nothing to step back for.",
+    "material solid": "Nearly always.",
+    "material frost": "Over photos or a long list, when it should feel close to them.",
+    "material glass": "Over something worth seeing through: photos, a map. On a plain page it has nothing to bend."
+  },
+  "compose": {
+    "why": "Dialog brings it in and out and knows who may close it. What is in it is parts: DialogHead, DialogBody, DialogFoot, DialogMain.",
+    "example": "const [open, setOpen] = useState(false), [name, setName] = useState(album.name)\n<Dialog open={open} onClose={() => setOpen(false)} dirty={name !== album.name && \"You changed the name.\"}>\n  <DialogHead title=\"Album\" />\n  <DialogBody><Field label=\"Name\" value={name} onChange={setName} /></DialogBody>\n  <DialogFoot><DialogMain says={{ busy: \"Saving\", done: \"Saved\" }} onPress={() => save(name)}>Save</DialogMain></DialogFoot>\n</Dialog>",
+    "the page behind": "Put DialogRoom round your page, and it steps back. Leave bars that are fixed to the screen outside it. DialogRoom own keeps dialogs inside a preview or one half of a screen.",
+    "one from another": "Put the second Dialog among the children of the first. The first steps back, and the page stays as it is."
+  },
+  "inChat": {
+    "tool": "askFirstTool and askFirst in tool.ts",
+    "show": "const asked = askFirst(call.input, { can: MY_ACTIONS, things: MY_THINGS })\nasked.ok && <DialogCard><DialogQuestion {...asked.question} things={asked.question.things.map(withPicture)} picks onDo={(left, choice) => run(asked.id, left, choice)} onKeep={() => tell(whatTheySaid(asked, { yes: false }))} /></DialogCard>",
+    "why": "The connectors ask whether the agent may use an app. This asks about your things: which photos, which files. Each can be taken out before the yes, so the answer is not only yes or no. The agent names them by id, and your app says what they are, what can be done with them, and whether it can be undone.",
+    "never": "Ask with this for what can be undone. Do it, and offer Undo."
+  },
+  "finishes": {
+    "compact": { "radius": 20, "gap": 11, "feel": "Editors and side panels." },
+    "soft": { "radius": 30, "gap": 15, "feel": "Apps for everyone." },
+    "outline": { "radius": 26, "gap": 14, "feel": "Documents and quiet pages." }
+  },
+  "sizes": {
+    "small": { "width": 400, "for": "A question." },
+    "medium": { "width": 480, "for": "A form." },
+    "large": { "width": 720, "for": "Something to look through." }
+  },
+  "behaviour": {
+    "leaving": "Escape, a press outside, the cross, or a flick down. Never while it is at work. In the first third of a second a press outside does nothing, since it was meant for the button. Escape works at once, and it turns round from where it is.",
+    "unsaved": "Closing asks at the foot of the same dialog. Escape again, or a press on what you wrote, goes on with it.",
+    "at work": "The main button says so. It closes by itself once it went well, and stays with the reason when it didn't. Nothing typed is lost.",
+    "holding": "The things go one after the other while you hold, and come back if you let go.",
+    "keyboard": "It goes in when it opens and back to where it came from when it closes. A question starts on the answer that changes nothing.",
+    "the page behind": "It can't be scrolled, and it doesn't move aside when its scrollbar goes. It can be used again the moment the dialog leaves.",
+    "one from another": "The first gets smaller and darker. The page is dimmed once, not twice.",
+    "sheet": "Pull it by its head, or by its list once that is at its start. A long one rests at just over half and at its full height. Flicked down, it goes back into what it came from.",
+    "phone keyboard": "The sheet stands on the keyboard, and the field you are in stays in sight.",
+    "gone": "When what it came from no longer exists, it never goes into what lies there now. It tips over where it is and falls away, as the photos did.",
+    "glass": "Its rim bends what is behind it, in Chrome and Edge. Elsewhere it is frosted. For someone who asked for less transparency it is solid."
+  },
+  "motion": {
+    "grow": { "ms": 450, "why": "It is picked up from what you pressed and laid back there in 280 ms, so you never lose where you were. One number draws all of it, so it can turn round half way. For someone who asked for less movement it fades in 200 ms and nothing travels." },
+    "back": { "ms": 450, "why": "What is behind steps back as the card comes up, with the same number. It is still there, and it isn't its turn." },
+    "size": { "ms": 400, "why": "Its edges go to the new size and the foot rides on the lower one. A sheet you let go of carries on as fast as your finger was. Without it, the new size is simply there." },
+    "go": { "ms": 900, "why": "What will be gone goes while you hold, one after the other, so you see what you are doing before it is done. Let go and it comes back." },
+    "press": { "ms": 260, "why": "The buttons in it give way, change their words and turn their ring, so you know it was felt." }
+  },
+  "whole": [
+    { "law": "sharing", "name": "Two left edges", "derive": "rows start within 0.5px", "why": "Words start where the title starts, and boxes where the buttons start. A third edge would be noise." }
+  ],
+  "parts": [
+    { "id": "seat", "name": "Its place", "use": "data-away", "does": "Stays open where the dialog came from.", "why": "You see at once where you were, and where it will go back to.", "law": "touch", "min": 36, "derive": "as large as what left it, ≥ 36px", "never": "Leave the button there as well. Then there are two of it, and one does nothing." },
+    { "id": "shell", "name": "Surface", "use": "Dialog", "does": "One card with everything about one thing on it.", "why": "Its corner is the corner of a button plus the room between them, so buttons sit in it as if they had grown there.", "law": "nested", "derive": "outer corner − gap = corner of a button", "never": "Put a second card in it." },
+    { "id": "head", "name": "Head", "use": "DialogHead", "does": "Names the thing, and stays while the rest scrolls.", "why": "“Are you sure?” could be about anything. “Delete Bergen to Bodø?” can't.", "law": "contrast", "min": 7, "derive": "contrast ≥ 7 : 1", "never": "Ask without naming what it is about." },
+    { "id": "goes", "name": "What goes", "use": "DialogGoes", "does": "The things themselves. They go one by one while you hold.", "why": "A number is easy to agree with. A photo of your friend is looked at.", "law": "leaves", "min": 36, "derive": "each thing ≥ 36px, none cut off", "never": "Say only how many." },
+    { "id": "also", "name": "What else", "use": "DialogQuestion also", "does": "What else happens, and what stays.", "why": "People are afraid of the part you leave out.", "law": "roomy", "derive": "nothing sticks out of its box", "never": "More than three lines. The rest is in the wrong place." },
+    { "id": "does", "name": "Do it", "use": "DialogMain", "does": "Held when it can't be undone. The dialog follows how it went.", "why": "It says what it does, so the answer is right even if nobody read the question.", "law": "touch", "min": 36, "derive": "≥ 36px, and 44px tall to a finger", "never": "Call it OK or Yes." },
+    { "id": "keep", "name": "Keep", "use": "DialogQuestion keep", "does": "Changes nothing. It has the keyboard first.", "why": "As wide as the other and darker, because it is the one that can't go wrong.", "law": "touch", "min": 36, "derive": "≥ 36px, and 44px tall to a finger", "never": "Hide it behind a small cross." }
+  ]
+}

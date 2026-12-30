@@ -1,0 +1,1461 @@
+@layer components {
+  .tend-sheet {
+    --sheet-accent: var(--t-ink);
+    --sheet-accent-deep: var(--t-ink);
+    --sheet-accent-soft: color-mix(
+      in oklab,
+      var(--color-ink) 9%,
+      var(--color-well)
+    );
+    --sheet-line: var(--t-line);
+    --sheet-grid: light-dark(rgb(30 25 20 / 8%), rgb(255 250 240 / 7%));
+    --sheet-ink: var(--t-ink);
+    --sheet-muted: var(--t-muted);
+    --sheet-head: color-mix(in oklab, var(--color-ink) 3%, var(--color-well));
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 240px;
+    height: 100%;
+    color: var(--sheet-ink);
+    background: var(--t-surface);
+    font-family: var(--t-font);
+    font-size: 13px;
+    line-height: 1.4;
+    isolation: isolate;
+  }
+  .tend-sheet *,
+  .tend-sheet *::before,
+  .tend-sheet *::after {
+    box-sizing: border-box;
+  }
+  .tend-sheet button,
+  .tend-sheet input,
+  .tend-sheet textarea {
+    font: inherit;
+  }
+  .tend-sheet button {
+    cursor: pointer;
+    color: inherit;
+    letter-spacing: 0;
+    text-transform: none;
+    box-shadow: none;
+  }
+  .tend-sheet button:disabled {
+    opacity: 0.36;
+    cursor: not-allowed;
+  }
+  .tend-sheet button:focus-visible,
+  .tend-sheet input:focus-visible,
+  .tend-sheet [tabindex]:focus-visible {
+    outline: 2px solid var(--t-focus);
+    outline-offset: -2px;
+  }
+  .tend-sheet button svg {
+    flex-shrink: 0;
+  }
+  .tend-sheet-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: 0 0 42px;
+    min-height: 42px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--sheet-line);
+    position: relative;
+    z-index: 25;
+    background: transparent;
+  }
+  .tend-sheet-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    min-height: 0;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+  }
+  .tend-sheet-icon-button:hover:not(:disabled),
+  .tend-sheet-text-button:hover,
+  .tend-sheet-format-button:hover:not(:disabled) {
+    background: var(--color-wash);
+  }
+  .tend-sheet-icon-button[aria-pressed="true"],
+  .tend-sheet-text-button[aria-pressed="true"] {
+    background: color-mix(in oklab, var(--color-ink) 9%, transparent);
+  }
+  .tend-sheet-text-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 7px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .tend-sheet-format-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 114px;
+    height: 30px;
+    padding: 0 7px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    font-size: 13px;
+  }
+  .tend-sheet-format-button span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tend-sheet-alignment {
+    display: flex;
+    margin-left: 3px;
+  }
+  .tend-sheet-toolbar-spacer {
+    flex: 1;
+    min-width: 8px;
+  }
+  .tend-sheet-control {
+    position: relative;
+  }
+  .tend-sheet-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 60;
+    width: 248px;
+    border: 0;
+    border-radius: 14px;
+    padding: 4px;
+    background: var(--t-card);
+    box-shadow:
+      0 0 0 1px var(--t-line),
+      0 2px 6px rgb(20 14 8 / 7%),
+      0 18px 44px -12px rgb(20 14 8 / 34%);
+    color: var(--sheet-ink);
+    font-size: 14px;
+    text-align: left;
+  }
+  /* Colour, size and wrapping, set by hand. The swatches are the five
+     Fin uses, so a sheet marked by a person and a sheet marked by the
+     agent read as one workbook. */
+  .tend-sheet-look-menu {
+    width: 216px;
+  }
+  .tend-sheet-swatches {
+    display: flex;
+    gap: 4px;
+    padding: 2px 4px 6px;
+  }
+  .tend-sheet-swatches > button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 8px;
+    padding: 0;
+    background: var(--t-surface);
+    box-shadow: inset 0 0 0 1px var(--t-line) !important;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .tend-sheet-swatches > button:hover {
+    box-shadow: inset 0 0 0 1px var(--t-muted) !important;
+  }
+  /* Nothing behind the text. The gradient version of this rendered as a
+     blank white square, which reads as "white background" rather than
+     "none", so the stroke is drawn rather than painted. */
+  /* Black beside Tend's grey is nearly the same letter twice; the one
+     that means "back to ordinary" says so with its border. */
+  .tend-sheet-swatch-plain {
+    box-shadow: inset 0 0 0 1.5px var(--t-ink) !important;
+  }
+  .tend-sheet-swatch-none {
+    position: relative;
+    background: var(--t-surface);
+  }
+  .tend-sheet-swatch-none::after {
+    content: "";
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    top: 50%;
+    height: 1.5px;
+    background: var(--t-danger);
+    transform: rotate(-45deg);
+  }
+  .tend-sheet-menu-right {
+    right: 0;
+    left: auto;
+  }
+  .tend-sheet-context {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 232px;
+    z-index: 80;
+  }
+  .tend-sheet-menu > hr {
+    margin: 4px 10px;
+    border: 0;
+    border-top: 1px solid var(--t-line);
+  }
+  .tend-sheet-menu-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px 4px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--t-muted);
+  }
+  .tend-sheet-menu > button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 34px;
+    padding: 0 10px;
+    margin: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    text-align: left;
+    font-size: 14px;
+  }
+  .tend-sheet-menu > button:hover:not(:disabled) {
+    background: var(--color-wash);
+  }
+  .tend-sheet-menu > button > small {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--sheet-muted);
+  }
+  .tend-sheet-menu > button > svg:last-child:not(:first-child) {
+    margin-left: auto;
+  }
+  .tend-sheet-check-space {
+    width: 13px;
+  }
+  .tend-sheet-menu-hint {
+    margin-left: auto;
+    color: var(--sheet-muted);
+    font-size: 13px;
+  }
+  .tend-sheet-menu p {
+    margin: 4px 10px 8px;
+    color: var(--sheet-muted);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .tend-sheet-popover {
+    width: 288px;
+    padding: 4px;
+  }
+  .tend-sheet-popover form {
+    margin: 0;
+    padding: 4px 10px 8px;
+  }
+  .tend-sheet-popover label {
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .tend-sheet-popover input {
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    border: 0;
+    border-radius: 10px;
+    padding: 0 12px;
+    outline: none;
+    background: var(--t-surface);
+    box-shadow: inset 0 0 0 1px var(--t-line-strong);
+    color: var(--sheet-ink);
+    font-size: 14px;
+  }
+  .tend-sheet-popover input:focus {
+    box-shadow: inset 0 0 0 1.5px var(--t-ink);
+  }
+  .tend-sheet-primary-button {
+    display: block;
+    width: 100%;
+    height: 36px;
+    margin-top: 12px;
+    border: 0;
+    border-radius: 10px;
+    padding: 0 12px;
+    background: var(--t-ink);
+    color: var(--color-page) !important;
+    font-size: 14px !important;
+    font-weight: 500;
+  }
+  .tend-sheet-shortcuts {
+    top: 39px;
+    left: auto;
+    right: 10px;
+    width: 330px;
+  }
+  .tend-sheet-shortcuts > div:not(:first-child) {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 7px 9px;
+  }
+  .tend-sheet-shortcuts kbd {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--sheet-muted);
+    font: inherit;
+    white-space: nowrap;
+  }
+  .tend-sheet-shortcuts .tend-sheet-menu-heading button {
+    display: grid;
+    place-items: center;
+    padding: 3px;
+    border: 0;
+    background: transparent;
+  }
+  .tend-sheet-formula-bar {
+    display: flex;
+    align-items: center;
+    min-height: 34px;
+    flex: 0 0 34px;
+    border-bottom: 1px solid var(--sheet-line);
+    background: var(--t-surface);
+    z-index: 15;
+  }
+  .tend-sheet-name {
+    flex: 0 0 92px;
+    width: 92px;
+    height: 33px;
+    min-height: 0;
+    padding: 0 8px;
+    border: 0;
+    border-right: 1px solid var(--sheet-line);
+    border-radius: 0;
+    background: transparent;
+    text-align: center;
+    color: var(--sheet-ink);
+    font-family: var(--t-font-mono);
+    font-size: 12px !important;
+    font-variant-numeric: tabular-nums;
+  }
+  .tend-sheet-fx {
+    display: grid;
+    place-items: center;
+    flex: 0 0 38px;
+    color: var(--sheet-muted);
+    font-size: 13px;
+    font-style: italic;
+    user-select: none;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .tend-sheet-formula-input {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    min-height: 0;
+    padding: 0 8px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--sheet-ink);
+    font-family: var(--t-font-mono);
+    font-size: 13px !important;
+  }
+  .tend-sheet-formula-input::placeholder {
+    color: var(--t-muted);
+    font-family: var(--t-font);
+    font-size: 13px;
+  }
+  .tend-sheet-formula-input:focus {
+    outline: none !important;
+  }
+  .tend-sheet-formula-bar:focus-within {
+    box-shadow: inset 0 -1.5px var(--t-ink);
+  }
+  .tend-sheet-edit-actions {
+    display: flex;
+    padding-right: 6px;
+  }
+  .tend-sheet-readonly {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    padding: 0 11px;
+    color: var(--sheet-muted);
+    font-size: 12px;
+  }
+  .tend-sheet-formula-help {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 28px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--t-line);
+    background: var(--t-card);
+    color: var(--t-muted);
+    font-size: 12px;
+  }
+  .tend-sheet-formula-help > span:last-child {
+    margin-left: auto;
+    color: var(--t-muted);
+  }
+  .tend-sheet-cell.is-reference::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px dashed var(--t-ink);
+    background: color-mix(in srgb, var(--color-ink) 4%, transparent);
+    pointer-events: none;
+    z-index: 4;
+  }
+  .tend-sheet-findbar {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 4px;
+    padding: 3px 12px;
+    border-bottom: 1px solid var(--sheet-line);
+    color: var(--sheet-muted);
+    background: var(--t-surface);
+  }
+  .tend-sheet-findbar > input {
+    flex: 1;
+    min-width: 80px;
+    max-width: 280px;
+    height: 30px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    font-size: 14px;
+    color: var(--sheet-ink);
+  }
+  /* Two fields on one bar: a hairline keeps them apart. */
+  .tend-sheet-findbar > input + input {
+    border-left: 1px solid var(--sheet-line);
+    border-radius: 0;
+  }
+  .tend-sheet-findbar > span {
+    min-width: 75px;
+    margin-left: auto;
+    text-align: right;
+    font-size: 13px;
+  }
+  /* The chevron on a cell that takes one of a few values, and its list. */
+  .tend-sheet-pick {
+    position: absolute;
+    top: 50%;
+    right: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    padding: 0;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 6px;
+    background: var(--color-bubble);
+    color: var(--t-ink-soft);
+    cursor: pointer;
+  }
+  .tend-sheet-pick:hover {
+    color: var(--sheet-ink);
+  }
+  .tend-sheet-cell.is-picking {
+    z-index: 7;
+  }
+  .tend-sheet-pick-menu {
+    position: absolute;
+    top: calc(100% + 2px);
+    right: 0;
+    z-index: 6;
+    max-height: 220px;
+    min-width: 140px;
+    overflow-y: auto;
+    text-align: left;
+  }
+  /* What to print, asked before printing it. */
+  .tend-sheet-print-setup {
+    display: grid;
+    gap: 14px;
+    min-width: 280px;
+    padding: 14px;
+    text-align: left;
+  }
+  .tend-sheet-print-setup fieldset {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .tend-sheet-print-setup legend {
+    padding: 0 0 4px;
+    color: var(--sheet-muted);
+    font-size: 13px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .tend-sheet-print-setup label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    min-height: 26px;
+  }
+  .tend-sheet-print-setup small {
+    color: var(--sheet-muted);
+    font-family: var(--t-font-mono);
+  }
+  .tend-sheet-print-heading input {
+    width: 48px;
+    height: 28px;
+    margin-left: auto;
+    border: 0;
+    border-radius: 8px;
+    padding: 0 8px;
+    background: var(--t-surface);
+    box-shadow: inset 0 0 0 1px var(--t-line-strong);
+  }
+  .tend-sheet-print-setup input:not([type="radio"]):not([type="checkbox"]) {
+    width: 96px;
+    height: 28px;
+    margin-left: auto;
+    border: 0;
+    border-radius: 8px;
+    padding: 0 8px;
+    background: var(--t-surface);
+    box-shadow: inset 0 0 0 1px var(--t-line-strong);
+  }
+  .tend-sheet-seek-answer {
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--t-bg);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .tend-sheet-print-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-top: 0;
+  }
+  .tend-sheet-print-actions .is-primary {
+    background: var(--t-ink);
+    color: var(--color-page);
+  }
+  /* The page itself is built only while printing, and is all that prints. */
+  .tend-print {
+    display: none;
+  }
+  .tend-sheet-projection {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    background: var(--t-card);
+    border-bottom: 1px solid var(--t-line);
+    color: var(--t-muted);
+    font-size: 13px;
+  }
+  .tend-sheet-projection > span {
+    flex: 1;
+  }
+  .tend-sheet-projection > button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--sheet-accent);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .tend-sheet-error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--t-line);
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+    font-size: 13px;
+  }
+  .tend-sheet-error > svg {
+    flex-shrink: 0;
+  }
+  .tend-sheet-error > span {
+    flex: 1;
+  }
+  .tend-sheet-error > button {
+    display: grid;
+    place-items: center;
+    padding: 2px;
+    border: 0;
+    background: none;
+  }
+  .tend-sheet-viewport {
+    position: relative;
+    flex: 1;
+    min-height: 120px;
+    min-width: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    outline: none !important;
+    background: var(--t-surface);
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) var(--sheet-head);
+  }
+  .tend-sheet-canvas {
+    position: relative;
+    min-width: 100%;
+    user-select: none;
+  }
+  /* Headers and frozen panes are CSS-sticky, so they move with native scroll
+     instead of one frame behind React state. The head holds the column
+     headers plus any frozen rows; each row is a flex strip whose row header
+     and frozen-column cells stick to the left edge. */
+  .tend-sheet-head {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--sheet-head);
+  }
+  .tend-sheet-header-row {
+    position: relative;
+    display: flex;
+  }
+  .tend-sheet-body {
+    position: relative;
+  }
+  .tend-sheet-row {
+    display: flex;
+  }
+  .tend-sheet-head > .tend-sheet-row {
+    position: relative;
+  }
+  .tend-sheet-body > .tend-sheet-row {
+    position: absolute;
+    left: 0;
+  }
+  .tend-sheet-spacer {
+    flex: none;
+    height: 100%;
+  }
+  .tend-sheet-corner,
+  .tend-sheet-row-header {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+  }
+  .tend-sheet-column-header {
+    position: relative;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .tend-sheet-column-header.is-frozen {
+    position: sticky;
+    z-index: 3;
+  }
+  .tend-sheet-column-header,
+  .tend-sheet-row-header,
+  .tend-sheet-corner {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--sheet-grid);
+    border-bottom: 1px solid var(--sheet-grid);
+    background: var(--sheet-head);
+    color: var(--sheet-muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    cursor: default;
+    user-select: none;
+  }
+  .tend-sheet-column-header {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .tend-sheet-row-header {
+    font-size: 12px;
+  }
+  .tend-sheet-corner {
+    z-index: 5;
+    color: var(--sheet-muted);
+  }
+  .tend-sheet-column-header.is-selected,
+  .tend-sheet-row-header.is-selected {
+    background: var(--sheet-accent-soft);
+    color: var(--sheet-ink);
+    font-weight: 600;
+  }
+  .tend-sheet-column-resize {
+    position: absolute;
+    top: 0;
+    right: -3px;
+    bottom: 0;
+    width: 7px;
+    z-index: 2;
+    cursor: col-resize;
+  }
+  .tend-sheet-column-resize:hover,
+  .tend-sheet-column-resize:focus-visible {
+    background: color-mix(in srgb, var(--color-ink) 24%, transparent);
+  }
+  .tend-sheet-cell {
+    position: relative;
+    flex: none;
+    display: block;
+    padding: 0 10px;
+    border-right: 1px solid var(--sheet-grid);
+    border-bottom: 1px solid var(--sheet-grid);
+    background: var(--t-surface);
+    line-height: 27px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    cursor: cell;
+    white-space: nowrap;
+  }
+  .tend-sheet-cell-text {
+    display: block;
+    overflow: hidden;
+    text-overflow: clip;
+    pointer-events: none;
+  }
+  .tend-sheet-cell-text.is-overflow {
+    position: relative;
+    width: fit-content;
+    background: linear-gradient(
+      to right,
+      transparent var(--tend-own),
+      var(--t-surface) var(--tend-own)
+    );
+  }
+  /* A cell inside a merge: the merge's first cell paints over it. */
+  .tend-sheet-cell.is-merged-cover {
+    background: transparent;
+    border-color: transparent;
+  }
+  .tend-sheet-cell.is-in-range::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--color-ink) 8%, transparent);
+  }
+  .tend-sheet-cell.is-active {
+    box-shadow: inset 0 0 0 1.5px var(--sheet-accent);
+  }
+  .tend-sheet-cell.is-active::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    box-shadow: inset 0 0 0 1.5px var(--sheet-accent);
+    pointer-events: none;
+  }
+  .tend-sheet-viewport:focus .tend-sheet-cell.is-active::before {
+    box-shadow: inset 0 0 0 2px var(--sheet-accent);
+  }
+  .tend-sheet-cell.is-active::after {
+    background: transparent;
+  }
+  .tend-sheet-viewport:focus .tend-sheet-cell.is-active {
+    box-shadow: inset 0 0 0 2px var(--sheet-accent);
+  }
+  .tend-sheet-cell.is-frozen-column {
+    position: sticky;
+  }
+  /* Fill handle: a small square on the selection's bottom-right corner with a
+     larger invisible hit area. Dragging it fills adjacent cells. */
+  .tend-sheet-selection-dot {
+    z-index: 5;
+    position: absolute;
+    right: -6px;
+    bottom: -6px;
+    width: 12px;
+    height: 12px;
+    cursor: crosshair;
+    pointer-events: auto;
+  }
+  .tend-sheet-selection-dot::after {
+    content: "";
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    width: 6px;
+    height: 6px;
+    border: 1px solid var(--t-surface);
+    background: var(--sheet-accent);
+  }
+  .tend-sheet-cell.is-fill-target::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--color-ink) 6%, transparent);
+    box-shadow: inset 0 0 0 1px
+      color-mix(in srgb, var(--color-ink) 50%, transparent);
+  }
+  .tend-sheet-cell.is-match {
+    background-color: var(--t-bg) !important;
+  }
+  .tend-sheet-cell.is-frozen-edge {
+    border-right-color: var(--color-line);
+  }
+  .tend-sheet-cell.is-frozen-bottom {
+    border-bottom-color: var(--color-line);
+  }
+  .tend-sheet-cell-editor {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 2px 9px;
+    border: 2px solid var(--sheet-accent);
+    border-radius: 0;
+    outline: none;
+    resize: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: var(--t-surface);
+    color: var(--sheet-ink);
+    white-space: pre;
+    font-size: 13px !important;
+    line-height: 18px !important;
+    text-align: left;
+  }
+  .tend-sheet-footer {
+    display: flex;
+    align-items: center;
+    flex: 0 0 40px;
+    min-height: 40px;
+    gap: 12px;
+    padding: 0 12px 0 8px;
+    border-top: 1px solid var(--sheet-line);
+    background: var(--t-surface);
+  }
+  .tend-sheet-tabs {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    gap: 2px;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  .tend-sheet-tabs > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-shrink: 0;
+    min-width: 0;
+    max-width: 210px;
+    height: 28px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--sheet-muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .tend-sheet-tabs > button > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tend-sheet-tabs > button:hover {
+    background: var(--color-wash);
+    color: var(--sheet-ink);
+  }
+  .tend-sheet-tabs > .tend-sheet-add-sheet {
+    min-width: 28px;
+    width: 28px;
+    padding: 0;
+    color: var(--t-muted);
+  }
+  .tend-sheet-tab-rename {
+    flex-shrink: 0;
+    width: 150px;
+    height: 28px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--t-surface);
+    color: var(--sheet-ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    outline: none;
+    box-shadow: inset 0 0 0 1.5px var(--t-ink);
+  }
+  .tend-sheet-tabs > button[aria-selected="true"] {
+    background: color-mix(in oklab, var(--color-ink) 8%, transparent);
+    color: var(--sheet-ink);
+  }
+  .tend-sheet-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 0;
+    color: var(--sheet-muted);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .tend-sheet-status > button {
+    display: grid;
+    place-items: center;
+    height: 28px;
+    width: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--t-muted);
+    border-radius: 8px;
+  }
+  .tend-sheet-footer-separator {
+    width: 1px;
+    height: 12px;
+    background: var(--sheet-line);
+  }
+  .tend-sheet-formula-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .tend-sheet-status-error {
+    color: var(--color-danger);
+  }
+  .tend-sheet-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .tend-sheet-display-error {
+    align-items: center;
+    justify-content: center;
+    padding: 36px;
+    text-align: center;
+    gap: 12px;
+  }
+  .tend-sheet-display-error > svg {
+    color: var(--t-muted);
+  }
+  .tend-sheet-display-error h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .tend-sheet-display-error p {
+    max-width: 340px;
+    margin: 0;
+    color: var(--sheet-muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .tend-sheet-display-error button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    margin: 4px 0;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--t-card);
+    font-size: 14px;
+    box-shadow:
+      inset 0 0 0 1px var(--t-line),
+      0 1px 1.5px rgb(30 20 10 / 7%) !important;
+  }
+  .tend-sheet-display-error small {
+    color: var(--t-muted);
+    font-size: 12px;
+  }
+  @media (max-width: 1100px) {
+    .tend-sheet-alignment {
+      display: none;
+    }
+    .tend-sheet-toolbar {
+      padding: 0 8px;
+    }
+  }
+  @media (max-width: 780px) {
+    .tend-sheet-format-button {
+      width: 99px;
+    }
+    .tend-sheet-status > span:first-child {
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+  @media (max-width: 480px) {
+    .tend-sheet-format-button {
+      width: 87px;
+      font-size: 13px;
+    }
+    .tend-sheet-toolbar {
+      gap: 0;
+      padding: 0 4px;
+    }
+    .tend-sheet-toolbar-spacer {
+      min-width: 0;
+    }
+    .tend-sheet-text-button {
+      padding: 0 4px;
+    }
+    .tend-sheet-icon-button {
+      width: 25px;
+    }
+    .tend-sheet-toolbar > .tend-sheet-control:last-of-type {
+      position: static;
+    }
+    .tend-sheet-menu-right {
+      right: 3px;
+    }
+    .tend-sheet-format-menu {
+      left: -67px;
+    }
+    .tend-sheet-readonly {
+      font-size: 12px;
+      gap: 4px;
+      padding-right: 6px;
+    }
+    .tend-sheet-shortcuts {
+      width: min(330px, calc(100vw - 30px));
+    }
+    .tend-sheet-status > span:first-child {
+      max-width: 100px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tend-sheet * {
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* One authored family for both the local toolbar and its workbench portal.
+   These high-frequency controls use immediate feedback, without motion. */
+  .tend-sheet-toolbar.tend-sheet-workbench-tools {
+    gap: 13px;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    min-height: 44px;
+    padding: 6px 12px 6px 14px;
+    background: transparent;
+    color: var(--sheet-ink);
+  }
+  .tend-sheet-toolbar.tend-sheet-workbench-tools.is-portaled {
+    border-bottom: 0;
+  }
+  .tend-sheet-tool-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 2px;
+  }
+  .tend-sheet-workbench-tools .tend-sheet-icon-button,
+  .tend-sheet-workbench-tools .tend-sheet-text-button,
+  .tend-sheet-workbench-tools .tend-sheet-format-button {
+    flex-shrink: 0;
+    height: 30px;
+    border-radius: 8px;
+    color: var(--t-ink-soft);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .tend-sheet-workbench-tools .tend-sheet-icon-button {
+    width: 30px;
+  }
+  .tend-sheet-workbench-tools .tend-sheet-text-button {
+    gap: 6px;
+    padding: 0 10px 0 8px;
+  }
+  .tend-sheet-workbench-tools .tend-sheet-format-button {
+    width: 116px;
+    gap: 8px;
+    padding: 0 8px 0 10px;
+  }
+  .tend-sheet-workbench-tools .tend-sheet-group-divider {
+    width: 1px;
+    height: 16px;
+    background: var(--sheet-line);
+    margin: 0 3px;
+  }
+  .tend-sheet-workbench-tools .tend-sheet-alignment {
+    margin-left: 0;
+  }
+  .tend-sheet-workbench-tools svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.75;
+  }
+  .tend-sheet-workbench-tools [aria-pressed="true"] svg {
+    stroke-width: 2.25;
+  }
+  .tend-sheet-workbench-tools button:not(:disabled):active {
+    background-color: color-mix(in oklab, var(--color-ink) 12%, transparent);
+  }
+  .tend-sheet-workbench-tools .tend-sheet-icon-button[aria-pressed="true"],
+  .tend-sheet-workbench-tools .tend-sheet-text-button[aria-pressed="true"],
+  .tend-sheet-workbench-tools button[aria-expanded="true"] {
+    background: color-mix(in oklab, var(--color-ink) 9%, transparent);
+    color: var(--t-ink);
+  }
+  .tend-sheet-workbench-tools .tend-sheet-menu {
+    border: 0;
+    border-radius: 14px;
+    padding: 4px;
+    background: var(--t-card);
+    box-shadow:
+      0 0 0 1px var(--t-line),
+      0 2px 6px rgb(20 14 8 / 7%),
+      0 18px 44px -12px rgb(20 14 8 / 34%);
+  }
+  .tend-sheet-workbench-tools .tend-sheet-menu > button {
+    border-radius: 10px;
+  }
+  .tend-sheet-workbench-tools .tend-sheet-menu svg {
+    width: 16px;
+    height: 16px;
+    color: var(--t-ink-soft);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tend-sheet-workbench-tools .tend-sheet-icon-button:hover:not(:disabled),
+    .tend-sheet-workbench-tools .tend-sheet-text-button:hover:not(:disabled),
+    .tend-sheet-workbench-tools .tend-sheet-format-button:hover:not(:disabled) {
+      background: var(--color-wash);
+      color: var(--t-ink);
+    }
+  }
+  @media (max-width: 1100px) {
+    .tend-sheet-workbench-tools .tend-sheet-alignment {
+      display: none;
+    }
+  }
+  @media (max-width: 780px) {
+    .tend-sheet-toolbar.tend-sheet-workbench-tools {
+      flex-basis: auto;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 8px 10px;
+    }
+    .tend-sheet-workbench-tools .tend-sheet-toolbar-spacer {
+      display: none;
+    }
+    .tend-sheet-workbench-tools .tend-sheet-format-button {
+      width: 100px;
+    }
+    .tend-sheet-workbench-tools .tend-sheet-control {
+      position: static;
+    }
+    .tend-sheet-workbench-tools .tend-sheet-menu {
+      left: 10px;
+      right: auto;
+      top: calc(100% - 2px);
+      max-width: calc(100vw - 24px);
+    }
+  }
+  @media (max-width: 480px) {
+    /* One row on a phone. What is left out is in the menus. */
+    .tend-sheet-toolbar.tend-sheet-workbench-tools {
+      flex-wrap: nowrap;
+      gap: 4px;
+    }
+    .tend-sheet-toolbar .is-roomy {
+      display: none;
+    }
+  }
+}
+/* Agent presence: cells an agent actually read or traced in the current run,
+   from its recorded tool events, in the agent's own colour (Fin terracotta,
+   Rey blue, Benji green, and so on). The newest cell per agent carries a
+   label; while the run is live it pulses once. */
+.tend-sheet-cell.is-agent-fin,
+.tend-sheet-cell.is-agent-reconcile {
+  --agent-mark: var(--agent-tag, var(--t-accent));
+}
+.tend-sheet-cell.is-agent-reconcile {
+  --agent-mark: var(--agent-tag, var(--t-focus));
+}
+.tend-sheet-cell.is-agent-fin::after,
+.tend-sheet-cell.is-agent-reconcile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: color-mix(in oklab, var(--agent-mark) 8%, transparent);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in oklab, var(--agent-mark) 40%, transparent);
+}
+.tend-sheet-cell.is-agent-latest.is-agent-fin::after,
+.tend-sheet-cell.is-agent-latest.is-agent-reconcile::after {
+  box-shadow: inset 0 0 0 1.5px var(--agent-mark);
+}
+.tend-sheet-cell.is-in-range.is-agent-fin::after,
+.tend-sheet-cell.is-in-range.is-agent-reconcile::after {
+  background: color-mix(in oklab, var(--agent-mark) 12%, transparent);
+}
+.tend-sheet-agent-label {
+  position: absolute;
+  left: -1px;
+  top: -23px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 7px 0 3px;
+  max-width: 220px;
+  border-radius: 6px 6px 0 0;
+  color: var(--t-surface);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+/* Under the sticky head, or on the first row, the tag hangs below the cell. */
+.tend-sheet-agent-label.is-below {
+  top: auto;
+  bottom: -23px;
+  border-radius: 0 0 6px 6px;
+}
+.tend-sheet-agent-label.is-fin {
+  background: var(--agent-tag, var(--t-accent));
+}
+.tend-sheet-agent-label.is-reconcile {
+  background: var(--agent-tag, var(--t-focus));
+}
+/* On the coloured tag the avatar's paper turns white. */
+.tend-sheet-agent-label > i {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  font-style: normal;
+}
+.tend-sheet-agent-label > i .aa-shape {
+  fill: var(--t-surface);
+}
+.tend-sheet-agent-label.is-live {
+  animation: tend-agent-arrive 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 1;
+}
+@keyframes tend-agent-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tend-sheet-agent-label.is-live {
+    animation: none;
+  }
+}
+
+@media print {
+  /* The sheet as a page: everything else stands aside, but only when a
+     sheet is what is being printed. The report prints its own way. */
+  body:has(> .tend-print) > *:not(.tend-print) {
+    display: none !important;
+  }
+  .tend-print {
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    z-index: 1000;
+    background: var(--color-well);
+    color: var(--color-ink);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .tend-print-title {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .tend-print-table {
+    border-collapse: collapse;
+    font-size: 12px;
+    table-layout: fixed;
+  }
+  .tend-print-table td {
+    overflow: hidden;
+    padding: 2px 5px;
+    text-overflow: ellipsis;
+  }
+  .tend-print-table thead {
+    display: table-header-group;
+  }
+  .tend-print-table tr {
+    break-inside: avoid;
+  }
+  .tend-print-note {
+    margin: 10px 0 0;
+    color: var(--color-dim);
+    font-size: 10px;
+  }
+}
+
+@layer components {
+  .tend-sheet-tool-group + .tend-sheet-tool-group::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    bottom: 7px;
+    left: -7px;
+    width: 1px;
+    background: var(--t-line);
+  }
+  .tend-sheet-workbench-tools .tend-sheet-group-divider {
+    margin: 0 5px;
+  }
+}
+
+@layer components {
+  /* A small question asked over the sheet: the same card as a menu, with the
+     room a form needs. */
+  .tend-sheet-workbench-tools .tend-sheet-print-setup {
+    padding: 14px;
+  }
+  .tend-sheet-print-setup > .tend-sheet-menu-heading {
+    padding: 0;
+    color: var(--t-ink);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .tend-sheet-workbench-tools
+    .tend-sheet-print-actions
+    .tend-sheet-text-button {
+    height: 36px;
+    border-radius: 10px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  .tend-sheet-workbench-tools .tend-sheet-print-actions .is-primary,
+  .tend-sheet-workbench-tools
+    .tend-sheet-print-actions
+    .is-primary:hover:not(:disabled) {
+    background: var(--t-ink);
+    color: var(--color-page);
+  }
+  @media (max-width: 480px) {
+    .tend-sheet-populated,
+    .tend-sheet-populated + .tend-sheet-footer-separator {
+      display: none;
+    }
+  }
+}
+
+@layer components {
+  @media (max-width: 960px) {
+    .tend-sheet-toolbar .tend-sheet-text-button > span {
+      display: none;
+    }
+    .tend-sheet-toolbar .tend-sheet-menu .tend-sheet-text-button > span {
+      display: inline;
+    }
+  }
+}
+
+@layer components {
+  .tend-sheet-menubar {
+    display: flex;
+    gap: 0;
+    margin-left: -8px;
+  }
+  .tend-sheet-menubar-one {
+    height: 24px;
+    border: 0;
+    border-radius: 6px;
+    padding: 0 8px;
+    background: transparent;
+    color: var(--t-ink-soft);
+    font-size: 13px;
+  }
+  .tend-sheet-menubar-one:is(:hover, [aria-expanded="true"]) {
+    background: var(--color-wash);
+    color: var(--t-ink);
+  }
+  .tend-sheet > .tend-sheet-menubar {
+    margin: 0;
+    padding: 4px 8px 0;
+  }
+  .tend-sheet-workbench-tools .tend-sheet-size-button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    border: 0;
+    border-radius: 8px;
+    padding: 0 6px 0 8px;
+    background: transparent;
+    color: var(--t-ink-soft);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .tend-sheet-size-menu {
+    width: 88px;
+  }
+  .tend-sheet-toolbar.tend-sheet-workbench-tools {
+    gap: 8px;
+  }
+  .tend-sheet-workbench-tools .tend-sheet-tool-group {
+    gap: 0;
+  }
+  @media (max-width: 1240px) {
+    .tend-sheet-toolbar .is-extra {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .t-header-menus {
+      display: none;
+    }
+  }
+}

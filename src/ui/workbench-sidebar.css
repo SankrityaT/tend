@@ -1,0 +1,11 @@
+/* An agent is at work this moment, wherever its place is shown. */
+@layer components {
+  .tend-now {
+    animation: tend-now 1.6s ease-in-out infinite;
+  }
+  @keyframes tend-now {
+    50% {
+      opacity: 0.35;
+    }
+  }
+}

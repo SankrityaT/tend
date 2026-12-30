@@ -1,0 +1,267 @@
+/* One agent, in a window of its own: who it is on the left as it is being
+   made, and the few things worth asking on the right. */
+@import "./agents.css";
+
+.agent-window {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 0 24px;
+}
+.agent-window-who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: start;
+  gap: 14px;
+  border-radius: 14px;
+  padding: 28px 18px 20px;
+  text-align: center;
+  transition: background-color 240ms var(--t-ease);
+}
+/* A dealt look lands like a card put down: a small turn and settle. */
+.agent-window-face {
+  display: grid;
+  animation: agent-deal 320ms var(--t-ease);
+}
+@keyframes agent-deal {
+  from {
+    opacity: 0.4;
+    transform: rotate(-10deg) scale(0.82);
+  }
+}
+.agent-window-named {
+  display: grid;
+  gap: 2px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.agent-window-named strong {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.agent-window-named span:not(.sr-only) {
+  color: var(--t-ink-soft);
+  font-size: 14px;
+}
+.agent-window .agents-shuffle {
+  margin: 0;
+}
+.agent-window-who ul {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  margin: 6px 0 0;
+  border-top: 1px solid color-mix(in oklab, var(--color-ink) 12%, transparent);
+  padding: 16px 0 0;
+  list-style: none;
+  text-align: left;
+}
+.agent-window-who li {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 8px;
+  color: var(--t-ink);
+  font-size: 13px;
+  line-height: 18px;
+}
+.agent-window-who li svg {
+  margin-top: 2px;
+}
+.agent-window-who p {
+  width: 100%;
+  margin: 0;
+  font-size: 13px;
+  text-align: left;
+}
+
+.agent-window-ask {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  min-width: 0;
+}
+/* The dialog spaces its labels for a plain form; these sit in a grid. */
+.agent-window label {
+  margin: 0;
+}
+.agent-window .agents-can label {
+  flex-direction: row;
+  gap: 10px;
+}
+.agent-window fieldset {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.agent-window legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--t-ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+.agent-window .agents-field textarea.agent-window-job {
+  min-height: 84px;
+  font-size: 16px;
+  line-height: 24px;
+}
+.agent-window-jobs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: -10px;
+}
+.agent-window-jobs button {
+  min-height: 34px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 13px;
+  background: var(--color-wash);
+  color: var(--t-ink);
+  font-size: 14px;
+  transition: background-color 150ms;
+}
+.agent-window-jobs button:hover {
+  background: color-mix(in oklab, var(--color-ink) 11%, transparent);
+}
+.agent-window-jobs button[aria-pressed="true"] {
+  background: var(--t-ink);
+  color: var(--color-page);
+}
+.agent-window-whose {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.agent-window-whose legend {
+  grid-column: 1 / -1;
+}
+.agent-window .agent-window-whose label {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: inset 0 0 0 1px var(--t-line-strong);
+  cursor: pointer;
+}
+.agent-window .agent-window-whose label:has(:checked) {
+  box-shadow: inset 0 0 0 1.5px var(--t-ink);
+}
+.agent-window-whose span {
+  display: grid;
+  gap: 2px;
+}
+.agent-window-whose strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+.agent-window-whose small {
+  color: var(--t-muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.agent-window-more summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  min-height: 32px;
+  color: var(--t-ink-soft);
+  font-size: 14px;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+.agent-window-more summary::-webkit-details-marker {
+  display: none;
+}
+.agent-window-more summary:hover {
+  color: var(--t-ink);
+}
+.agent-window-more summary svg {
+  transition: transform 180ms var(--t-ease);
+}
+.agent-window-more[open] summary svg {
+  transform: rotate(180deg);
+}
+.agent-window-more > :not(summary) {
+  margin-top: 16px;
+}
+
+/* Always in reach, however long the rest is. */
+.agent-window-foot {
+  position: sticky;
+  bottom: -20px;
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 6px;
+  margin: 20px -20px -20px;
+  border-top: 1px solid var(--t-line);
+  padding: 14px 20px;
+  background: var(--t-card);
+}
+.agent-window-foot > :is(p, .agents-confirm) {
+  flex-basis: 100%;
+  margin: 0;
+}
+.agent-window-foot > .agents-error {
+  margin: 0 0 6px;
+}
+
+/* Somebody else's: to ask, and not to look into. */
+.agent-look-in {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+.agent-look-in > div {
+  min-width: 0;
+}
+
+@media (max-width: 680px) {
+  .agent-window {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .agent-window-who {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    justify-items: start;
+    gap: 8px 14px;
+    padding: 14px;
+    text-align: left;
+  }
+  .agent-window-face {
+    grid-row: span 2;
+  }
+  .agent-window-face svg {
+    width: 72px;
+    height: 72px;
+  }
+  .agent-window-who :is(ul, p) {
+    display: none;
+  }
+  .agent-window-whose {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .agent-window-foot {
+    margin-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agent-window-face {
+    animation: none;
+  }
+  .agent-window-who,
+  .agent-window-jobs button,
+  .agent-window-more summary svg {
+    transition: none;
+  }
+}

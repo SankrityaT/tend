@@ -1,0 +1,90 @@
+{
+  "name": "tend",
+  "version": "0.1.0",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE.md",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "server": "node --import tsx scripts/server.mjs",
+    "dev:web": "node scripts/next.mjs dev",
+    "private": "node scripts/private.mjs",
+    "prepare:assets": "node scripts/prepare-assets.mjs",
+    "build": "node scripts/prepare-assets.mjs && next build",
+    "site": "next dev site --hostname 127.0.0.1 --port 5180",
+    "build:site": "next build site",
+    "typecheck": "tsc --noEmit",
+    "pretest": "node scripts/prepare-assets.mjs",
+    "test": "node scripts/test.mjs",
+    "test:e2e": "playwright test",
+    "backup": "node scripts/backup.mjs",
+    "backup:check": "node scripts/check-backup.mjs",
+    "data:delete": "node --env-file-if-exists=.env --import tsx scripts/delete-local-data.ts",
+    "format": "prettier --write src server site tests scripts *.ts *.json",
+    "lint": "eslint src server site tests scripts *.ts",
+    "db:up": "node scripts/db.mjs",
+    "db:down": "node scripts/db.mjs --stop",
+    "start": "node scripts/start.mjs",
+    "start:web": "node scripts/next.mjs start",
+    "demo": "node scripts/demo.mjs"
+  },
+  "overrides": {
+    "exceljs": {
+      "uuid": "11.1.1",
+      "unzipper": "0.12.5"
+    }
+  },
+  "dependencies": {
+    "@better-auth/cimd": "1.7.32",
+    "@better-auth/mcp": "1.7.32",
+    "@better-auth/oauth-provider": "1.7.32",
+    "@ironcalc/wasm": "0.8.4",
+    "@ironcalc/workbook": "0.8.3",
+    "@modelcontextprotocol/node": "2.1.3",
+    "@modelcontextprotocol/server": "2.6.0",
+    "better-auth": "1.7.32",
+    "exceljs": "4.4.0",
+    "express": "5.3.0",
+    "i18next": "26.7.2",
+    "jose": "6.3.1",
+    "jszip": "3.10.1",
+    "lucide-react": "1.17.0",
+    "next": "16.5.3",
+    "openai": "7.15.0",
+    "pg": "8.23.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-i18next": "16.5.8",
+    "unpdf": "1.8.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/express": "5.0.6",
+    "@types/node": "22.20.2",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.17.0",
+    "globals": "17.12.0",
+    "postcss": "8.5.28",
+    "prettier": "3.9.6",
+    "tailwindcss": "4.3.3",
+    "tsx": "4.23.13",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.79.0",
+    "vite": "8.4.6"
+  },
+  "browserslist": [
+    "chrome 123",
+    "edge 123",
+    "firefox 120",
+    "safari 17.5"
+  ]
+}

@@ -1,0 +1,333 @@
+@layer components {
+  .tend-history.tv-archive-context {
+    padding: 0;
+    max-width: none;
+  }
+  .tend-history .tv-archive-identity {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+  }
+  .tend-history .tv-archive-identity > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .tend-history .tv-archive-identity > div > span {
+    color: var(--t-muted);
+    font-size: 13px;
+  }
+  .tend-history .tv-archive-identity h2 {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    margin-top: 3px;
+  }
+  .tend-history .tv-archive-identity p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: var(--t-muted);
+    overflow-wrap: anywhere;
+  }
+  .tend-history.tv-archive-context .tv-search {
+    flex-direction: row;
+    margin: 0;
+  }
+  .tend-history .tv-archive-provenance {
+    border-top: 1px solid var(--t-bg);
+    margin: 13px 0 20px;
+    padding-top: 10px;
+  }
+  .tend-history .tv-archive-provenance > summary {
+    font-size: 13px;
+    color: var(--t-muted);
+    cursor: pointer;
+  }
+  .tend-history .tv-archive-provenance .tv-archive-metadata {
+    border-top: 0;
+    padding: 14px 0;
+  }
+  .tend-history .tv-archive-provenance .tv-archive-note {
+    margin: 12px 0 0;
+  }
+  .tend-history .tv-archive-provenance .tv-archive-help {
+    margin: 8px 0 0;
+  }
+  .tend-history .tv-archive-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 47px;
+    border: 1px solid var(--t-line);
+    border-radius: 8px;
+    color: var(--t-muted);
+    background: var(--t-surface);
+  }
+  .tend-history .tv-archive-metadata {
+    display: grid;
+    grid-template-columns: 1fr 0.65fr 1fr 1.2fr;
+    gap: 16px;
+    border-top: 1px solid var(--t-bg);
+    border-bottom: 1px solid var(--t-bg);
+    padding: 16px 0;
+  }
+  .tend-history .tv-archive-metadata span {
+    display: block;
+    font-size: 13px;
+    color: var(--t-muted);
+  }
+  .tend-history .tv-archive-metadata strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 5px;
+    color: var(--t-muted);
+    overflow-wrap: anywhere;
+  }
+  .tend-history .tv-archive-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+  .tend-history .tv-archive-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--t-muted);
+    line-height: 1.65;
+    margin: 0 0 24px;
+  }
+  .tend-history .tv-archive-note svg {
+    margin-top: 2px;
+  }
+  .tend-history .tv-archive-confirmation {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 18px 0 6px;
+  }
+  .tend-history .tv-archive-confirmation > span:last-child {
+    font-size: 13px;
+    color: var(--t-muted);
+  }
+  .tend-history .tv-archive-help {
+    font-size: 13px;
+    color: var(--t-muted);
+    margin-bottom: 17px;
+  }
+  .tend-history .tv-archive-mapping-table {
+    white-space: normal;
+    table-layout: fixed;
+  }
+  .tend-history .tv-archive-mapping-table :is(th, td) {
+    overflow-wrap: anywhere;
+    padding-left: 12px;
+  }
+  .tend-history .tv-archive-mapping-table :is(th, td):first-child {
+    padding-left: 12px;
+  }
+  .tend-history .tv-archive-mapping-table :is(th, td):last-child {
+    width: 85px;
+  }
+  .tend-history .tv-archive-items {
+    border-top: 1px solid var(--t-bg);
+    margin-top: 8px;
+  }
+  .tend-history .tv-archive-question {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 19px 0;
+    border-bottom: 1px solid var(--t-bg);
+  }
+  .tend-history .tv-archive-question > div {
+    min-width: 0;
+    flex: 1;
+  }
+  .tend-history .tv-archive-item-icon {
+    color: var(--t-muted);
+    margin-top: 2px;
+  }
+  .tend-history .tv-archive-item-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 13px;
+  }
+  .tend-history .tv-archive-item-heading h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--t-ink-soft);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  .tend-history .tv-archive-item-heading > strong {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--t-ink-soft);
+    white-space: nowrap;
+  }
+  .tend-history .tv-archive-item-meta {
+    font-size: 13px;
+    color: var(--t-muted);
+    margin-top: 5px;
+  }
+  .tend-history .tv-archive-answer {
+    border-left: 2px solid var(--t-line);
+    padding-left: 11px;
+    margin: 13px 0 5px;
+  }
+  .tend-history .tv-archive-answer > span {
+    display: block;
+    font-size: 13px;
+    color: var(--t-muted);
+    margin-bottom: 4px;
+  }
+  .tend-history .tv-archive-answer p {
+    font-size: 13px;
+    color: var(--t-muted);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .tend-history .tv-archive-reference {
+    font-size: 13px;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    color: var(--t-muted);
+    overflow-wrap: anywhere;
+  }
+  .tend-history .tv-archive-exclusion {
+    padding: 19px 0;
+    border-bottom: 1px solid var(--t-bg);
+  }
+  .tend-history .tv-archive-exclusion-status {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 7px 0 9px;
+    font-size: 13px;
+    color: var(--t-muted);
+  }
+  .tend-history .tv-archive-exclusion > p {
+    font-size: 13px;
+    color: var(--t-muted);
+    overflow-wrap: anywhere;
+  }
+  .tend-history .tv-archive-source-details {
+    border-top: 1px solid var(--t-bg);
+    margin-top: 13px;
+    padding-top: 10px;
+  }
+  .tend-history .tv-archive-source-details summary {
+    color: var(--t-muted);
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .tend-history .tv-archive-source-details dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 25px;
+    row-gap: 9px;
+    margin: 14px 0;
+  }
+  .tend-history .tv-archive-source-details dl > div {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 102px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .tend-history .tv-archive-source-details dt {
+    font-size: 13px;
+    color: var(--t-muted);
+  }
+  .tend-history .tv-archive-source-details dd {
+    font-size: 13px;
+    color: var(--t-muted);
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .tend-history .tv-archive-source-details p {
+    font-size: 13px;
+    color: var(--t-muted);
+  }
+  .tend-history .tv-archive-report {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--t-bg);
+  }
+  .tend-history .tv-archive-report > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .tend-history .tv-archive-report h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--t-muted);
+  }
+  .tend-history .tv-archive-report p,
+  .tend-history .tv-archive-report small {
+    color: var(--t-muted);
+    font-size: 13px;
+    margin-top: 3px;
+    display: block;
+  }
+  .tend-history .tv-archive-report .tv-status {
+    margin-top: 5px;
+  }
+  .tend-history .tv-archive-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 17px;
+    color: var(--t-muted);
+    font-size: 13px;
+  }
+  .tend-evidence .tv-evidence-original {
+    border-bottom: 1px solid var(--t-bg);
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+  }
+  .tend-evidence .tv-evidence-original p {
+    margin-top: 5px;
+  }
+  @media (max-width: 600px) {
+    .tend-history .tv-archive-identity {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tend-history .tv-archive-identity > .tv-status {
+      flex-basis: 100%;
+    }
+    .tend-history .tv-archive-metadata {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 16px;
+    }
+    .tend-history .tv-archive-confirmation {
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .tend-history .tv-archive-item-heading {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tend-history .tv-archive-source-details dl {
+      grid-template-columns: 1fr;
+    }
+    .tend-history .tv-archive-report {
+      flex-wrap: wrap;
+    }
+    .tend-history .tv-archive-report > div {
+      flex-basis: calc(100% - 55px);
+    }
+    .tend-history .tv-archive-report > a {
+      margin-left: 48px;
+    }
+  }
+}

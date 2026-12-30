@@ -1,0 +1,104 @@
+/* A system-like right-click menu: compact rows, a soft edge, a quiet
+   highlight, destructive items in red. */
+.t-context-menu {
+  position: fixed;
+  z-index: 80;
+  min-width: 216px;
+  max-width: 280px;
+  border-radius: 14px;
+  padding: 4px;
+  background: var(--t-card);
+  box-shadow:
+    0 0 0 1px var(--t-line),
+    0 2px 6px rgb(20 14 8 / 7%),
+    0 18px 44px -12px rgb(20 14 8 / 34%);
+  color: var(--t-ink);
+  font-family: var(--t-font);
+  font-size: 14px;
+  line-height: 20px;
+  transform-origin: top left;
+  animation: t-context-in 140ms var(--t-ease);
+}
+@keyframes t-context-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+.t-context-menu [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 34px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.t-context-menu [role="menuitem"]:hover:not(:disabled),
+.t-context-menu [role="menuitem"]:focus-visible {
+  outline: none;
+  background: var(--color-wash);
+}
+.t-context-menu [role="menuitem"]:disabled {
+  color: var(--t-muted);
+  cursor: default;
+}
+.t-context-menu [role="menuitem"].is-danger:not(:disabled) {
+  color: var(--color-danger);
+}
+.t-context-menu [role="menuitem"].is-danger:hover:not(:disabled),
+.t-context-menu [role="menuitem"].is-danger:focus-visible {
+  background: var(--color-danger-soft);
+}
+.t-context-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  color: var(--t-ink-soft);
+}
+.is-danger .t-context-icon {
+  color: inherit;
+}
+.t-context-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.t-context-menu small {
+  margin-left: 16px;
+  color: var(--t-muted);
+  font-size: 13px;
+}
+.t-context-menu [role="separator"] {
+  height: 1px;
+  margin: 4px 10px;
+  background: var(--t-line);
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-context-menu {
+    animation: none;
+  }
+}
+
+/* Body text in a confirmation opened from a right-click menu. */
+.t-dialog-copy {
+  margin: 0 0 16px;
+  max-width: 52ch;
+  color: var(--t-ink-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (pointer: coarse) {
+  .t-context-menu [role="menuitem"] {
+    min-height: 44px;
+  }
+}

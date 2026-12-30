@@ -12,6 +12,7 @@ import {
   symlinkSync,
   writeFileSync,
 } from "node:fs";
+import { userInfo } from "node:os";
 import { dirname, relative, resolve } from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
 import pg from "pg";
@@ -165,6 +166,22 @@ export async function start(data = DATA, port = PORT) {
   // hold this command open for as long as it runs. Each has a log beside it:
   // Windows lets only one write in a file, and a second would not start.
   const log = resolve(dirname(data), "server.log");
+  // Started by an administrator of a Windows computer, the database lays those
+  // rights down, and can then not open files that were copied with them.
+  if (process.platform === "win32") {
+    const { USERDOMAIN: domain } = process.env,
+      { username } = userInfo();
+    spawnSync(
+      "icacls",
+      [
+        data,
+        "/grant",
+        `${domain ? `${domain}\\` : ""}${username}:(OI)(CI)F`,
+        "/Q",
+      ],
+      { stdio: "ignore" },
+    );
+  }
   const told = resolve(dirname(data), "start.log"),
     out = openSync(told, "w");
   spawnSync(
